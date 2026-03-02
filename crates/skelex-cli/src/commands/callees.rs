@@ -1,29 +1,23 @@
-use skelex_core::{Result, Storage};
+use skelex_core::{AppError, GraphNode, Storage};
 use std::path::PathBuf;
 
-pub fn execute(function: &str, database: PathBuf, depth: usize) -> Result<()> {
-    let storage = Storage::open(&database)?;
-    let callees = storage.find_callees(function, depth)?;
+pub struct CalleesInput {
+    pub function: String,
+    pub database: PathBuf,
+    pub depth: usize,
+}
 
-    if callees.is_empty() {
-        println!("No callees found for '{}'", function);
-        return Ok(());
-    }
+pub struct CalleesResult {
+    pub function: String,
+    pub levels: Vec<Vec<GraphNode>>,
+}
 
-    println!("Callees of '{}':\n", function);
-    for (level, nodes) in callees.iter().enumerate() {
-        if !nodes.is_empty() {
-            println!("Level {}:", level + 1);
-            for node in nodes {
-                println!(
-                    "  - {} ({}:{})",
-                    node.signature(),
-                    node.file_path.as_deref().unwrap_or("unknown"),
-                    node.line.unwrap_or(0)
-                );
-            }
-        }
-    }
+pub fn execute(input: CalleesInput) -> Result<CalleesResult, AppError> {
+    let storage = Storage::open(&input.database)?;
+    let levels = storage.find_callees(&input.function, input.depth)?;
 
-    Ok(())
+    Ok(CalleesResult {
+        function: input.function,
+        levels,
+    })
 }

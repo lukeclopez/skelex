@@ -1,29 +1,23 @@
-use skelex_core::{Result, Storage};
+use skelex_core::{AppError, GraphNode, Storage};
 use std::path::PathBuf;
 
-pub fn execute(function: &str, database: PathBuf, depth: usize) -> Result<()> {
-    let storage = Storage::open(&database)?;
-    let callers = storage.find_callers(function, depth)?;
+pub struct CallersInput {
+    pub function: String,
+    pub database: PathBuf,
+    pub depth: usize,
+}
 
-    if callers.is_empty() {
-        println!("No callers found for '{}'", function);
-        return Ok(());
-    }
+pub struct CallersResult {
+    pub function: String,
+    pub levels: Vec<Vec<GraphNode>>,
+}
 
-    println!("Callers of '{}':\n", function);
-    for (level, nodes) in callers.iter().enumerate() {
-        if !nodes.is_empty() {
-            println!("Level {}:", level + 1);
-            for node in nodes {
-                println!(
-                    "  - {} ({}:{})",
-                    node.signature(),
-                    node.file_path.as_deref().unwrap_or("unknown"),
-                    node.line.unwrap_or(0)
-                );
-            }
-        }
-    }
+pub fn execute(input: CallersInput) -> Result<CallersResult, AppError> {
+    let storage = Storage::open(&input.database)?;
+    let levels = storage.find_callers(&input.function, input.depth)?;
 
-    Ok(())
+    Ok(CallersResult {
+        function: input.function,
+        levels,
+    })
 }

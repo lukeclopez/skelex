@@ -1,13 +1,23 @@
-use skelex_core::Result;
+use skelex_core::AppError;
 use std::fs;
 use std::path::PathBuf;
 use tracing::info;
 
-pub fn execute(output: PathBuf) -> Result<()> {
+pub struct SetupInput {
+    pub output: PathBuf,
+}
+
+pub struct SetupResult {
+    pub files_created: Vec<String>,
+}
+
+pub fn execute(input: SetupInput) -> Result<SetupResult, AppError> {
     info!("Generating agent configuration files...");
 
+    let mut files_created = Vec::new();
+
     // Windsurf config
-    let windsurf_dir = output.join(".windsurf");
+    let windsurf_dir = input.output.join(".windsurf");
     fs::create_dir_all(&windsurf_dir)?;
     let windsurf_config = serde_json::json!({
         "mcpServers": {
@@ -31,9 +41,10 @@ pub fn execute(output: PathBuf) -> Result<()> {
         serde_json::to_string_pretty(&windsurf_config)?,
     )?;
     info!("Created .windsurf/mcp.json");
+    files_created.push(".windsurf/mcp.json".to_string());
 
     // Cursor config
-    let cursor_dir = output.join(".cursor");
+    let cursor_dir = input.output.join(".cursor");
     fs::create_dir_all(&cursor_dir)?;
     let cursor_config = serde_json::json!({
         "mcpServers": {
@@ -48,9 +59,10 @@ pub fn execute(output: PathBuf) -> Result<()> {
         serde_json::to_string_pretty(&cursor_config)?,
     )?;
     info!("Created .cursor/mcp.json");
+    files_created.push(".cursor/mcp.json".to_string());
 
     // Claude config
-    let claude_dir = output.join(".claude");
+    let claude_dir = input.output.join(".claude");
     fs::create_dir_all(&claude_dir)?;
     let claude_md = r#"# Skelex MCP Integration
 
@@ -73,12 +85,7 @@ This project uses Skelex for Elixir dependency graph analysis.
 "#;
     fs::write(claude_dir.join("CLAUDE.md"), claude_md)?;
     info!("Created .claude/CLAUDE.md");
+    files_created.push(".claude/CLAUDE.md".to_string());
 
-    println!("\n✅ Agent configuration files generated:");
-    println!("   - .windsurf/mcp.json");
-    println!("   - .cursor/mcp.json");
-    println!("   - .claude/CLAUDE.md");
-    println!("\nRestart your IDE to enable Skelex MCP tools.");
-
-    Ok(())
+    Ok(SetupResult { files_created })
 }

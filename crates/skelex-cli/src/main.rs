@@ -3,7 +3,7 @@ mod context;
 mod viz;
 
 use clap::{Parser, Subcommand};
-use skelex_core::Result;
+use skelex_core::AppError;
 use std::path::PathBuf;
 use tracing::{info, Level};
 use tracing_subscriber::FmtSubscriber;
@@ -48,7 +48,7 @@ enum Commands {
 
         /// Query mode
         #[arg(short, long, default_value = "search")]
-        mode: QueryMode,
+        mode: CliQueryMode,
 
         /// Maximum number of results
         #[arg(short = 'n', long, default_value = "20")]
@@ -137,7 +137,7 @@ enum Commands {
 }
 
 #[derive(Clone, Debug, Default, clap::ValueEnum)]
-enum QueryMode {
+enum CliQueryMode {
     #[default]
     Search,
     Centrality,
@@ -153,78 +153,170 @@ pub enum OutputFormat {
     Json,
 }
 
-fn main() -> Result<()> {
-    let cli = Cli::parse();
-
-    let level = if cli.verbose {
-        Level::DEBUG
-    } else {
-        Level::INFO
-    };
+fn setup_tracing(verbose: bool) -> Result<(), AppError> {
+    let level = if verbose { Level::DEBUG } else { Level::INFO };
 
     let subscriber = FmtSubscriber::builder()
         .with_max_level(level)
         .with_target(false)
         .finish();
+
     tracing::subscriber::set_global_default(subscriber)
-        .map_err(|e| skelex_core::AppError::Validation { message: e.to_string() })?;
+        .map_err(|e| AppError::Validation { message: e.to_string() })
+}
+
+fn main() -> Result<(), AppError> {
+    let cli = Cli::parse();
+    setup_tracing(cli.verbose)?;
 
     match cli.command {
-        Commands::Index {
-            paths,
-            output,
-            jobs,
-        } => {
+        Commands::Index { paths, output, jobs } => {
             info!("Indexing files...");
-            commands::index::execute(paths, output, jobs)?;
-        }
-        Commands::Query {
-            query,
-            database,
-            mode,
-            limit,
-        } => {
-            let mode_str = match mode {
-                QueryMode::Search => "search",
-                QueryMode::Centrality => "centrality",
-                QueryMode::Dependencies => "dependencies",
-                QueryMode::Dependents => "dependents",
+            let input = commands::index::IndexInput {
+                patterns: paths,
+                output,
+                jobs,
             };
-            commands::query::execute(&query, database, mode_str, limit)?;
+            let _result = commands::index::execute(input)?;
         }
-        Commands::Viz {
-            database,
-            output,
-            filter,
-            open,
-            format,
-        } => {
-            commands::viz::execute(database, output, filter, open, format)?;
+
+        Commands::Query { query, database, mode, limit } => {
+            let mode = match mode {
+                CliQueryMode::Search => commands::query::QueryMode::Search,
+                CliQueryMode::Centrality => commands::query::QueryMode::Centrality,
+                CliQueryMode::Dependencies => commands::query::QueryMode::Dependencies,
+                CliQueryMode::Dependents => commands::query::QueryMode::Dependents,
+            };
+            let input = commands::query::QueryInput {
+                query,
+                database,
+                mode,
+                limit,
+            };
+            let result = commands::query::execute(input)?;
+            print_query_result(&result);
         }
+
+        Commands::Viz { database, output, filter, open, format } => {
+            let input = commands::viz::VizInput {
+                database,
+                output,
+                filter,
+                open,
+                format,
+            };
+            let _result = commands::viz::execute(input)?;
+        }
+
         Commands::Stats { database } => {
-            commands::stats::execute(database)?;
+            let input = commands::stats::StatsInput { database };
+            let result = commands::stats::execute(input)?;
+            print_stats(&result.stats);
         }
-        Commands::Callers {
-            function,
-            database,
-            depth,
-        } => {
-            commands::callers::execute(&function, database, depth)?;
+
+        Commands::Callers { function, database, depth } => {
+            let input = commands::callers::CallersInput {
+                function,
+                database,
+                depth,
+            };
+            let result = commands::callers::execute(input)?;
+            print_caller_callee_result(&result.function, &result.levels, "Callers");
         }
-        Commands::Callees {
-            function,
-            database,
-            depth,
-        } => {
-            commands::callees::execute(&function, database, depth)?;
+
+        Commands::Callees { function, database, depth } => {
+            let input = commands::callees::CalleesInput {
+                function,
+                database,
+                depth,
+            };
+            let result = commands::callees::execute(input)?;
+            print_caller_callee_result(&result.function, &result.levels, "Callees");
         }
+
         Commands::Mcp { database, stdio, port } => {
-            commands::mcp::execute(database, stdio, port)?;
+            let input = commands::mcp::McpInput {
+                database,
+                stdio,
+                port,
+            };
+            let _result = commands::mcp::execute(input)?;
         }
+
         Commands::Setup { output } => {
-            commands::setup::execute(output)?;
+            let input = commands::setup::SetupInput { output };
+            let result = commands::setup::execute(input)?;
+            print_setup_result(&result);
         }
     }
 
     Ok(())
+}
+
+fn print_stats(stats: &skelex_core::Stats) {
+    println!("=== Skelex Statistics ===\n");
+    println!("Modules:   {}", stats.module_count);
+    println!("Functions: {}", stats.function_count);
+    println!("Edges:     {}", stats.edge_count);
+    println!("Files:     {}", stats.file_count);
+    println!();
+
+    if !stats.top_modules.is_empty() {
+        println!("Top modules by connections:");
+        for (i, (name, count)) in stats.top_modules.iter().enumerate() {
+            println!("  {}. {} ({} connections)", i + 1, name, count);
+        }
+    }
+}
+
+fn print_query_result(result: &commands::query::QueryResult) {
+    if result.nodes.is_empty() {
+        println!("No results found for '{}'", result.query);
+        return;
+    }
+
+    println!("Results for '{}':\n", result.query);
+    for (i, node) in result.nodes.iter().enumerate() {
+        println!(
+            "{}. {} ({}:{})",
+            i + 1,
+            node.signature(),
+            node.file_path.as_deref().unwrap_or("unknown"),
+            node.line.unwrap_or(0)
+        );
+    }
+}
+
+fn print_caller_callee_result(
+    function: &str,
+    levels: &[Vec<skelex_core::GraphNode>],
+    label: &str,
+) {
+    if levels.is_empty() || levels.iter().all(|l| l.is_empty()) {
+        println!("No {} found for '{}'", label.to_lowercase(), function);
+        return;
+    }
+
+    println!("{} of '{}':\n", label, function);
+    for (level, nodes) in levels.iter().enumerate() {
+        if !nodes.is_empty() {
+            println!("Level {}:", level + 1);
+            for node in nodes {
+                println!(
+                    "  - {} ({}:{})",
+                    node.signature(),
+                    node.file_path.as_deref().unwrap_or("unknown"),
+                    node.line.unwrap_or(0)
+                );
+            }
+        }
+    }
+}
+
+fn print_setup_result(result: &commands::setup::SetupResult) {
+    println!("\n✅ Agent configuration files generated:");
+    for file in &result.files_created {
+        println!("   - {}", file);
+    }
+    println!("\nRestart your IDE to enable Skelex MCP tools.");
 }
