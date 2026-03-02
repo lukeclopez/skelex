@@ -93,9 +93,10 @@ impl Storage {
     }
 
     pub fn save_graph(&self, graph: &DependencyGraph) -> Result<()> {
+        self.conn.execute("DELETE FROM centrality", [])?;
         self.conn.execute("DELETE FROM edges", [])?;
         self.conn.execute("DELETE FROM nodes", [])?;
-        self.conn.execute("DELETE FROM centrality", [])?;
+        self.conn.execute("DELETE FROM search", [])?;
 
         let tx = self.conn.unchecked_transaction()?;
 
