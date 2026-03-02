@@ -177,7 +177,12 @@ pub fn to_json(graph: &DependencyGraph, filter: Option<&str>) -> Result<String> 
 }
 
 fn escape_dot_id(s: &str) -> String {
-    s.replace([':', '/', '.', '-'], "_")
+    s.chars()
+        .map(|c| match c {
+            'a'..='z' | 'A'..='Z' | '0'..='9' | '_' => c,
+            _ => '_',
+        })
+        .collect()
 }
 
 fn escape_dot_label(s: &str) -> String {

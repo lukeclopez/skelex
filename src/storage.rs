@@ -62,14 +62,13 @@ impl Storage {
             CREATE INDEX IF NOT EXISTS idx_edges_type ON edges(edge_type);
 
             CREATE VIRTUAL TABLE IF NOT EXISTS search USING fts5(
-                id, signature, module, function, file_path,
-                content='nodes', content_rowid='rowid'
+                id, signature, module, function, file_path
             );
 
             CREATE TRIGGER IF NOT EXISTS nodes_ai AFTER INSERT ON nodes BEGIN
-                INSERT INTO search(rowid, id, signature, module, function, file_path)
+                INSERT INTO search(id, signature, module, function, file_path)
                 VALUES (
-                    new.rowid, new.id,
+                    new.id,
                     CASE WHEN new.function IS NOT NULL AND new.arity IS NOT NULL
                         THEN new.module || '.' || new.function || '/' || new.arity
                         WHEN new.function IS NOT NULL THEN new.module || '.' || new.function
@@ -293,7 +292,17 @@ impl Storage {
 
     fn find_neighbors(&self, function: &str, depth: usize, incoming: bool) -> Result<Vec<Vec<GraphNode>>> {
         let mut results = Vec::new();
-        let mut current_ids: Vec<String> = vec![format!("function:{}", function.replace('/', ":"))];
+        
+        // Parse "Module.func/arity" into "function:Module:func/arity"
+        let function_id = if let Some(last_dot) = function.rfind('.') {
+            let module = &function[..last_dot];
+            let func_with_arity = &function[last_dot + 1..];
+            format!("function:{}:{}", module, func_with_arity)
+        } else {
+            format!("function:{}", function)
+        };
+        
+        let mut current_ids: Vec<String> = vec![function_id];
 
         let (from_col, to_col) = if incoming { ("from_id", "to_id") } else { ("to_id", "from_id") };
 

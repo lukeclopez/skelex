@@ -92,7 +92,7 @@ enum Commands {
         function: String,
 
         /// Database file
-        #[arg(short, long, default_value = "skelex.db")]
+        #[arg(short = 'D', long, default_value = "skelex.db")]
         database: PathBuf,
 
         /// Depth of caller chain to traverse
@@ -106,7 +106,7 @@ enum Commands {
         function: String,
 
         /// Database file
-        #[arg(short, long, default_value = "skelex.db")]
+        #[arg(short = 'D', long, default_value = "skelex.db")]
         database: PathBuf,
 
         /// Depth of callee chain to traverse
