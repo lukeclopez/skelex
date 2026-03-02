@@ -357,9 +357,9 @@ fn extract_aliases(
                 let module = find_enclosing_module(line, modules);
 
                 let as_name = extract_alias_as_name(source, &node);
-                let short_name = as_name
-                    .clone()
-                    .unwrap_or_else(|| target.split('.').last().unwrap_or(&target).to_string());
+                let short_name = as_name.clone().unwrap_or_else(|| {
+                    target.split('.').next_back().unwrap_or(&target).to_string()
+                });
 
                 alias_map.insert(short_name, target.clone());
 
@@ -658,7 +658,7 @@ end
 
         assert_eq!(result.modules.len(), 1);
         assert_eq!(result.modules[0].name, "MyApp.Example");
-        assert!(result.functions.len() >= 1);
+        assert!(!result.functions.is_empty());
     }
 
     #[test]

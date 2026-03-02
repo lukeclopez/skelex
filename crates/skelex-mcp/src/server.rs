@@ -11,7 +11,7 @@ use skelex_core::Storage;
 use std::io::{BufRead, BufReader, Write};
 use std::net::SocketAddr;
 use std::path::PathBuf;
-use std::sync::Arc;
+use std::rc::Rc;
 use tower_http::cors::{Any, CorsLayer};
 use tracing::{debug, error, info};
 
@@ -26,7 +26,7 @@ struct HttpState {
 }
 
 impl McpServer {
-    pub fn new(storage: Arc<Storage>) -> Self {
+    pub fn new(storage: Rc<Storage>) -> Self {
         Self {
             tools: ToolRegistry::new(storage),
             initialized: false,
@@ -232,7 +232,7 @@ async fn handle_mcp_request(
     // Use spawn_blocking to handle database operations
     let result = tokio::task::spawn_blocking(move || {
         let storage = match Storage::open(&db_path) {
-            Ok(s) => Arc::new(s),
+            Ok(s) => Rc::new(s),
             Err(e) => {
                 return JsonRpcResponse::error(
                     request.id.clone(),

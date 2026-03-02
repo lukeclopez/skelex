@@ -1,7 +1,7 @@
 use rayon::prelude::*;
 use skelex_core::{collect_files, parse_file, AppError, DependencyGraph, Storage};
 use std::path::PathBuf;
-use std::sync::Arc;
+use std::rc::Rc;
 use std::time::Instant;
 use tracing::{info, info_span};
 
@@ -71,7 +71,7 @@ pub fn execute(input: IndexInput) -> Result<(), AppError> {
         node_count, edge_count
     );
 
-    let storage = Arc::new(Storage::new(&input.output)?);
+    let storage = Rc::new(Storage::new(&input.output)?);
     storage.save_graph(&dep_graph)?;
 
     let duration = start.elapsed();

@@ -3,6 +3,8 @@
 //! Tests individual tool behavior, parameter validation, and output contracts.
 //! Ensures each tool responds correctly to various inputs.
 
+#![allow(clippy::needless_return)]
+
 use serde_json::{json, Value};
 use std::io::Write;
 use std::path::PathBuf;
@@ -67,7 +69,7 @@ fn call_tool(name: &str, arguments: Value) -> Result<Value, String> {
         .unwrap_or("");
 
     if json_line.is_empty() {
-        return Err(format!("No JSON response found"));
+        return Err("No JSON response found".to_string());
     }
 
     let response: Value =

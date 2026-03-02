@@ -2,14 +2,14 @@ use crate::capsule::{CapsuleConfig, CapsuleGenerator};
 use crate::protocol::{Tool, ToolCallResult, ToolInputSchema};
 use serde_json::{json, Value};
 use skelex_core::{generate_skeleton, DetailLevel, GraphNode, Storage};
-use std::sync::Arc;
+use std::rc::Rc;
 
 pub struct ToolRegistry {
-    storage: Arc<Storage>,
+    storage: Rc<Storage>,
 }
 
 impl ToolRegistry {
-    pub fn new(storage: Arc<Storage>) -> Self {
+    pub fn new(storage: Rc<Storage>) -> Self {
         Self { storage }
     }
 
@@ -414,7 +414,7 @@ impl ToolRegistry {
 
     fn format_impact_mermaid(&self, symbol: &str, callers: &[Vec<GraphNode>]) -> String {
         let mut output = String::from("```mermaid\nflowchart BT\n");
-        let symbol_id = symbol.replace('.', "_").replace('/', "_");
+        let symbol_id = symbol.replace(['.', '/'], "_");
         output.push_str(&format!("    {}[\"{}\"]\n", symbol_id, symbol));
 
         let mut seen = std::collections::HashSet::new();
@@ -424,7 +424,7 @@ impl ToolRegistry {
             for node in nodes {
                 let sig = node.signature();
                 if seen.insert(sig.clone()) {
-                    let node_id = sig.replace('.', "_").replace('/', "_");
+                    let node_id = sig.replace(['.', '/'], "_");
                     output.push_str(&format!("    {}[\"{}\"] --> {}\n", node_id, sig, symbol_id));
                 }
             }
@@ -543,7 +543,7 @@ impl ToolRegistry {
             skeleton_detail,
         };
 
-        let generator = CapsuleGenerator::new(Arc::clone(&self.storage));
+        let generator = CapsuleGenerator::new(Rc::clone(&self.storage));
 
         match generator.generate(query, &config) {
             Ok(capsule) => {

@@ -1,7 +1,7 @@
 use skelex_core::{AppError, Storage};
 use skelex_mcp::McpServer;
 use std::path::PathBuf;
-use std::sync::Arc;
+use std::rc::Rc;
 
 pub struct McpInput {
     pub database: PathBuf,
@@ -11,7 +11,7 @@ pub struct McpInput {
 
 pub fn execute(input: McpInput) -> Result<(), AppError> {
     if input.stdio {
-        let storage = Arc::new(Storage::open(&input.database)?);
+        let storage = Rc::new(Storage::open(&input.database)?);
         let mut server = McpServer::new(storage);
         server.run_stdio().map_err(|e| AppError::McpProtocol {
             message: e.to_string(),

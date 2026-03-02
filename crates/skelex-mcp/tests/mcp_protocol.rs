@@ -270,7 +270,7 @@ fn jsonrpc_parse_error_code() {
         }
         Err(e) => {
             if e.contains("not found") {
-                return;
+                // Skip when the test binary/database is unavailable.
             }
             // Parse errors are expected here
         }

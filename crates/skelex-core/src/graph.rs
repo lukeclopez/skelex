@@ -301,7 +301,7 @@ impl DependencyGraph {
                 alias
                     .target
                     .split('.')
-                    .last()
+                    .next_back()
                     .unwrap_or(&alias.target)
                     .to_string()
             });
@@ -403,7 +403,7 @@ impl DependencyGraph {
 
     fn find_caller_function_id(&self, module: &str, function: &str) -> Option<NodeId> {
         let prefix = format!("function:{}:{}/", module, function);
-        for (id, _) in &self.node_index_map {
+        for id in self.node_index_map.keys() {
             if id.as_str().starts_with(&prefix) {
                 return Some(id.clone());
             }

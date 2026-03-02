@@ -1,6 +1,6 @@
 use skelex_core::{generate_skeleton, DetailLevel, GraphNode, Result, Storage};
 use std::collections::{HashMap, HashSet};
-use std::sync::Arc;
+use std::rc::Rc;
 
 #[derive(Debug, Clone)]
 pub struct CapsuleConfig {
@@ -50,11 +50,11 @@ pub struct ContextCapsule {
 }
 
 pub struct CapsuleGenerator {
-    storage: Arc<Storage>,
+    storage: Rc<Storage>,
 }
 
 impl CapsuleGenerator {
-    pub fn new(storage: Arc<Storage>) -> Self {
+    pub fn new(storage: Rc<Storage>) -> Self {
         Self { storage }
     }
 
