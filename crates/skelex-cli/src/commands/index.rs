@@ -11,16 +11,7 @@ pub struct IndexInput {
     pub jobs: Option<usize>,
 }
 
-pub struct IndexResult {
-    pub files_found: usize,
-    pub files_parsed: usize,
-    pub node_count: usize,
-    pub edge_count: usize,
-    pub duration: Duration,
-    pub output_path: PathBuf,
-}
-
-pub fn execute(input: IndexInput) -> Result<IndexResult, AppError> {
+pub fn execute(input: IndexInput) -> Result<(), AppError> {
     let start = Instant::now();
 
     if let Some(j) = input.jobs {
@@ -37,8 +28,6 @@ pub fn execute(input: IndexInput) -> Result<IndexResult, AppError> {
             pattern: input.patterns.join(", "),
         });
     }
-
-    let files_found = files.len();
 
     let results: Vec<_> = files
         .par_iter()
@@ -80,12 +69,5 @@ pub fn execute(input: IndexInput) -> Result<IndexResult, AppError> {
         input.output.display()
     );
 
-    Ok(IndexResult {
-        files_found,
-        files_parsed: results.len(),
-        node_count,
-        edge_count,
-        duration,
-        output_path: input.output,
-    })
+    Ok(())
 }

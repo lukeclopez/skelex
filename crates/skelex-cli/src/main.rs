@@ -1,5 +1,4 @@
 mod commands;
-mod context;
 mod viz;
 
 use clap::{Parser, Subcommand};
@@ -177,7 +176,7 @@ fn main() -> Result<(), AppError> {
                 output,
                 jobs,
             };
-            let _result = commands::index::execute(input)?;
+            commands::index::execute(input)?;
         }
 
         Commands::Query { query, database, mode, limit } => {
@@ -205,7 +204,7 @@ fn main() -> Result<(), AppError> {
                 open,
                 format,
             };
-            let _result = commands::viz::execute(input)?;
+            commands::viz::execute(input)?;
         }
 
         Commands::Stats { database } => {
@@ -240,7 +239,7 @@ fn main() -> Result<(), AppError> {
                 stdio,
                 port,
             };
-            let _result = commands::mcp::execute(input)?;
+            commands::mcp::execute(input)?;
         }
 
         Commands::Setup { output } => {

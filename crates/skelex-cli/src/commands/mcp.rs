@@ -9,24 +9,20 @@ pub struct McpInput {
     pub port: u16,
 }
 
-pub struct McpResult {
-    pub mode: String,
-}
-
-pub fn execute(input: McpInput) -> Result<McpResult, AppError> {
+pub fn execute(input: McpInput) -> Result<(), AppError> {
     if input.stdio {
         let storage = Arc::new(Storage::open(&input.database)?);
         let mut server = McpServer::new(storage);
         server.run_stdio().map_err(|e| AppError::McpProtocol {
             message: e.to_string(),
         })?;
-        Ok(McpResult { mode: "stdio".to_string() })
+        Ok(())
     } else {
         let rt = tokio::runtime::Runtime::new()?;
         rt.block_on(McpServer::run_http(input.database, input.port))
             .map_err(|e| AppError::McpProtocol {
                 message: e.to_string(),
             })?;
-        Ok(McpResult { mode: format!("http:{}", input.port) })
+        Ok(())
     }
 }

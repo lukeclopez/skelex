@@ -12,12 +12,7 @@ pub struct VizInput {
     pub format: OutputFormat,
 }
 
-pub struct VizResult {
-    pub output_path: PathBuf,
-    pub opened: bool,
-}
-
-pub fn execute(input: VizInput) -> Result<VizResult, AppError> {
+pub fn execute(input: VizInput) -> Result<(), AppError> {
     let storage = Storage::open(&input.database)?;
     let dep_graph = storage.load_graph()?;
 
@@ -30,15 +25,9 @@ pub fn execute(input: VizInput) -> Result<VizResult, AppError> {
     std::fs::write(&input.output, &content)?;
     info!("Graph written to {}", input.output.display());
 
-    let opened = if input.open {
+    if input.open {
         open::that(&input.output).map_err(AppError::Io)?;
-        true
-    } else {
-        false
-    };
+    }
 
-    Ok(VizResult {
-        output_path: input.output,
-        opened,
-    })
+    Ok(())
 }

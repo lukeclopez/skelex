@@ -13,7 +13,15 @@ fn test_db() -> PathBuf {
 }
 
 fn skelex_bin() -> PathBuf {
-    assert_cmd::cargo::cargo_bin!("skelex").to_path_buf()
+    if let Ok(bin) = std::env::var("CARGO_BIN_EXE_skelex") {
+        return PathBuf::from(bin);
+    }
+
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .and_then(|p| p.parent())
+        .expect("workspace root should be two levels above crate manifest")
+        .join("target/debug/skelex")
 }
 
 /// Send a JSON-RPC request to skelex MCP server via stdio and get response
