@@ -326,11 +326,11 @@ impl Storage {
     }
 
     pub fn find_callers(&self, function: &str, depth: usize) -> Result<Vec<Vec<GraphNode>>> {
-        self.find_neighbors(function, depth, true)
+        self.find_neighbors(function, depth, true, Some("call"))
     }
 
     pub fn find_callees(&self, function: &str, depth: usize) -> Result<Vec<Vec<GraphNode>>> {
-        self.find_neighbors(function, depth, false)
+        self.find_neighbors(function, depth, false, Some("call"))
     }
 
     fn find_neighbors(
@@ -338,19 +338,32 @@ impl Storage {
         function: &str,
         depth: usize,
         incoming: bool,
+        edge_type: Option<&str>,
     ) -> Result<Vec<Vec<GraphNode>>> {
         let mut results = Vec::new();
 
-        // Parse "Module.func/arity" into "function:Module:func/arity"
-        let function_id = if let Some(last_dot) = function.rfind('.') {
-            let module = &function[..last_dot];
-            let func_with_arity = &function[last_dot + 1..];
-            format!("function:{}:{}", module, func_with_arity)
-        } else {
-            format!("function:{}", function)
-        };
+        let mut current_ids: Vec<String> = Vec::new();
 
-        let mut current_ids: Vec<String> = vec![function_id];
+        // 1. Try to find nodes where function name matches exactly
+        let mut stmt = self.conn.prepare("SELECT id FROM nodes WHERE function = ?1 OR id = ?1")?;
+        let nodes_by_func: Vec<String> = stmt
+            .query_map(params![function], |row| row.get(0))?
+            .filter_map(|r| r.ok())
+            .collect();
+
+        if !nodes_by_func.is_empty() {
+            current_ids = nodes_by_func;
+        } else {
+            // Fallback to signature parsing logic
+            let function_id = if let Some(last_dot) = function.rfind('.') {
+                let module = &function[..last_dot];
+                let func_with_arity = &function[last_dot + 1..];
+                format!("function:{}:{}", module, func_with_arity)
+            } else {
+                format!("function:{}", function)
+            };
+            current_ids.push(function_id);
+        }
 
         let (from_col, to_col) = if incoming {
             ("from_id", "to_id")
@@ -368,10 +381,16 @@ impl Storage {
                 .map(|_| "?")
                 .collect::<Vec<_>>()
                 .join(",");
+                
+            let edge_filter = match edge_type {
+                Some(t) => format!(" AND e.edge_type = '{}'", t),
+                None => String::new(),
+            };
+                
             let sql = format!(
                 r#"SELECT DISTINCT n.id, n.node_type, n.module, n.function, n.arity, n.file_path, n.line, n.is_private
-                   FROM edges e JOIN nodes n ON e.{} = n.id WHERE e.{} IN ({})"#,
-                from_col, to_col, placeholders
+                   FROM edges e JOIN nodes n ON e.{} = n.id WHERE e.{} IN ({}){}"#,
+                from_col, to_col, placeholders, edge_filter
             );
 
             let mut stmt = self.conn.prepare(&sql)?;

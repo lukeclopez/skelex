@@ -39,11 +39,11 @@ pub fn parse_source(source: &str, path: &Path) -> Result<ParseResult> {
     }
 
     extract_modules(source, &tree, &mut result.modules, &implicit_module)?;
-    extract_structs(source, &tree, &mut result.modules)?;
-    extract_functions(source, &tree, &mut result.functions, &result.modules)?;
-    extract_impl_functions(source, &tree, &mut result.functions, &result.modules)?;
-    extract_uses(source, &tree, &mut result.imports, &result.modules)?;
-    extract_calls(source, &tree, &mut result.calls, &result.modules)?;
+    extract_structs(source, &tree, &mut result.modules, &implicit_module)?;
+    extract_functions(source, &tree, &mut result.functions, &implicit_module)?;
+    extract_impl_functions(source, &tree, &mut result.functions, &implicit_module)?;
+    extract_uses(source, &tree, &mut result.imports, &implicit_module)?;
+    extract_calls(source, &tree, &mut result.calls, &implicit_module)?;
 
     debug!(
         "Parsed {}: {} modules, {} functions, {} calls",
@@ -125,6 +125,7 @@ fn extract_structs(
     source: &str,
     tree: &tree_sitter::Tree,
     modules: &mut Vec<ModuleDecl>,
+    implicit_module: &str,
 ) -> Result<()> {
     let language = get_language();
 
@@ -143,7 +144,9 @@ fn extract_structs(
             if capture.index == struct_name_idx {
                 let name = node_text(source, &capture.node);
                 let line = capture.node.start_position().row + 1;
-                let parent = find_enclosing_module(line, modules);
+                // We no longer rely on previous structs to determine parent via line mapping.
+                // Instead, we compute parent strictly by AST.
+                let parent = find_enclosing_module(line, source, tree, implicit_module);
 
                 let full_name = if parent.is_empty() {
                     name
@@ -173,7 +176,7 @@ fn extract_structs(
             if capture.index == enum_name_idx {
                 let name = node_text(source, &capture.node);
                 let line = capture.node.start_position().row + 1;
-                let parent = find_enclosing_module(line, modules);
+                let parent = find_enclosing_module(line, source, tree, implicit_module);
 
                 let full_name = if parent.is_empty() {
                     name
@@ -203,7 +206,7 @@ fn extract_structs(
             if capture.index == trait_name_idx {
                 let name = node_text(source, &capture.node);
                 let line = capture.node.start_position().row + 1;
-                let parent = find_enclosing_module(line, modules);
+                let parent = find_enclosing_module(line, source, tree, implicit_module);
 
                 let full_name = if parent.is_empty() {
                     name
@@ -226,7 +229,7 @@ fn extract_functions(
     source: &str,
     tree: &tree_sitter::Tree,
     functions: &mut Vec<FunctionDecl>,
-    modules: &[ModuleDecl],
+    implicit_module: &str,
 ) -> Result<()> {
     let language = get_language();
 
@@ -264,7 +267,7 @@ fn extract_functions(
         }
 
         if !func_name.is_empty() {
-            let module = find_enclosing_module(line, modules);
+            let module = find_enclosing_module(line, source, tree, implicit_module);
             functions.push(FunctionDecl {
                 module,
                 name: func_name,
@@ -282,7 +285,7 @@ fn extract_impl_functions(
     source: &str,
     tree: &tree_sitter::Tree,
     functions: &mut Vec<FunctionDecl>,
-    modules: &[ModuleDecl],
+    implicit_module: &str,
 ) -> Result<()> {
     let language = get_language();
 
@@ -327,7 +330,7 @@ fn extract_impl_functions(
         }
 
         if !func_name.is_empty() {
-            let base_module = find_enclosing_module(line, modules);
+            let base_module = find_enclosing_module(line, source, tree, implicit_module);
             let module = if base_module.is_empty() {
                 impl_type
             } else if base_module.ends_with(&impl_type) {
@@ -353,7 +356,7 @@ fn extract_uses(
     source: &str,
     tree: &tree_sitter::Tree,
     imports: &mut Vec<ImportDecl>,
-    modules: &[ModuleDecl],
+    implicit_module: &str,
 ) -> Result<()> {
     let language = get_language();
 
@@ -372,7 +375,7 @@ fn extract_uses(
             if capture.index == use_path_idx {
                 let target = node_text(source, &capture.node);
                 let line = capture.node.start_position().row + 1;
-                let module = find_enclosing_module(line, modules);
+                let module = find_enclosing_module(line, source, tree, implicit_module);
 
                 imports.push(ImportDecl {
                     module,
@@ -390,7 +393,7 @@ fn extract_calls(
     source: &str,
     tree: &tree_sitter::Tree,
     calls: &mut Vec<CallSite>,
-    modules: &[ModuleDecl],
+    implicit_module: &str,
 ) -> Result<()> {
     let language = get_language();
 
@@ -428,7 +431,7 @@ fn extract_calls(
         }
 
         if !func_name.is_empty() {
-            let module = find_enclosing_module(line, modules);
+            let module = find_enclosing_module(line, source, tree, implicit_module);
             let caller_func = find_enclosing_function(line, source, tree)
                 .unwrap_or_else(|| "unknown".to_string());
 
@@ -469,7 +472,7 @@ fn extract_calls(
         }
 
         if !func_name.is_empty() {
-            let module = find_enclosing_module(line, modules);
+            let module = find_enclosing_module(line, source, tree, implicit_module);
             let caller_func = find_enclosing_function(line, source, tree)
                 .unwrap_or_else(|| "unknown".to_string());
 
@@ -516,7 +519,7 @@ fn extract_calls(
         }
 
         if !method_name.is_empty() {
-            let module = find_enclosing_module(line, modules);
+            let module = find_enclosing_module(line, source, tree, implicit_module);
             let caller_func = find_enclosing_function(line, source, tree)
                 .unwrap_or_else(|| "unknown".to_string());
 
@@ -535,13 +538,54 @@ fn extract_calls(
     Ok(())
 }
 
-fn find_enclosing_module(line: usize, modules: &[ModuleDecl]) -> String {
-    for module in modules.iter().rev() {
-        if module.line <= line {
-            return module.name.clone();
+fn find_enclosing_module(line: usize, source: &str, tree: &tree_sitter::Tree, implicit_module: &str) -> String {
+    let row = line.saturating_sub(1);
+    let point = tree_sitter::Point::new(row, 0);
+    
+    let mut current = tree.root_node().descendant_for_point_range(point, point);
+    let mut parts = Vec::new();
+    
+    while let Some(node) = current {
+        let kind = node.kind();
+        if kind == "mod_item" {
+            let mut cursor = node.walk();
+            for child in node.children(&mut cursor) {
+                if child.kind() == "identifier" {
+                    parts.push(node_text(source, &child));
+                    break;
+                }
+            }
+        } else if kind == "impl_item" {
+            let mut cursor = node.walk();
+            for child in node.children(&mut cursor) {
+                if child.kind() == "type_identifier" {
+                    parts.push(node_text(source, &child));
+                    break;
+                }
+            }
+        } else if kind == "struct_item" || kind == "enum_item" || kind == "trait_item" {
+            let mut cursor = node.walk();
+            for child in node.children(&mut cursor) {
+                if child.kind() == "type_identifier" {
+                    parts.push(node_text(source, &child));
+                    break;
+                }
+            }
+        }
+        current = node.parent();
+    }
+    
+    parts.reverse();
+    
+    let mut result = implicit_module.to_string();
+    for part in parts {
+        if result.is_empty() {
+            result = part;
+        } else {
+            result = format!("{}::{}", result, part);
         }
     }
-    String::new()
+    result
 }
 
 fn find_enclosing_function(line: usize, source: &str, tree: &tree_sitter::Tree) -> Option<String> {
@@ -556,27 +600,30 @@ fn find_enclosing_function(line: usize, source: &str, tree: &tree_sitter::Tree) 
     let mut cursor = QueryCursor::new();
     let func_name_idx = query.capture_index_for_name("func_name")?;
 
-    let mut best_match: Option<(usize, String)> = None;
+    let mut best_match: Option<(usize, usize, String)> = None;
 
     for match_ in cursor.matches(&query, tree.root_node(), source.as_bytes()) {
         for capture in match_.captures {
             if capture.index == func_name_idx {
-                let func_line = capture.node.start_position().row + 1;
-                if func_line <= line {
+                let parent = capture.node.parent()?;
+                let start_row = parent.start_position().row + 1;
+                let end_row = parent.end_position().row + 1;
+
+                if line >= start_row && line <= end_row {
                     let func_name = node_text(source, &capture.node);
-                    if best_match
-                        .as_ref()
-                        .map(|(l, _)| func_line > *l)
-                        .unwrap_or(true)
-                    {
-                        best_match = Some((func_line, func_name));
+                    if let Some((best_start, best_end, _)) = best_match {
+                        if start_row >= best_start && end_row <= best_end {
+                            best_match = Some((start_row, end_row, func_name));
+                        }
+                    } else {
+                        best_match = Some((start_row, end_row, func_name));
                     }
                 }
             }
         }
     }
 
-    best_match.map(|(_, name)| name)
+    best_match.map(|(_, _, name)| name)
 }
 
 fn count_parameters(node: &tree_sitter::Node, source: &str) -> usize {
