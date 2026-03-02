@@ -112,8 +112,14 @@ impl Storage {
                     NodeType::Protocol => "protocol",
                 };
                 stmt.execute(params![
-                    node.id.as_str(), node_type, node.module, node.function,
-                    node.arity, node.file_path, node.line, node.is_private as i32,
+                    node.id.as_str(),
+                    node_type,
+                    node.module,
+                    node.function,
+                    node.arity,
+                    node.file_path,
+                    node.line,
+                    node.is_private as i32,
                 ])?;
             }
         }
@@ -123,7 +129,12 @@ impl Storage {
                 "INSERT INTO edges (from_id, to_id, edge_type, line) VALUES (?1, ?2, ?3, ?4)",
             )?;
             for (from, to, edge) in graph.edges() {
-                stmt.execute(params![from.id.as_str(), to.id.as_str(), edge.edge_type.to_string(), edge.line])?;
+                stmt.execute(params![
+                    from.id.as_str(),
+                    to.id.as_str(),
+                    edge.edge_type.to_string(),
+                    edge.line
+                ])?;
             }
         }
 
@@ -177,7 +188,9 @@ impl Storage {
             graph.add_node(node?);
         }
 
-        let mut stmt = self.conn.prepare("SELECT from_id, to_id, edge_type, line FROM edges")?;
+        let mut stmt = self
+            .conn
+            .prepare("SELECT from_id, to_id, edge_type, line FROM edges")?;
         let edges = stmt.query_map([], |row| {
             let from_id: String = row.get(0)?;
             let to_id: String = row.get(1)?;
@@ -242,7 +255,11 @@ impl Storage {
         self.query_nodes(&mut stmt, params![pattern, limit])
     }
 
-    fn query_nodes(&self, stmt: &mut rusqlite::Statement, params: impl rusqlite::Params) -> Result<Vec<GraphNode>> {
+    fn query_nodes(
+        &self,
+        stmt: &mut rusqlite::Statement,
+        params: impl rusqlite::Params,
+    ) -> Result<Vec<GraphNode>> {
         let nodes = stmt.query_map(params, |row| {
             let id_str: String = row.get(0)?;
             let node_type_str: String = row.get(1)?;
@@ -263,27 +280,48 @@ impl Storage {
                 is_private: row.get::<_, i32>(7)? != 0,
             })
         })?;
-        nodes.collect::<std::result::Result<Vec<_>, _>>().map_err(Into::into)
+        nodes
+            .collect::<std::result::Result<Vec<_>, _>>()
+            .map_err(Into::into)
     }
 
     pub fn get_stats(&self) -> Result<Stats> {
         let module_count: usize = self.conn.query_row(
-            "SELECT COUNT(*) FROM nodes WHERE node_type = 'module'", [], |r| r.get(0))?;
+            "SELECT COUNT(*) FROM nodes WHERE node_type = 'module'",
+            [],
+            |r| r.get(0),
+        )?;
         let function_count: usize = self.conn.query_row(
-            "SELECT COUNT(*) FROM nodes WHERE node_type = 'function'", [], |r| r.get(0))?;
-        let edge_count: usize = self.conn.query_row("SELECT COUNT(*) FROM edges", [], |r| r.get(0))?;
+            "SELECT COUNT(*) FROM nodes WHERE node_type = 'function'",
+            [],
+            |r| r.get(0),
+        )?;
+        let edge_count: usize = self
+            .conn
+            .query_row("SELECT COUNT(*) FROM edges", [], |r| r.get(0))?;
         let file_count: usize = self.conn.query_row(
-            "SELECT COUNT(DISTINCT file_path) FROM nodes WHERE file_path IS NOT NULL", [], |r| r.get(0))?;
+            "SELECT COUNT(DISTINCT file_path) FROM nodes WHERE file_path IS NOT NULL",
+            [],
+            |r| r.get(0),
+        )?;
 
         let mut stmt = self.conn.prepare(
             r#"SELECT n.module, c.in_degree + c.out_degree as total
                FROM nodes n JOIN centrality c ON n.id = c.node_id
-               WHERE n.node_type = 'module' ORDER BY total DESC LIMIT 10"#)?;
-        let top_modules: Vec<(String, usize)> = stmt.query_map([], |row| {
-            Ok((row.get(0)?, row.get(1)?))
-        })?.filter_map(|r| r.ok()).collect();
+               WHERE n.node_type = 'module' ORDER BY total DESC LIMIT 10"#,
+        )?;
+        let top_modules: Vec<(String, usize)> = stmt
+            .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
+            .filter_map(|r| r.ok())
+            .collect();
 
-        Ok(Stats { module_count, function_count, edge_count, file_count, top_modules })
+        Ok(Stats {
+            module_count,
+            function_count,
+            edge_count,
+            file_count,
+            top_modules,
+        })
     }
 
     pub fn find_callers(&self, function: &str, depth: usize) -> Result<Vec<Vec<GraphNode>>> {
@@ -294,9 +332,14 @@ impl Storage {
         self.find_neighbors(function, depth, false)
     }
 
-    fn find_neighbors(&self, function: &str, depth: usize, incoming: bool) -> Result<Vec<Vec<GraphNode>>> {
+    fn find_neighbors(
+        &self,
+        function: &str,
+        depth: usize,
+        incoming: bool,
+    ) -> Result<Vec<Vec<GraphNode>>> {
         let mut results = Vec::new();
-        
+
         // Parse "Module.func/arity" into "function:Module:func/arity"
         let function_id = if let Some(last_dot) = function.rfind('.') {
             let module = &function[..last_dot];
@@ -305,15 +348,25 @@ impl Storage {
         } else {
             format!("function:{}", function)
         };
-        
+
         let mut current_ids: Vec<String> = vec![function_id];
 
-        let (from_col, to_col) = if incoming { ("from_id", "to_id") } else { ("to_id", "from_id") };
+        let (from_col, to_col) = if incoming {
+            ("from_id", "to_id")
+        } else {
+            ("to_id", "from_id")
+        };
 
         for _ in 0..depth {
-            if current_ids.is_empty() { break; }
+            if current_ids.is_empty() {
+                break;
+            }
 
-            let placeholders: String = current_ids.iter().map(|_| "?").collect::<Vec<_>>().join(",");
+            let placeholders: String = current_ids
+                .iter()
+                .map(|_| "?")
+                .collect::<Vec<_>>()
+                .join(",");
             let sql = format!(
                 r#"SELECT DISTINCT n.id, n.node_type, n.module, n.function, n.arity, n.file_path, n.line, n.is_private
                    FROM edges e JOIN nodes n ON e.{} = n.id WHERE e.{} IN ({})"#,

@@ -1,7 +1,7 @@
 use crate::capsule::{CapsuleConfig, CapsuleGenerator};
 use crate::protocol::{Tool, ToolCallResult, ToolInputSchema};
-use skelex_core::{generate_skeleton, DetailLevel, GraphNode, Storage};
 use serde_json::{json, Value};
+use skelex_core::{generate_skeleton, DetailLevel, GraphNode, Storage};
 use std::sync::Arc;
 
 pub struct ToolRegistry {
@@ -179,7 +179,7 @@ impl ToolRegistry {
 
     pub fn call_tool(&self, name: &str, arguments: Option<Value>) -> ToolCallResult {
         let args = arguments.unwrap_or(json!({}));
-        
+
         match name {
             "search_code" => self.tool_search_code(&args),
             "index_status" => self.tool_index_status(),
@@ -203,10 +203,7 @@ impl ToolRegistry {
             .and_then(|v| v.as_str())
             .unwrap_or("search");
 
-        let limit = args
-            .get("limit")
-            .and_then(|v| v.as_u64())
-            .unwrap_or(20) as usize;
+        let limit = args.get("limit").and_then(|v| v.as_u64()).unwrap_or(20) as usize;
 
         let results = match mode {
             "search" => self.storage.search(query, limit),
@@ -250,7 +247,12 @@ impl ToolRegistry {
                 if !stats.top_modules.is_empty() {
                     output.push_str("\nTop modules by connections:\n");
                     for (i, (name, count)) in stats.top_modules.iter().enumerate() {
-                        output.push_str(&format!("  {}. {} ({} connections)\n", i + 1, name, count));
+                        output.push_str(&format!(
+                            "  {}. {} ({} connections)\n",
+                            i + 1,
+                            name,
+                            count
+                        ));
                     }
                 }
 
@@ -266,10 +268,7 @@ impl ToolRegistry {
             None => return ToolCallResult::error("Missing required parameter: function"),
         };
 
-        let depth = args
-            .get("depth")
-            .and_then(|v| v.as_u64())
-            .unwrap_or(3) as usize;
+        let depth = args.get("depth").and_then(|v| v.as_u64()).unwrap_or(3) as usize;
 
         match self.storage.find_callers(function, depth) {
             Ok(callers) => {
@@ -303,10 +302,7 @@ impl ToolRegistry {
             None => return ToolCallResult::error("Missing required parameter: function"),
         };
 
-        let depth = args
-            .get("depth")
-            .and_then(|v| v.as_u64())
-            .unwrap_or(3) as usize;
+        let depth = args.get("depth").and_then(|v| v.as_u64()).unwrap_or(3) as usize;
 
         match self.storage.find_callees(function, depth) {
             Ok(callees) => {
@@ -340,10 +336,7 @@ impl ToolRegistry {
             None => return ToolCallResult::error("Missing required parameter: symbol"),
         };
 
-        let depth = args
-            .get("depth")
-            .and_then(|v| v.as_u64())
-            .unwrap_or(5) as usize;
+        let depth = args.get("depth").and_then(|v| v.as_u64()).unwrap_or(5) as usize;
 
         let format = args
             .get("format")
@@ -400,7 +393,11 @@ impl ToolRegistry {
 
         for (level, nodes) in callers.iter().enumerate() {
             let indent = "  ".repeat(level + 1);
-            let prefix = if level == 0 { "├── " } else { "└── " };
+            let prefix = if level == 0 {
+                "├── "
+            } else {
+                "└── "
+            };
             for node in nodes {
                 output.push_str(&format!(
                     "{}{}{}  ({}:{})\n",
@@ -439,12 +436,13 @@ impl ToolRegistry {
 
     fn tool_get_skeleton(&self, args: &Value) -> ToolCallResult {
         let files = match args.get("files") {
-            Some(Value::Array(arr)) => {
-                arr.iter()
-                    .filter_map(|v| v.as_str().map(String::from))
-                    .collect::<Vec<_>>()
+            Some(Value::Array(arr)) => arr
+                .iter()
+                .filter_map(|v| v.as_str().map(String::from))
+                .collect::<Vec<_>>(),
+            _ => {
+                return ToolCallResult::error("Missing required parameter: files (array of paths)")
             }
-            _ => return ToolCallResult::error("Missing required parameter: files (array of paths)"),
         };
 
         if files.is_empty() {
@@ -473,7 +471,7 @@ impl ToolRegistry {
                         .map(|s| s.split_whitespace().count())
                         .unwrap_or(0);
                     let skeleton_size = skeleton.split_whitespace().count();
-                    
+
                     total_original += original_size;
                     total_skeleton += skeleton_size;
 
@@ -488,7 +486,8 @@ impl ToolRegistry {
         }
 
         if total_original > 0 {
-            let reduction = ((total_original - total_skeleton) as f64 / total_original as f64 * 100.0) as usize;
+            let reduction =
+                ((total_original - total_skeleton) as f64 / total_original as f64 * 100.0) as usize;
             output.insert_str(
                 0,
                 &format!(

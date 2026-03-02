@@ -1,5 +1,5 @@
-use skelex_core::{DependencyGraph, EdgeType, NodeType, Result, AppError};
 use serde::Serialize;
+use skelex_core::{AppError, DependencyGraph, EdgeType, NodeType, Result};
 use std::io::Write;
 use std::process::{Command, Stdio};
 
@@ -9,7 +9,8 @@ pub fn to_dot(graph: &DependencyGraph, filter: Option<&str>) -> Result<String> {
     dot.push_str("  node [shape=box, fontname=\"Helvetica\", fontsize=10];\n");
     dot.push_str("  edge [fontname=\"Helvetica\", fontsize=8];\n\n");
 
-    let mut module_subgraphs: std::collections::HashMap<String, Vec<String>> = std::collections::HashMap::new();
+    let mut module_subgraphs: std::collections::HashMap<String, Vec<String>> =
+        std::collections::HashMap::new();
 
     for node in graph.nodes() {
         if let Some(f) = filter {
@@ -34,12 +35,23 @@ pub fn to_dot(graph: &DependencyGraph, filter: Option<&str>) -> Result<String> {
             node_id, label, shape, color
         );
 
-        let module_key = node.module.split('.').next().unwrap_or(&node.module).to_string();
-        module_subgraphs.entry(module_key).or_default().push(node_def);
+        let module_key = node
+            .module
+            .split('.')
+            .next()
+            .unwrap_or(&node.module)
+            .to_string();
+        module_subgraphs
+            .entry(module_key)
+            .or_default()
+            .push(node_def);
     }
 
     for (module, nodes) in &module_subgraphs {
-        dot.push_str(&format!("  subgraph cluster_{} {{\n", escape_dot_id(module)));
+        dot.push_str(&format!(
+            "  subgraph cluster_{} {{\n",
+            escape_dot_id(module)
+        ));
         dot.push_str(&format!("    label=\"{}\";\n", module));
         dot.push_str("    style=rounded;\n");
         dot.push_str("    color=\"#BDC3C7\";\n");
@@ -88,7 +100,10 @@ pub fn to_svg(graph: &DependencyGraph, filter: Option<&str>) -> Result<String> {
         .stderr(Stdio::piped())
         .spawn()
         .map_err(|e| AppError::Graph {
-            message: format!("Failed to run 'dot' command. Make sure Graphviz is installed: {}", e),
+            message: format!(
+                "Failed to run 'dot' command. Make sure Graphviz is installed: {}",
+                e
+            ),
         })?;
 
     if let Some(mut stdin) = child.stdin.take() {
@@ -189,8 +204,7 @@ fn escape_dot_id(s: &str) -> String {
 }
 
 fn escape_dot_label(s: &str) -> String {
-    s.replace('\"', "\\\"")
-        .replace('\n', "\\n")
+    s.replace('\"', "\\\"").replace('\n', "\\n")
 }
 
 #[cfg(test)]

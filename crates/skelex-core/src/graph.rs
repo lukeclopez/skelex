@@ -297,12 +297,14 @@ impl DependencyGraph {
         }
 
         for alias in &result.aliases {
-            let short_name = alias
-                .as_name
-                .clone()
-                .unwrap_or_else(|| {
-                    alias.target.split('.').last().unwrap_or(&alias.target).to_string()
-                });
+            let short_name = alias.as_name.clone().unwrap_or_else(|| {
+                alias
+                    .target
+                    .split('.')
+                    .last()
+                    .unwrap_or(&alias.target)
+                    .to_string()
+            });
             self.alias_map
                 .insert((alias.module.clone(), short_name), alias.target.clone());
 
@@ -362,7 +364,8 @@ impl DependencyGraph {
         for call in &result.calls {
             if let Some(callee_module) = &call.callee_module {
                 let resolved_module = self.resolve_alias(&call.module, callee_module);
-                let callee_id = NodeId::function(&resolved_module, &call.callee_function, call.arity);
+                let callee_id =
+                    NodeId::function(&resolved_module, &call.callee_function, call.arity);
 
                 if !self.contains_node(&callee_id) {
                     let node = GraphNode::function_node(
@@ -425,7 +428,6 @@ impl DependencyGraph {
             Some((from_node, to_node, edge))
         })
     }
-
 }
 
 impl Default for DependencyGraph {
@@ -552,7 +554,7 @@ mod tests {
         let mut graph = DependencyGraph::new();
         let node = GraphNode::module_node("MyApp", None, None);
         let id = node.id.clone();
-        
+
         assert!(!graph.contains_node(&id));
         graph.add_node(node);
         assert!(graph.contains_node(&id));

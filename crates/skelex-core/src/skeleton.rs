@@ -20,13 +20,11 @@ pub fn generate_skeleton_from_source(source: &str, detail: DetailLevel) -> Resul
     let language = tree_sitter_elixir::language();
     parser.set_language(&language)?;
 
-    let tree = parser
-        .parse(source, None)
-        .ok_or_else(|| AppError::Parse {
-            message: "Failed to parse Elixir source".to_string(),
-            file: None,
-            line: None,
-        })?;
+    let tree = parser.parse(source, None).ok_or_else(|| AppError::Parse {
+        message: "Failed to parse Elixir source".to_string(),
+        file: None,
+        line: None,
+    })?;
 
     let mut skeleton = SkeletonBuilder::new(source, detail);
     skeleton.extract(&tree)?;
@@ -123,7 +121,7 @@ impl<'a> SkeletonBuilder<'a> {
 
     fn extract_module_contents(&mut self, tree: &tree_sitter::Tree) -> Result<()> {
         self.extract_functions(tree)?;
-        
+
         if self.detail != DetailLevel::Minimal {
             self.extract_specs(tree)?;
             self.extract_docs(tree)?;
@@ -180,7 +178,10 @@ impl<'a> SkeletonBuilder<'a> {
 
             if !func_name.is_empty() {
                 if let Some(module) = self.find_module_for_line(line) {
-                    let existing = module.functions.iter_mut().find(|f| f.name == func_name && f.arity == arity);
+                    let existing = module
+                        .functions
+                        .iter_mut()
+                        .find(|f| f.name == func_name && f.arity == arity);
                     if existing.is_none() {
                         module.functions.push(FunctionSkeleton {
                             name: func_name,
@@ -218,10 +219,12 @@ impl<'a> SkeletonBuilder<'a> {
                 if capture.index == spec_content_idx {
                     let line = capture.node.start_position().row + 1;
                     let spec_text = self.node_text(&capture.node);
-                    
+
                     if let Some((func_name, _arity)) = self.parse_spec_function_name(&spec_text) {
                         if let Some(module) = self.find_module_for_line(line) {
-                            if let Some(func) = module.functions.iter_mut().find(|f| f.name == func_name) {
+                            if let Some(func) =
+                                module.functions.iter_mut().find(|f| f.name == func_name)
+                            {
                                 func.spec = Some(format!("@spec {}", spec_text));
                             }
                         }
@@ -423,7 +426,10 @@ impl<'a> SkeletonBuilder<'a> {
 
             if self.detail == DetailLevel::Detailed {
                 if let Some(ref moduledoc) = module.moduledoc {
-                    output.push_str(&format!("  @moduledoc \"\"\"\n  {}\n  \"\"\"\n\n", moduledoc));
+                    output.push_str(&format!(
+                        "  @moduledoc \"\"\"\n  {}\n  \"\"\"\n\n",
+                        moduledoc
+                    ));
                 }
 
                 for use_stmt in &module.uses {
@@ -435,7 +441,10 @@ impl<'a> SkeletonBuilder<'a> {
                 for import_stmt in &module.imports {
                     output.push_str(&format!("  import {}\n", import_stmt));
                 }
-                if !module.uses.is_empty() || !module.aliases.is_empty() || !module.imports.is_empty() {
+                if !module.uses.is_empty()
+                    || !module.aliases.is_empty()
+                    || !module.imports.is_empty()
+                {
                     output.push('\n');
                 }
 
@@ -451,7 +460,10 @@ impl<'a> SkeletonBuilder<'a> {
                 if struct_skel.fields.is_empty() {
                     output.push_str("  defstruct []\n\n");
                 } else {
-                    output.push_str(&format!("  defstruct [{}]\n\n", struct_skel.fields.join(", ")));
+                    output.push_str(&format!(
+                        "  defstruct [{}]\n\n",
+                        struct_skel.fields.join(", ")
+                    ));
                 }
             }
 
@@ -474,7 +486,13 @@ impl<'a> SkeletonBuilder<'a> {
                 let args = if func.arity == 0 {
                     String::new()
                 } else {
-                    format!("({})", (0..func.arity).map(|i| format!("arg{}", i + 1)).collect::<Vec<_>>().join(", "))
+                    format!(
+                        "({})",
+                        (0..func.arity)
+                            .map(|i| format!("arg{}", i + 1))
+                            .collect::<Vec<_>>()
+                            .join(", ")
+                    )
                 };
                 output.push_str(&format!("  {} {}{}\n", visibility, func.name, args));
             }

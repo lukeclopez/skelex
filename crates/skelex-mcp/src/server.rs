@@ -1,6 +1,5 @@
 use crate::protocol::*;
 use crate::tools::ToolRegistry;
-use skelex_core::Storage;
 use axum::{
     extract::State,
     http::StatusCode,
@@ -8,6 +7,7 @@ use axum::{
     Json, Router,
 };
 use serde_json::{json, Value};
+use skelex_core::Storage;
 use std::io::{BufRead, BufReader, Write};
 use std::net::SocketAddr;
 use std::path::PathBuf;
@@ -33,7 +33,10 @@ impl McpServer {
         }
     }
 
-    pub async fn run_http(db_path: PathBuf, port: u16) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    pub async fn run_http(
+        db_path: PathBuf,
+        port: u16,
+    ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         let addr = SocketAddr::from(([127, 0, 0, 1], port));
         info!("Starting MCP server on http://{}", addr);
 
@@ -52,7 +55,7 @@ impl McpServer {
 
         let listener = tokio::net::TcpListener::bind(addr).await?;
         info!("MCP server listening on http://{}", addr);
-        
+
         axum::serve(listener, app).await?;
         Ok(())
     }
@@ -205,8 +208,13 @@ impl McpServer {
             }
         };
 
-        debug!("Calling tool: {} with args: {:?}", call_params.name, call_params.arguments);
-        let result = self.tools.call_tool(&call_params.name, call_params.arguments);
+        debug!(
+            "Calling tool: {} with args: {:?}",
+            call_params.name, call_params.arguments
+        );
+        let result = self
+            .tools
+            .call_tool(&call_params.name, call_params.arguments);
 
         Some(JsonRpcResponse::success(
             id,
@@ -220,7 +228,7 @@ async fn handle_mcp_request(
     Json(request): Json<JsonRpcRequest>,
 ) -> (StatusCode, Json<JsonRpcResponse>) {
     let db_path = state.db_path.clone();
-    
+
     // Use spawn_blocking to handle database operations
     let result = tokio::task::spawn_blocking(move || {
         let storage = match Storage::open(&db_path) {
@@ -233,13 +241,13 @@ async fn handle_mcp_request(
                 );
             }
         };
-        
+
         let mut server = McpServer::new(storage);
         let message = serde_json::to_string(&request).unwrap_or_default();
-        
-        server.handle_message(&message).unwrap_or_else(|| {
-            JsonRpcResponse::success(None, json!({}))
-        })
+
+        server
+            .handle_message(&message)
+            .unwrap_or_else(|| JsonRpcResponse::success(None, json!({})))
     })
     .await;
 

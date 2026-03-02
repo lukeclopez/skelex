@@ -2,7 +2,7 @@
 use std::{fs, path::Path};
 
 const COMMANDS: &[&str] = &[
-    "index", "query", "stats", "callers", "callees", "viz", "mcp", "setup"
+    "index", "query", "stats", "callers", "callees", "viz", "mcp", "setup",
 ];
 
 #[test]

@@ -158,7 +158,7 @@ impl CapsuleGenerator {
         for pivot in pivot_nodes {
             // Get both callers and callees
             let function_sig = pivot.signature();
-            
+
             if let Ok(callers) = self.storage.find_callers(&function_sig, config.pivot_depth) {
                 for level in callers {
                     for node in level {
@@ -238,11 +238,7 @@ impl CapsuleGenerator {
                     .map(|n| n.module.clone())
                     .unwrap_or_default();
 
-                let reason = format!(
-                    "Match for '{}' ({} functions)",
-                    query,
-                    file_nodes.len()
-                );
+                let reason = format!("Match for '{}' ({} functions)", query, file_nodes.len());
 
                 pivots.push(PivotFile {
                     path: path.clone(),
@@ -339,7 +335,7 @@ pub fn estimate_tokens(text: &str) -> usize {
     // But also count whitespace-separated words
     let word_count = text.split_whitespace().count();
     let char_estimate = text.len() / 4;
-    
+
     // Use the larger of the two estimates
     word_count.max(char_estimate)
 }
@@ -348,10 +344,7 @@ impl ContextCapsule {
     pub fn to_text(&self) -> String {
         let mut output = String::new();
 
-        output.push_str(&format!(
-            "=== Context Capsule for '{}' ===\n",
-            self.query
-        ));
+        output.push_str(&format!("=== Context Capsule for '{}' ===\n", self.query));
         output.push_str(&format!(
             "Tokens: {} used, {} saved ({}% reduction)\n\n",
             self.tokens_used, self.tokens_saved, self.reduction_percent
@@ -360,10 +353,7 @@ impl ContextCapsule {
         if !self.pivots.is_empty() {
             output.push_str("## Pivot Files (full content)\n\n");
             for pivot in &self.pivots {
-                output.push_str(&format!(
-                    "### {} ({} tokens)\n",
-                    pivot.path, pivot.tokens
-                ));
+                output.push_str(&format!("### {} ({} tokens)\n", pivot.path, pivot.tokens));
                 output.push_str(&format!("// Reason: {}\n", pivot.reason));
                 output.push_str(&pivot.content);
                 output.push_str("\n\n");

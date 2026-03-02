@@ -50,15 +50,18 @@ fn send_mcp_request(request: &Value) -> Result<Value, String> {
         .map_err(|e| format!("Wait failed: {}", e))?;
 
     let stdout = String::from_utf8_lossy(&output.stdout);
-    
+
     // Find the first line that looks like JSON (starts with '{')
     let json_line = stdout
         .lines()
         .find(|line| line.trim_start().starts_with('{'))
         .unwrap_or("");
-    
+
     if json_line.is_empty() {
-        return Err(format!("No JSON response found in output: {}", &stdout[..stdout.len().min(200)]));
+        return Err(format!(
+            "No JSON response found in output: {}",
+            &stdout[..stdout.len().min(200)]
+        ));
     }
 
     serde_json::from_str(json_line).map_err(|e| format!("Parse failed: {} (got: {})", e, json_line))
@@ -78,7 +81,10 @@ fn jsonrpc_response_has_version() {
 
     match send_mcp_request(&request) {
         Ok(response) => {
-            assert_eq!(response["jsonrpc"], "2.0", "Response must have jsonrpc: 2.0");
+            assert_eq!(
+                response["jsonrpc"], "2.0",
+                "Response must have jsonrpc: 2.0"
+            );
         }
         Err(e) => {
             if e.contains("not found") {
@@ -121,7 +127,10 @@ fn jsonrpc_response_echoes_string_id() {
 
     match send_mcp_request(&request) {
         Ok(response) => {
-            assert_eq!(response["id"], "test-id-123", "Response id must match string id");
+            assert_eq!(
+                response["id"], "test-id-123",
+                "Response id must match string id"
+            );
         }
         Err(e) => {
             if e.contains("not found") {
@@ -142,8 +151,14 @@ fn jsonrpc_success_has_result_no_error() {
 
     match send_mcp_request(&request) {
         Ok(response) => {
-            assert!(response.get("result").is_some(), "Success response must have result");
-            assert!(response.get("error").is_none(), "Success response must not have error");
+            assert!(
+                response.get("result").is_some(),
+                "Success response must have result"
+            );
+            assert!(
+                response.get("error").is_none(),
+                "Success response must not have error"
+            );
         }
         Err(e) => {
             if e.contains("not found") {
@@ -164,7 +179,10 @@ fn jsonrpc_error_has_error_no_result() {
 
     match send_mcp_request(&request) {
         Ok(response) => {
-            assert!(response.get("error").is_some(), "Error response must have error");
+            assert!(
+                response.get("error").is_some(),
+                "Error response must have error"
+            );
             // Result should be null or absent
             let result = response.get("result");
             assert!(
@@ -191,7 +209,9 @@ fn jsonrpc_error_has_code_and_message() {
 
     match send_mcp_request(&request) {
         Ok(response) => {
-            let error = response.get("error").expect("Error response must have error");
+            let error = response
+                .get("error")
+                .expect("Error response must have error");
             assert!(error.get("code").is_some(), "Error must have code");
             assert!(error.get("message").is_some(), "Error must have message");
             assert!(error["code"].is_i64(), "Error code must be integer");
@@ -344,8 +364,13 @@ fn mcp_initialize_returns_capabilities() {
     match send_mcp_request(&request) {
         Ok(response) => {
             let result = response.get("result").expect("Should have result");
-            let capabilities = result.get("capabilities").expect("Should have capabilities");
-            assert!(capabilities.get("tools").is_some(), "Should declare tools capability");
+            let capabilities = result
+                .get("capabilities")
+                .expect("Should have capabilities");
+            assert!(
+                capabilities.get("tools").is_some(),
+                "Should declare tools capability"
+            );
         }
         Err(e) => {
             if e.contains("not found") {
@@ -367,7 +392,10 @@ fn mcp_initialize_missing_params_fails() {
 
     match send_mcp_request(&request) {
         Ok(response) => {
-            assert!(response.get("error").is_some(), "Should fail without params");
+            assert!(
+                response.get("error").is_some(),
+                "Should fail without params"
+            );
         }
         Err(e) => {
             if e.contains("not found") {
@@ -427,10 +455,7 @@ fn mcp_tools_list_has_required_tools() {
         Ok(response) => {
             let result = response.get("result").expect("Should have result");
             let tools = result["tools"].as_array().expect("tools must be array");
-            let tool_names: Vec<&str> = tools
-                .iter()
-                .filter_map(|t| t["name"].as_str())
-                .collect();
+            let tool_names: Vec<&str> = tools.iter().filter_map(|t| t["name"].as_str()).collect();
 
             for expected in expected_tools {
                 assert!(
@@ -465,9 +490,18 @@ fn mcp_tool_has_required_fields() {
             for tool in tools {
                 assert!(tool.get("name").is_some(), "Tool must have name");
                 assert!(tool["name"].is_string(), "Tool name must be string");
-                assert!(tool.get("description").is_some(), "Tool must have description");
-                assert!(tool["description"].is_string(), "Tool description must be string");
-                assert!(tool.get("inputSchema").is_some(), "Tool must have inputSchema");
+                assert!(
+                    tool.get("description").is_some(),
+                    "Tool must have description"
+                );
+                assert!(
+                    tool["description"].is_string(),
+                    "Tool description must be string"
+                );
+                assert!(
+                    tool.get("inputSchema").is_some(),
+                    "Tool must have inputSchema"
+                );
                 assert_eq!(
                     tool["inputSchema"]["type"], "object",
                     "inputSchema type must be object"
@@ -503,7 +537,10 @@ fn mcp_tools_call_returns_content() {
             let result = response.get("result").expect("Should have result");
             let content = result.get("content").expect("Should have content");
             assert!(content.is_array(), "content must be array");
-            assert!(!content.as_array().unwrap().is_empty(), "content must not be empty");
+            assert!(
+                !content.as_array().unwrap().is_empty(),
+                "content must not be empty"
+            );
         }
         Err(e) => {
             if e.contains("not found") {
@@ -589,7 +626,10 @@ fn mcp_tools_call_unknown_tool_is_error() {
     match send_mcp_request(&request) {
         Ok(response) => {
             let result = response.get("result").expect("Should have result");
-            assert_eq!(result["isError"], true, "Unknown tool should set isError: true");
+            assert_eq!(
+                result["isError"], true,
+                "Unknown tool should set isError: true"
+            );
         }
         Err(e) => {
             if e.contains("not found") {

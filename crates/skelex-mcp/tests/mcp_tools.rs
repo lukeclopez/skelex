@@ -59,7 +59,7 @@ fn call_tool(name: &str, arguments: Value) -> Result<Value, String> {
         .map_err(|e| format!("Wait failed: {}", e))?;
 
     let stdout = String::from_utf8_lossy(&output.stdout);
-    
+
     // Find the first line that looks like JSON (starts with '{')
     let json_line = stdout
         .lines()
@@ -70,8 +70,8 @@ fn call_tool(name: &str, arguments: Value) -> Result<Value, String> {
         return Err(format!("No JSON response found"));
     }
 
-    let response: Value = serde_json::from_str(json_line)
-        .map_err(|e| format!("Parse failed: {}", e))?;
+    let response: Value =
+        serde_json::from_str(json_line).map_err(|e| format!("Parse failed: {}", e))?;
 
     response
         .get("result")
@@ -122,7 +122,10 @@ fn tool_search_code_with_limit() {
 
 #[test]
 fn tool_search_code_centrality_mode() {
-    match call_tool("search_code", json!({ "query": "Controller", "mode": "centrality" })) {
+    match call_tool(
+        "search_code",
+        json!({ "query": "Controller", "mode": "centrality" }),
+    ) {
         Ok(result) => {
             assert!(!is_error(&result), "centrality mode should succeed");
         }
@@ -133,7 +136,10 @@ fn tool_search_code_centrality_mode() {
 
 #[test]
 fn tool_search_code_dependencies_mode() {
-    match call_tool("search_code", json!({ "query": "Repo", "mode": "dependencies" })) {
+    match call_tool(
+        "search_code",
+        json!({ "query": "Repo", "mode": "dependencies" }),
+    ) {
         Ok(result) => {
             assert!(!is_error(&result), "dependencies mode should succeed");
         }
@@ -144,7 +150,10 @@ fn tool_search_code_dependencies_mode() {
 
 #[test]
 fn tool_search_code_dependents_mode() {
-    match call_tool("search_code", json!({ "query": "Repo", "mode": "dependents" })) {
+    match call_tool(
+        "search_code",
+        json!({ "query": "Repo", "mode": "dependents" }),
+    ) {
         Ok(result) => {
             assert!(!is_error(&result), "dependents mode should succeed");
         }
@@ -155,7 +164,10 @@ fn tool_search_code_dependents_mode() {
 
 #[test]
 fn tool_search_code_invalid_mode_fails() {
-    match call_tool("search_code", json!({ "query": "Repo", "mode": "invalid_mode" })) {
+    match call_tool(
+        "search_code",
+        json!({ "query": "Repo", "mode": "invalid_mode" }),
+    ) {
         Ok(result) => {
             assert!(is_error(&result), "invalid mode should fail");
         }
@@ -170,7 +182,10 @@ fn tool_search_code_missing_query_fails() {
         Ok(result) => {
             assert!(is_error(&result), "missing query should fail");
             let text = get_tool_text(&result);
-            assert!(text.contains("query") || text.contains("Missing"), "Should mention missing param");
+            assert!(
+                text.contains("query") || text.contains("Missing"),
+                "Should mention missing param"
+            );
         }
         Err(e) if e.contains("not found") => return,
         Err(e) => panic!("Tool call failed: {}", e),
@@ -239,7 +254,10 @@ fn tool_find_callers_basic() {
 
 #[test]
 fn tool_find_callers_with_depth() {
-    match call_tool("find_callers", json!({ "function": "QRGoat.Repo.get/2", "depth": 2 })) {
+    match call_tool(
+        "find_callers",
+        json!({ "function": "QRGoat.Repo.get/2", "depth": 2 }),
+    ) {
         Ok(result) => {
             assert!(!is_error(&result), "find_callers with depth should succeed");
         }
@@ -276,7 +294,10 @@ fn tool_find_callees_basic() {
 
 #[test]
 fn tool_find_callees_with_depth() {
-    match call_tool("find_callees", json!({ "function": "QRGoat.Repo.get/2", "depth": 3 })) {
+    match call_tool(
+        "find_callees",
+        json!({ "function": "QRGoat.Repo.get/2", "depth": 3 }),
+    ) {
         Ok(result) => {
             assert!(!is_error(&result), "find_callees with depth should succeed");
         }
@@ -302,7 +323,10 @@ fn tool_find_callees_missing_function_fails() {
 
 #[test]
 fn tool_get_impact_graph_tree_format() {
-    match call_tool("get_impact_graph", json!({ "symbol": "QRGoat.Repo.get/2", "format": "tree" })) {
+    match call_tool(
+        "get_impact_graph",
+        json!({ "symbol": "QRGoat.Repo.get/2", "format": "tree" }),
+    ) {
         Ok(result) => {
             assert!(!is_error(&result), "get_impact_graph tree should succeed");
             let text = get_tool_text(&result);
@@ -318,7 +342,10 @@ fn tool_get_impact_graph_tree_format() {
 
 #[test]
 fn tool_get_impact_graph_list_format() {
-    match call_tool("get_impact_graph", json!({ "symbol": "QRGoat.Repo.get/2", "format": "list" })) {
+    match call_tool(
+        "get_impact_graph",
+        json!({ "symbol": "QRGoat.Repo.get/2", "format": "list" }),
+    ) {
         Ok(result) => {
             assert!(!is_error(&result), "get_impact_graph list should succeed");
         }
@@ -329,9 +356,15 @@ fn tool_get_impact_graph_list_format() {
 
 #[test]
 fn tool_get_impact_graph_mermaid_format() {
-    match call_tool("get_impact_graph", json!({ "symbol": "QRGoat.Repo.get/2", "format": "mermaid" })) {
+    match call_tool(
+        "get_impact_graph",
+        json!({ "symbol": "QRGoat.Repo.get/2", "format": "mermaid" }),
+    ) {
         Ok(result) => {
-            assert!(!is_error(&result), "get_impact_graph mermaid should succeed");
+            assert!(
+                !is_error(&result),
+                "get_impact_graph mermaid should succeed"
+            );
             let text = get_tool_text(&result);
             // Mermaid format should contain flowchart or no callers message
             assert!(
@@ -346,9 +379,15 @@ fn tool_get_impact_graph_mermaid_format() {
 
 #[test]
 fn tool_get_impact_graph_with_depth() {
-    match call_tool("get_impact_graph", json!({ "symbol": "QRGoat.Repo.get/2", "depth": 3 })) {
+    match call_tool(
+        "get_impact_graph",
+        json!({ "symbol": "QRGoat.Repo.get/2", "depth": 3 }),
+    ) {
         Ok(result) => {
-            assert!(!is_error(&result), "get_impact_graph with depth should succeed");
+            assert!(
+                !is_error(&result),
+                "get_impact_graph with depth should succeed"
+            );
         }
         Err(e) if e.contains("not found") => return,
         Err(e) => panic!("Tool call failed: {}", e),
@@ -394,7 +433,10 @@ fn tool_get_skeleton_missing_files_fails() {
 
 #[test]
 fn tool_get_skeleton_nonexistent_file_handles_gracefully() {
-    match call_tool("get_skeleton", json!({ "files": ["/nonexistent/path/file.ex"] })) {
+    match call_tool(
+        "get_skeleton",
+        json!({ "files": ["/nonexistent/path/file.ex"] }),
+    ) {
         Ok(result) => {
             // Should not crash, may show error in output
             let text = get_tool_text(&result);
@@ -411,7 +453,10 @@ fn tool_get_skeleton_nonexistent_file_handles_gracefully() {
 #[test]
 fn tool_get_skeleton_detail_levels() {
     for detail in ["minimal", "standard", "detailed"] {
-        match call_tool("get_skeleton", json!({ "files": ["/nonexistent.ex"], "detail": detail })) {
+        match call_tool(
+            "get_skeleton",
+            json!({ "files": ["/nonexistent.ex"], "detail": detail }),
+        ) {
             Ok(_) => {
                 // Just verifying it doesn't crash with different detail levels
             }
@@ -443,9 +488,15 @@ fn tool_get_context_capsule_basic() {
 
 #[test]
 fn tool_get_context_capsule_with_token_budget() {
-    match call_tool("get_context_capsule", json!({ "query": "Repo", "max_tokens": 2000 })) {
+    match call_tool(
+        "get_context_capsule",
+        json!({ "query": "Repo", "max_tokens": 2000 }),
+    ) {
         Ok(result) => {
-            assert!(!is_error(&result), "get_context_capsule with budget should succeed");
+            assert!(
+                !is_error(&result),
+                "get_context_capsule with budget should succeed"
+            );
         }
         Err(e) if e.contains("not found") => return,
         Err(e) => panic!("Tool call failed: {}", e),
@@ -454,9 +505,15 @@ fn tool_get_context_capsule_with_token_budget() {
 
 #[test]
 fn tool_get_context_capsule_with_depth() {
-    match call_tool("get_context_capsule", json!({ "query": "Repo", "pivot_depth": 3 })) {
+    match call_tool(
+        "get_context_capsule",
+        json!({ "query": "Repo", "pivot_depth": 3 }),
+    ) {
         Ok(result) => {
-            assert!(!is_error(&result), "get_context_capsule with depth should succeed");
+            assert!(
+                !is_error(&result),
+                "get_context_capsule with depth should succeed"
+            );
         }
         Err(e) if e.contains("not found") => return,
         Err(e) => panic!("Tool call failed: {}", e),
@@ -465,9 +522,15 @@ fn tool_get_context_capsule_with_depth() {
 
 #[test]
 fn tool_get_context_capsule_include_tests() {
-    match call_tool("get_context_capsule", json!({ "query": "Repo", "include_tests": true })) {
+    match call_tool(
+        "get_context_capsule",
+        json!({ "query": "Repo", "include_tests": true }),
+    ) {
         Ok(result) => {
-            assert!(!is_error(&result), "get_context_capsule with tests should succeed");
+            assert!(
+                !is_error(&result),
+                "get_context_capsule with tests should succeed"
+            );
         }
         Err(e) if e.contains("not found") => return,
         Err(e) => panic!("Tool call failed: {}", e),
@@ -477,9 +540,16 @@ fn tool_get_context_capsule_include_tests() {
 #[test]
 fn tool_get_context_capsule_skeleton_detail() {
     for detail in ["minimal", "standard", "detailed"] {
-        match call_tool("get_context_capsule", json!({ "query": "Repo", "skeleton_detail": detail })) {
+        match call_tool(
+            "get_context_capsule",
+            json!({ "query": "Repo", "skeleton_detail": detail }),
+        ) {
             Ok(result) => {
-                assert!(!is_error(&result), "skeleton_detail={} should succeed", detail);
+                assert!(
+                    !is_error(&result),
+                    "skeleton_detail={} should succeed",
+                    detail
+                );
             }
             Err(e) if e.contains("not found") => return,
             Err(e) => panic!("Tool call failed: {}", e),
@@ -489,7 +559,10 @@ fn tool_get_context_capsule_skeleton_detail() {
 
 #[test]
 fn tool_get_context_capsule_json_format() {
-    match call_tool("get_context_capsule", json!({ "query": "Repo", "format": "json" })) {
+    match call_tool(
+        "get_context_capsule",
+        json!({ "query": "Repo", "format": "json" }),
+    ) {
         Ok(result) => {
             assert!(!is_error(&result), "json format should succeed");
             let text = get_tool_text(&result);
@@ -508,7 +581,10 @@ fn tool_get_context_capsule_json_format() {
 
 #[test]
 fn tool_get_context_capsule_text_format() {
-    match call_tool("get_context_capsule", json!({ "query": "Repo", "format": "text" })) {
+    match call_tool(
+        "get_context_capsule",
+        json!({ "query": "Repo", "format": "text" }),
+    ) {
         Ok(result) => {
             assert!(!is_error(&result), "text format should succeed");
         }
@@ -556,7 +632,11 @@ fn tool_handles_special_characters_in_query() {
         match call_tool("search_code", json!({ "query": query })) {
             Ok(result) => {
                 // Should not crash
-                assert!(!is_error(&result) || is_error(&result), "Should handle: {}", query);
+                assert!(
+                    !is_error(&result) || is_error(&result),
+                    "Should handle: {}",
+                    query
+                );
             }
             Err(e) if e.contains("not found") => return,
             Err(e) => panic!("Tool crashed on query '{}': {}", query, e),
@@ -611,7 +691,10 @@ fn tool_handles_zero_limit() {
 
 #[test]
 fn tool_handles_negative_depth() {
-    match call_tool("find_callers", json!({ "function": "Repo.get/2", "depth": -1 })) {
+    match call_tool(
+        "find_callers",
+        json!({ "function": "Repo.get/2", "depth": -1 }),
+    ) {
         Ok(_) => {
             // Should handle gracefully
         }

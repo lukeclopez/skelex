@@ -43,13 +43,11 @@ pub fn execute(input: IndexInput) -> Result<(), AppError> {
 
     let results: Vec<_> = files
         .par_iter()
-        .filter_map(|path| {
-            match parse_file(path) {
-                Ok(result) => Some(result),
-                Err(e) => {
-                    tracing::warn!("Failed to parse {}: {}", path.display(), e);
-                    None
-                }
+        .filter_map(|path| match parse_file(path) {
+            Ok(result) => Some(result),
+            Err(e) => {
+                tracing::warn!("Failed to parse {}: {}", path.display(), e);
+                None
             }
         })
         .collect();

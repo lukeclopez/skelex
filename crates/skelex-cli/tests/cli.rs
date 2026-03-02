@@ -212,7 +212,14 @@ fn query_with_limit() {
     }
 
     skelex()
-        .args(["query", "Repo", "--database", db.to_str().unwrap(), "-n", "5"])
+        .args([
+            "query",
+            "Repo",
+            "--database",
+            db.to_str().unwrap(),
+            "-n",
+            "5",
+        ])
         .assert()
         .success();
 }
@@ -225,7 +232,14 @@ fn query_centrality_mode() {
     }
 
     skelex()
-        .args(["query", "Controller", "--database", db.to_str().unwrap(), "--mode", "centrality"])
+        .args([
+            "query",
+            "Controller",
+            "--database",
+            db.to_str().unwrap(),
+            "--mode",
+            "centrality",
+        ])
         .assert()
         .success();
 }
@@ -238,7 +252,14 @@ fn query_dependencies_mode() {
     }
 
     skelex()
-        .args(["query", "Repo", "--database", db.to_str().unwrap(), "--mode", "dependencies"])
+        .args([
+            "query",
+            "Repo",
+            "--database",
+            db.to_str().unwrap(),
+            "--mode",
+            "dependencies",
+        ])
         .assert()
         .success();
 }
@@ -251,7 +272,14 @@ fn query_dependents_mode() {
     }
 
     skelex()
-        .args(["query", "Repo", "--database", db.to_str().unwrap(), "--mode", "dependents"])
+        .args([
+            "query",
+            "Repo",
+            "--database",
+            db.to_str().unwrap(),
+            "--mode",
+            "dependents",
+        ])
         .assert()
         .success();
 }
@@ -264,7 +292,12 @@ fn query_no_results_succeeds() {
     }
 
     skelex()
-        .args(["query", "XyzNonExistentThing123", "--database", db.to_str().unwrap()])
+        .args([
+            "query",
+            "XyzNonExistentThing123",
+            "--database",
+            db.to_str().unwrap(),
+        ])
         .assert()
         .success()
         .stdout(predicate::str::contains("No results"));
@@ -282,7 +315,12 @@ fn callers_basic() {
     }
 
     skelex()
-        .args(["callers", "QRGoat.Repo.get/2", "--database", db.to_str().unwrap()])
+        .args([
+            "callers",
+            "QRGoat.Repo.get/2",
+            "--database",
+            db.to_str().unwrap(),
+        ])
         .assert()
         .success();
 }
@@ -295,7 +333,14 @@ fn callers_with_depth() {
     }
 
     skelex()
-        .args(["callers", "QRGoat.Repo.get/2", "--database", db.to_str().unwrap(), "-d", "2"])
+        .args([
+            "callers",
+            "QRGoat.Repo.get/2",
+            "--database",
+            db.to_str().unwrap(),
+            "-d",
+            "2",
+        ])
         .assert()
         .success();
 }
@@ -308,7 +353,12 @@ fn callees_basic() {
     }
 
     skelex()
-        .args(["callees", "QRGoat.Repo.get/2", "--database", db.to_str().unwrap()])
+        .args([
+            "callees",
+            "QRGoat.Repo.get/2",
+            "--database",
+            db.to_str().unwrap(),
+        ])
         .assert()
         .success();
 }
@@ -321,7 +371,14 @@ fn callees_with_depth() {
     }
 
     skelex()
-        .args(["callees", "QRGoat.Repo.get/2", "--database", db.to_str().unwrap(), "-d", "3"])
+        .args([
+            "callees",
+            "QRGoat.Repo.get/2",
+            "--database",
+            db.to_str().unwrap(),
+            "-d",
+            "3",
+        ])
         .assert()
         .success();
 }
@@ -478,10 +535,7 @@ fn missing_command_shows_help() {
 
 #[test]
 fn invalid_command_fails() {
-    skelex()
-        .arg("invalid_command_xyz")
-        .assert()
-        .failure();
+    skelex().arg("invalid_command_xyz").assert().failure();
 }
 
 #[test]
@@ -494,8 +548,5 @@ fn query_missing_db_fails() {
 
 #[test]
 fn viz_missing_db_fails() {
-    skelex()
-        .args(["viz", "nonexistent.db"])
-        .assert()
-        .failure();
+    skelex().args(["viz", "nonexistent.db"]).assert().failure();
 }

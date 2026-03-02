@@ -146,13 +146,11 @@ pub fn parse_source(source: &str, path: &Path) -> Result<ParseResult> {
     let language = get_language();
     parser.set_language(&language)?;
 
-    let tree = parser
-        .parse(source, None)
-        .ok_or_else(|| AppError::Parse {
-            message: "Failed to parse file".to_string(),
-            file: Some(path.display().to_string()),
-            line: None,
-        })?;
+    let tree = parser.parse(source, None).ok_or_else(|| AppError::Parse {
+        message: "Failed to parse file".to_string(),
+        file: Some(path.display().to_string()),
+        line: None,
+    })?;
 
     let mut result = ParseResult {
         file_path: path.to_path_buf(),
@@ -169,9 +167,21 @@ pub fn parse_source(source: &str, path: &Path) -> Result<ParseResult> {
     extract_modules(source, &tree, &mut result.modules)?;
     extract_functions(source, &tree, &mut result.functions, &result.modules)?;
     extract_imports(source, &tree, &mut result.imports, &result.modules)?;
-    extract_aliases(source, &tree, &mut result.aliases, &mut alias_map, &result.modules)?;
+    extract_aliases(
+        source,
+        &tree,
+        &mut result.aliases,
+        &mut alias_map,
+        &result.modules,
+    )?;
     extract_uses(source, &tree, &mut result.uses, &result.modules)?;
-    extract_calls(source, &tree, &mut result.calls, &result.modules, &alias_map)?;
+    extract_calls(
+        source,
+        &tree,
+        &mut result.calls,
+        &result.modules,
+        &alias_map,
+    )?;
 
     debug!(
         "Parsed {}: {} modules, {} functions, {} calls",
@@ -184,7 +194,11 @@ pub fn parse_source(source: &str, path: &Path) -> Result<ParseResult> {
     Ok(result)
 }
 
-fn extract_modules(source: &str, tree: &tree_sitter::Tree, modules: &mut Vec<ModuleDecl>) -> Result<()> {
+fn extract_modules(
+    source: &str,
+    tree: &tree_sitter::Tree,
+    modules: &mut Vec<ModuleDecl>,
+) -> Result<()> {
     let language = get_language();
     let query_str = r#"
         (call
@@ -206,10 +220,7 @@ fn extract_modules(source: &str, tree: &tree_sitter::Tree, modules: &mut Vec<Mod
                 let name = node_text(source, &node);
                 let line = node.start_position().row + 1;
 
-                modules.push(ModuleDecl {
-                    name,
-                    line,
-                });
+                modules.push(ModuleDecl { name, line });
             }
         }
     }
@@ -346,9 +357,9 @@ fn extract_aliases(
                 let module = find_enclosing_module(line, modules);
 
                 let as_name = extract_alias_as_name(source, &node);
-                let short_name = as_name.clone().unwrap_or_else(|| {
-                    target.split('.').last().unwrap_or(&target).to_string()
-                });
+                let short_name = as_name
+                    .clone()
+                    .unwrap_or_else(|| target.split('.').last().unwrap_or(&target).to_string());
 
                 alias_map.insert(short_name, target.clone());
 
@@ -370,10 +381,7 @@ fn extract_alias_as_name(source: &str, node: &tree_sitter::Node) -> Option<Strin
         if let Some(sibling) = parent.next_sibling() {
             let text = node_text(source, &sibling);
             if text.contains("as:") {
-                return text
-                    .split("as:")
-                    .nth(1)
-                    .map(|s| s.trim().to_string());
+                return text.split("as:").nth(1).map(|s| s.trim().to_string());
             }
         }
     }
@@ -492,9 +500,30 @@ fn extract_calls(
     let local_args_idx = local_query.capture_index_for_name("args");
 
     let keywords = [
-        "def", "defp", "defmodule", "defmacro", "defmacrop", "defstruct", "defprotocol",
-        "defimpl", "import", "alias", "use", "require", "if", "unless", "case", "cond",
-        "with", "for", "try", "receive", "raise", "throw", "quote", "unquote",
+        "def",
+        "defp",
+        "defmodule",
+        "defmacro",
+        "defmacrop",
+        "defstruct",
+        "defprotocol",
+        "defimpl",
+        "import",
+        "alias",
+        "use",
+        "require",
+        "if",
+        "unless",
+        "case",
+        "cond",
+        "with",
+        "for",
+        "try",
+        "receive",
+        "raise",
+        "throw",
+        "quote",
+        "unquote",
     ];
 
     for match_ in cursor.matches(&local_query, tree.root_node(), source.as_bytes()) {
@@ -530,7 +559,10 @@ fn extract_calls(
 }
 
 fn looks_like_module(name: &str) -> bool {
-    name.chars().next().map(|c| c.is_uppercase()).unwrap_or(false)
+    name.chars()
+        .next()
+        .map(|c| c.is_uppercase())
+        .unwrap_or(false)
 }
 
 fn find_enclosing_module(line: usize, modules: &[ModuleDecl]) -> String {
@@ -567,7 +599,11 @@ fn find_enclosing_function(line: usize, source: &str, tree: &tree_sitter::Tree) 
                 let func_line = capture.node.start_position().row + 1;
                 if func_line <= line {
                     let func_name = node_text(source, &capture.node);
-                    if best_match.as_ref().map(|(l, _)| func_line > *l).unwrap_or(true) {
+                    if best_match
+                        .as_ref()
+                        .map(|(l, _)| func_line > *l)
+                        .unwrap_or(true)
+                    {
                         best_match = Some((func_line, func_name));
                     }
                 }

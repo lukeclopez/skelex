@@ -161,8 +161,9 @@ fn setup_tracing(verbose: bool) -> Result<(), AppError> {
         .with_target(false)
         .finish();
 
-    tracing::subscriber::set_global_default(subscriber)
-        .map_err(|e| AppError::Validation { message: e.to_string() })
+    tracing::subscriber::set_global_default(subscriber).map_err(|e| AppError::Validation {
+        message: e.to_string(),
+    })
 }
 
 fn main() -> Result<(), AppError> {
@@ -170,7 +171,11 @@ fn main() -> Result<(), AppError> {
     setup_tracing(cli.verbose)?;
 
     match cli.command {
-        Commands::Index { paths, output, jobs } => {
+        Commands::Index {
+            paths,
+            output,
+            jobs,
+        } => {
             info!("Indexing files...");
             let input = commands::index::IndexInput {
                 patterns: paths,
@@ -180,7 +185,12 @@ fn main() -> Result<(), AppError> {
             commands::index::execute(input)?;
         }
 
-        Commands::Query { query, database, mode, limit } => {
+        Commands::Query {
+            query,
+            database,
+            mode,
+            limit,
+        } => {
             let mode = match mode {
                 CliQueryMode::Search => commands::query::QueryMode::Search,
                 CliQueryMode::Centrality => commands::query::QueryMode::Centrality,
@@ -197,7 +207,13 @@ fn main() -> Result<(), AppError> {
             print_query_result(&result);
         }
 
-        Commands::Viz { database, output, filter, open, format } => {
+        Commands::Viz {
+            database,
+            output,
+            filter,
+            open,
+            format,
+        } => {
             let input = commands::viz::VizInput {
                 database,
                 output,
@@ -214,7 +230,11 @@ fn main() -> Result<(), AppError> {
             print_stats(&result.stats);
         }
 
-        Commands::Callers { function, database, depth } => {
+        Commands::Callers {
+            function,
+            database,
+            depth,
+        } => {
             let input = commands::callers::CallersInput {
                 function,
                 database,
@@ -224,7 +244,11 @@ fn main() -> Result<(), AppError> {
             print_caller_callee_result(&result.function, &result.levels, "Callers");
         }
 
-        Commands::Callees { function, database, depth } => {
+        Commands::Callees {
+            function,
+            database,
+            depth,
+        } => {
             let input = commands::callees::CalleesInput {
                 function,
                 database,
@@ -234,7 +258,11 @@ fn main() -> Result<(), AppError> {
             print_caller_callee_result(&result.function, &result.levels, "Callees");
         }
 
-        Commands::Mcp { database, stdio, port } => {
+        Commands::Mcp {
+            database,
+            stdio,
+            port,
+        } => {
             let input = commands::mcp::McpInput {
                 database,
                 stdio,
@@ -287,11 +315,7 @@ fn print_query_result(result: &commands::query::QueryResult) {
     }
 }
 
-fn print_caller_callee_result(
-    function: &str,
-    levels: &[Vec<skelex_core::GraphNode>],
-    label: &str,
-) {
+fn print_caller_callee_result(function: &str, levels: &[Vec<skelex_core::GraphNode>], label: &str) {
     if levels.is_empty() || levels.iter().all(|l| l.is_empty()) {
         println!("No {} found for '{}'", label.to_lowercase(), function);
         return;
