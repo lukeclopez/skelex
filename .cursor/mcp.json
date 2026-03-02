@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "skelex": {
+      "args": [
+        "mcp",
+        "--stdio"
+      ],
+      "command": "skelex"
+    }
+  }
+}
