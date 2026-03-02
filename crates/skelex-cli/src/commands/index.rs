@@ -3,7 +3,7 @@ use skelex_core::{collect_files, parse_file, AppError, DependencyGraph, Storage}
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Instant;
-use tracing::info;
+use tracing::{info, info_span};
 
 pub struct IndexInput {
     pub patterns: Vec<String>,
@@ -12,6 +12,17 @@ pub struct IndexInput {
 }
 
 pub fn execute(input: IndexInput) -> Result<(), AppError> {
+    let span = info_span!(
+        "cmd.index",
+        patterns = ?input.patterns,
+        output = %input.output.display(),
+        file_count = tracing::field::Empty,
+        node_count = tracing::field::Empty,
+        edge_count = tracing::field::Empty,
+        duration_ms = tracing::field::Empty,
+    );
+    let _guard = span.enter();
+
     let start = Instant::now();
 
     if let Some(j) = input.jobs {
@@ -21,6 +32,7 @@ pub fn execute(input: IndexInput) -> Result<(), AppError> {
     }
 
     let files = collect_files(&input.patterns)?;
+    tracing::Span::current().record("file_count", files.len());
     info!("Found {} Elixir files", files.len());
 
     if files.is_empty() {
@@ -53,6 +65,8 @@ pub fn execute(input: IndexInput) -> Result<(), AppError> {
 
     let node_count = dep_graph.node_count();
     let edge_count = dep_graph.edge_count();
+    tracing::Span::current().record("node_count", node_count);
+    tracing::Span::current().record("edge_count", edge_count);
 
     info!(
         "Built graph with {} nodes and {} edges",
@@ -63,6 +77,7 @@ pub fn execute(input: IndexInput) -> Result<(), AppError> {
     storage.save_graph(&dep_graph)?;
 
     let duration = start.elapsed();
+    tracing::Span::current().record("duration_ms", duration.as_millis() as u64);
     info!(
         "Indexing complete in {:.2}s. Database saved to {}",
         duration.as_secs_f64(),

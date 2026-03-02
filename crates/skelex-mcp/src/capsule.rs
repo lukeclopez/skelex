@@ -110,14 +110,14 @@ impl CapsuleGenerator {
         // Score by search relevance (position in results)
         for (i, node) in search_results.iter().enumerate() {
             let relevance_score = 1.0 - (i as f64 / 50.0);
-            scored.insert(node.id.clone(), (node.clone(), relevance_score * 0.6));
+            scored.insert(node.id.to_string(), (node.clone(), relevance_score * 0.6));
         }
 
         // Add centrality score
         for (i, node) in centrality_results.iter().enumerate() {
             let centrality_score = 1.0 - (i as f64 / 50.0);
             scored
-                .entry(node.id.clone())
+                .entry(node.id.to_string())
                 .and_modify(|(_, score)| *score += centrality_score * 0.4)
                 .or_insert((node.clone(), centrality_score * 0.4));
         }
@@ -152,7 +152,7 @@ impl CapsuleGenerator {
         config: &CapsuleConfig,
     ) -> Result<Vec<GraphNode>> {
         let mut supporting = Vec::new();
-        let mut seen: HashSet<String> = pivot_nodes.iter().map(|n| n.id.clone()).collect();
+        let mut seen: HashSet<String> = pivot_nodes.iter().map(|n| n.id.to_string()).collect();
 
         // BFS from each pivot node
         for pivot in pivot_nodes {
@@ -162,7 +162,7 @@ impl CapsuleGenerator {
             if let Ok(callers) = self.storage.find_callers(&function_sig, config.pivot_depth) {
                 for level in callers {
                     for node in level {
-                        if seen.insert(node.id.clone()) {
+                        if seen.insert(node.id.to_string()) {
                             // Filter test files if not included
                             if !config.include_tests {
                                 if let Some(ref path) = node.file_path {
@@ -180,7 +180,7 @@ impl CapsuleGenerator {
             if let Ok(callees) = self.storage.find_callees(&function_sig, config.pivot_depth) {
                 for level in callees {
                     for node in level {
-                        if seen.insert(node.id.clone()) {
+                        if seen.insert(node.id.to_string()) {
                             if !config.include_tests {
                                 if let Some(ref path) = node.file_path {
                                     if path.contains("/test/") || path.ends_with("_test.exs") {

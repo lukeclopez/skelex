@@ -18,7 +18,7 @@ pub fn to_dot(graph: &DependencyGraph, filter: Option<&str>) -> Result<String> {
             }
         }
 
-        let node_id = escape_dot_id(&node.id);
+        let node_id = escape_dot_id(node.id.as_str());
         let label = escape_dot_label(&node.signature());
 
         let (shape, color) = match node.node_type {
@@ -56,8 +56,8 @@ pub fn to_dot(graph: &DependencyGraph, filter: Option<&str>) -> Result<String> {
             }
         }
 
-        let from_id = escape_dot_id(&from.id);
-        let to_id = escape_dot_id(&to.id);
+        let from_id = escape_dot_id(from.id.as_str());
+        let to_id = escape_dot_id(to.id.as_str());
 
         let (style, color) = match edge.edge_type {
             EdgeType::Call => ("solid", "#2C3E50"),
@@ -148,7 +148,7 @@ pub fn to_json(graph: &DependencyGraph, filter: Option<&str>) -> Result<String> 
         }
 
         nodes.push(JsonNode {
-            id: node.id.clone(),
+            id: node.id.to_string(),
             label: node.signature(),
             node_type: format!("{:?}", node.node_type).to_lowercase(),
             module: node.module.clone(),
@@ -168,8 +168,8 @@ pub fn to_json(graph: &DependencyGraph, filter: Option<&str>) -> Result<String> 
         }
 
         edges.push(JsonEdge {
-            from: from.id.clone(),
-            to: to.id.clone(),
+            from: from.id.to_string(),
+            to: to.id.to_string(),
             edge_type: edge.edge_type.to_string(),
             line: edge.line,
         });

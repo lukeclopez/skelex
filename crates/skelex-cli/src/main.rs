@@ -3,6 +3,7 @@ mod viz;
 
 use clap::{Parser, Subcommand};
 use skelex_core::AppError;
+use std::num::NonZeroUsize;
 use std::path::PathBuf;
 use tracing::{info, Level};
 use tracing_subscriber::FmtSubscriber;
@@ -49,9 +50,9 @@ enum Commands {
         #[arg(short, long, default_value = "search")]
         mode: CliQueryMode,
 
-        /// Maximum number of results
+        /// Maximum number of results (must be > 0)
         #[arg(short = 'n', long, default_value = "20")]
-        limit: usize,
+        limit: NonZeroUsize,
     },
 
     /// Visualize the dependency graph

@@ -3,6 +3,53 @@ use petgraph::graph::{DiGraph, NodeIndex};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
+// ============================================================================
+// Type-Safe NodeId (Newtype Pattern)
+// ============================================================================
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct NodeId(String);
+
+impl NodeId {
+    pub fn module(name: &str) -> Self {
+        Self(format!("module:{}", name))
+    }
+
+    pub fn function(module: &str, func: &str, arity: usize) -> Self {
+        Self(format!("function:{}:{}/{}", module, func, arity))
+    }
+
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+
+    pub fn is_module(&self) -> bool {
+        self.0.starts_with("module:")
+    }
+
+    pub fn is_function(&self) -> bool {
+        self.0.starts_with("function:")
+    }
+}
+
+impl std::fmt::Display for NodeId {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
+impl From<String> for NodeId {
+    fn from(s: String) -> Self {
+        Self(s)
+    }
+}
+
+impl From<&str> for NodeId {
+    fn from(s: &str) -> Self {
+        Self(s.to_string())
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub enum NodeType {
     Module,
@@ -13,7 +60,7 @@ pub enum NodeType {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GraphNode {
-    pub id: String,
+    pub id: NodeId,
     pub node_type: NodeType,
     pub module: String,
     pub function: Option<String>,
@@ -34,7 +81,7 @@ impl GraphNode {
 
     pub fn module_node(name: &str, file_path: Option<&str>, line: Option<usize>) -> Self {
         Self {
-            id: format!("module:{}", name),
+            id: NodeId::module(name),
             node_type: NodeType::Module,
             module: name.to_string(),
             function: None,
@@ -54,7 +101,7 @@ impl GraphNode {
         is_private: bool,
     ) -> Self {
         Self {
-            id: format!("function:{}:{}/{}", module, function, arity),
+            id: NodeId::function(module, function, arity),
             node_type: NodeType::Function,
             module: module.to_string(),
             function: Some(function.to_string()),
@@ -62,6 +109,81 @@ impl GraphNode {
             file_path: file_path.map(String::from),
             line,
             is_private,
+        }
+    }
+
+    pub fn builder(module: impl Into<String>) -> GraphNodeBuilder {
+        GraphNodeBuilder::module(module)
+    }
+}
+
+// ============================================================================
+// Builder Pattern for Complex Types
+// ============================================================================
+
+pub struct GraphNodeBuilder {
+    module: String,
+    function: Option<String>,
+    arity: Option<usize>,
+    file_path: Option<String>,
+    line: Option<usize>,
+    is_private: bool,
+}
+
+impl GraphNodeBuilder {
+    pub fn module(name: impl Into<String>) -> Self {
+        Self {
+            module: name.into(),
+            function: None,
+            arity: None,
+            file_path: None,
+            line: None,
+            is_private: false,
+        }
+    }
+
+    pub fn function(mut self, name: impl Into<String>) -> Self {
+        self.function = Some(name.into());
+        self
+    }
+
+    pub fn arity(mut self, arity: usize) -> Self {
+        self.arity = Some(arity);
+        self
+    }
+
+    pub fn file(mut self, path: impl Into<String>) -> Self {
+        self.file_path = Some(path.into());
+        self
+    }
+
+    pub fn line(mut self, line: usize) -> Self {
+        self.line = Some(line);
+        self
+    }
+
+    pub fn private(mut self) -> Self {
+        self.is_private = true;
+        self
+    }
+
+    pub fn build(self) -> GraphNode {
+        GraphNode {
+            id: match (&self.function, self.arity) {
+                (Some(f), Some(a)) => NodeId::function(&self.module, f, a),
+                _ => NodeId::module(&self.module),
+            },
+            node_type: if self.function.is_some() {
+                NodeType::Function
+            } else {
+                NodeType::Module
+            },
+            module: self.module,
+            function: self.function,
+            arity: self.arity,
+            file_path: self.file_path,
+            line: self.line,
+            is_private: self.is_private,
         }
     }
 }
@@ -97,7 +219,7 @@ pub struct GraphEdge {
 
 pub struct DependencyGraph {
     graph: DiGraph<GraphNode, GraphEdge>,
-    node_index_map: HashMap<String, NodeIndex>,
+    node_index_map: HashMap<NodeId, NodeIndex>,
     alias_map: HashMap<(String, String), String>,
 }
 
@@ -129,13 +251,17 @@ impl DependencyGraph {
         idx
     }
 
-    pub fn add_edge(&mut self, from_id: &str, to_id: &str, edge: GraphEdge) {
+    pub fn add_edge(&mut self, from_id: &NodeId, to_id: &NodeId, edge: GraphEdge) {
         let from_idx = self.node_index_map.get(from_id).copied();
         let to_idx = self.node_index_map.get(to_id).copied();
 
         if let (Some(from), Some(to)) = (from_idx, to_idx) {
             self.graph.add_edge(from, to, edge);
         }
+    }
+
+    pub fn contains_node(&self, id: &NodeId) -> bool {
+        self.node_index_map.contains_key(id)
     }
 
     pub fn add_parse_result(&mut self, result: &ParseResult) {
@@ -147,7 +273,7 @@ impl DependencyGraph {
         }
 
         for func in &result.functions {
-            let module_id = format!("module:{}", func.module);
+            let module_id = NodeId::module(&func.module);
 
             let func_node = GraphNode::function_node(
                 &func.module,
@@ -180,13 +306,13 @@ impl DependencyGraph {
             self.alias_map
                 .insert((alias.module.clone(), short_name), alias.target.clone());
 
-            let target_module_id = format!("module:{}", alias.target);
-            if !self.node_index_map.contains_key(&target_module_id) {
+            let target_module_id = NodeId::module(&alias.target);
+            if !self.contains_node(&target_module_id) {
                 let node = GraphNode::module_node(&alias.target, None, None);
                 self.add_node(node);
             }
 
-            let from_module_id = format!("module:{}", alias.module);
+            let from_module_id = NodeId::module(&alias.module);
             self.add_edge(
                 &from_module_id,
                 &target_module_id,
@@ -198,13 +324,13 @@ impl DependencyGraph {
         }
 
         for use_decl in &result.uses {
-            let target_module_id = format!("module:{}", use_decl.target);
-            if !self.node_index_map.contains_key(&target_module_id) {
+            let target_module_id = NodeId::module(&use_decl.target);
+            if !self.contains_node(&target_module_id) {
                 let node = GraphNode::module_node(&use_decl.target, None, None);
                 self.add_node(node);
             }
 
-            let from_module_id = format!("module:{}", use_decl.module);
+            let from_module_id = NodeId::module(&use_decl.module);
             self.add_edge(
                 &from_module_id,
                 &target_module_id,
@@ -216,13 +342,13 @@ impl DependencyGraph {
         }
 
         for import in &result.imports {
-            let target_module_id = format!("module:{}", import.target);
-            if !self.node_index_map.contains_key(&target_module_id) {
+            let target_module_id = NodeId::module(&import.target);
+            if !self.contains_node(&target_module_id) {
                 let node = GraphNode::module_node(&import.target, None, None);
                 self.add_node(node);
             }
 
-            let from_module_id = format!("module:{}", import.module);
+            let from_module_id = NodeId::module(&import.module);
             self.add_edge(
                 &from_module_id,
                 &target_module_id,
@@ -236,10 +362,9 @@ impl DependencyGraph {
         for call in &result.calls {
             if let Some(callee_module) = &call.callee_module {
                 let resolved_module = self.resolve_alias(&call.module, callee_module);
-                let callee_id =
-                    format!("function:{}:{}/{}", resolved_module, call.callee_function, call.arity);
+                let callee_id = NodeId::function(&resolved_module, &call.callee_function, call.arity);
 
-                if !self.node_index_map.contains_key(&callee_id) {
+                if !self.contains_node(&callee_id) {
                     let node = GraphNode::function_node(
                         &resolved_module,
                         &call.callee_function,
@@ -273,9 +398,10 @@ impl DependencyGraph {
             .unwrap_or_else(|| alias.to_string())
     }
 
-    fn find_caller_function_id(&self, module: &str, function: &str) -> Option<String> {
+    fn find_caller_function_id(&self, module: &str, function: &str) -> Option<NodeId> {
+        let prefix = format!("function:{}:{}/", module, function);
         for (id, _) in &self.node_index_map {
-            if id.starts_with(&format!("function:{}:{}/", module, function)) {
+            if id.as_str().starts_with(&prefix) {
                 return Some(id.clone());
             }
         }
@@ -332,8 +458,8 @@ mod tests {
         graph.add_node(func);
 
         graph.add_edge(
-            "module:MyApp",
-            "function:MyApp:hello/1",
+            &NodeId::module("MyApp"),
+            &NodeId::function("MyApp", "hello", 1),
             GraphEdge {
                 edge_type: EdgeType::Contains,
                 line: None,
@@ -350,5 +476,85 @@ mod tests {
 
         let func = GraphNode::function_node("MyApp", "hello", 2, None, None, false);
         assert_eq!(func.signature(), "MyApp.hello/2");
+    }
+
+    #[test]
+    fn test_node_id_module() {
+        let id = NodeId::module("MyApp.Users");
+        assert_eq!(id.as_str(), "module:MyApp.Users");
+        assert!(id.is_module());
+        assert!(!id.is_function());
+        assert_eq!(id.to_string(), "module:MyApp.Users");
+    }
+
+    #[test]
+    fn test_node_id_function() {
+        let id = NodeId::function("MyApp.Users", "get_user", 1);
+        assert_eq!(id.as_str(), "function:MyApp.Users:get_user/1");
+        assert!(id.is_function());
+        assert!(!id.is_module());
+    }
+
+    #[test]
+    fn test_node_id_equality() {
+        let id1 = NodeId::module("MyApp");
+        let id2 = NodeId::module("MyApp");
+        let id3 = NodeId::module("OtherApp");
+        assert_eq!(id1, id2);
+        assert_ne!(id1, id3);
+    }
+
+    #[test]
+    fn test_graph_node_builder_module() {
+        let node = GraphNode::builder("MyApp.Accounts")
+            .file("lib/my_app/accounts.ex")
+            .line(1)
+            .build();
+
+        assert_eq!(node.module, "MyApp.Accounts");
+        assert_eq!(node.node_type, NodeType::Module);
+        assert!(node.function.is_none());
+        assert_eq!(node.file_path, Some("lib/my_app/accounts.ex".to_string()));
+        assert_eq!(node.line, Some(1));
+        assert!(!node.is_private);
+    }
+
+    #[test]
+    fn test_graph_node_builder_function() {
+        let node = GraphNode::builder("MyApp.Accounts")
+            .function("get_user")
+            .arity(1)
+            .file("lib/my_app/accounts.ex")
+            .line(10)
+            .build();
+
+        assert_eq!(node.module, "MyApp.Accounts");
+        assert_eq!(node.node_type, NodeType::Function);
+        assert_eq!(node.function, Some("get_user".to_string()));
+        assert_eq!(node.arity, Some(1));
+        assert_eq!(node.id.as_str(), "function:MyApp.Accounts:get_user/1");
+    }
+
+    #[test]
+    fn test_graph_node_builder_private_function() {
+        let node = GraphNode::builder("MyApp.Internal")
+            .function("do_work")
+            .arity(2)
+            .private()
+            .build();
+
+        assert!(node.is_private);
+        assert_eq!(node.node_type, NodeType::Function);
+    }
+
+    #[test]
+    fn test_contains_node() {
+        let mut graph = DependencyGraph::new();
+        let node = GraphNode::module_node("MyApp", None, None);
+        let id = node.id.clone();
+        
+        assert!(!graph.contains_node(&id));
+        graph.add_node(node);
+        assert!(graph.contains_node(&id));
     }
 }

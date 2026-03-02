@@ -1,5 +1,5 @@
 use crate::error::{AppError, Result};
-use crate::graph::{DependencyGraph, EdgeType, GraphEdge, GraphNode, NodeType};
+use crate::graph::{DependencyGraph, EdgeType, GraphEdge, GraphNode, NodeId, NodeType};
 use rusqlite::{params, Connection};
 use std::path::Path;
 
@@ -112,7 +112,7 @@ impl Storage {
                     NodeType::Protocol => "protocol",
                 };
                 stmt.execute(params![
-                    node.id, node_type, node.module, node.function,
+                    node.id.as_str(), node_type, node.module, node.function,
                     node.arity, node.file_path, node.line, node.is_private as i32,
                 ])?;
             }
@@ -123,7 +123,7 @@ impl Storage {
                 "INSERT INTO edges (from_id, to_id, edge_type, line) VALUES (?1, ?2, ?3, ?4)",
             )?;
             for (from, to, edge) in graph.edges() {
-                stmt.execute(params![from.id, to.id, edge.edge_type.to_string(), edge.line])?;
+                stmt.execute(params![from.id.as_str(), to.id.as_str(), edge.edge_type.to_string(), edge.line])?;
             }
         }
 
@@ -153,6 +153,7 @@ impl Storage {
         )?;
 
         let nodes = stmt.query_map([], |row| {
+            let id_str: String = row.get(0)?;
             let node_type_str: String = row.get(1)?;
             let node_type = match node_type_str.as_str() {
                 "function" => NodeType::Function,
@@ -161,7 +162,7 @@ impl Storage {
                 _ => NodeType::Module,
             };
             Ok(GraphNode {
-                id: row.get(0)?,
+                id: NodeId::from(id_str),
                 node_type,
                 module: row.get(2)?,
                 function: row.get(3)?,
@@ -195,7 +196,7 @@ impl Storage {
 
         for edge in edges {
             let (from_id, to_id, edge_data) = edge?;
-            graph.add_edge(&from_id, &to_id, edge_data);
+            graph.add_edge(&NodeId::from(from_id), &NodeId::from(to_id), edge_data);
         }
 
         Ok(graph)
@@ -243,6 +244,7 @@ impl Storage {
 
     fn query_nodes(&self, stmt: &mut rusqlite::Statement, params: impl rusqlite::Params) -> Result<Vec<GraphNode>> {
         let nodes = stmt.query_map(params, |row| {
+            let id_str: String = row.get(0)?;
             let node_type_str: String = row.get(1)?;
             let node_type = match node_type_str.as_str() {
                 "function" => NodeType::Function,
@@ -251,7 +253,7 @@ impl Storage {
                 _ => NodeType::Module,
             };
             Ok(GraphNode {
-                id: row.get(0)?,
+                id: NodeId::from(id_str),
                 node_type,
                 module: row.get(2)?,
                 function: row.get(3)?,
@@ -331,10 +333,10 @@ impl Storage {
                     "protocol" => NodeType::Protocol,
                     _ => NodeType::Module,
                 };
-                let id: String = row.get(0)?;
-                next_ids.push(id.clone());
+                let id_str: String = row.get(0)?;
+                next_ids.push(id_str.clone());
                 level_nodes.push(GraphNode {
-                    id,
+                    id: NodeId::from(id_str),
                     node_type,
                     module: row.get(2)?,
                     function: row.get(3)?,
