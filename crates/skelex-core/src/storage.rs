@@ -1,5 +1,5 @@
+use crate::error::{AppError, Result};
 use crate::graph::{DependencyGraph, EdgeType, GraphEdge, GraphNode, NodeType};
-use anyhow::Result;
 use rusqlite::{params, Connection};
 use std::path::Path;
 
@@ -25,7 +25,9 @@ impl Storage {
 
     pub fn open(path: &Path) -> Result<Self> {
         if !path.exists() {
-            anyhow::bail!("Database file not found: {}", path.display());
+            return Err(AppError::DatabaseNotFound {
+                path: path.display().to_string(),
+            });
         }
         let conn = Connection::open(path)?;
         Ok(Self { conn })
@@ -259,7 +261,7 @@ impl Storage {
                 is_private: row.get::<_, i32>(7)? != 0,
             })
         })?;
-        nodes.collect::<Result<Vec<_>, _>>().map_err(Into::into)
+        nodes.collect::<std::result::Result<Vec<_>, _>>().map_err(Into::into)
     }
 
     pub fn get_stats(&self) -> Result<Stats> {

@@ -1,4 +1,4 @@
-use anyhow::{Context, Result};
+use crate::error::{AppError, Result};
 use glob::glob;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -137,9 +137,7 @@ fn is_ignored_dir(path: &Path) -> bool {
 }
 
 pub fn parse_file(path: &Path) -> Result<ParseResult> {
-    let source = std::fs::read_to_string(path)
-        .with_context(|| format!("Failed to read file: {}", path.display()))?;
-
+    let source = std::fs::read_to_string(path)?;
     parse_source(&source, path)
 }
 
@@ -150,7 +148,11 @@ pub fn parse_source(source: &str, path: &Path) -> Result<ParseResult> {
 
     let tree = parser
         .parse(source, None)
-        .ok_or_else(|| anyhow::anyhow!("Failed to parse file"))?;
+        .ok_or_else(|| AppError::Parse {
+            message: "Failed to parse file".to_string(),
+            file: Some(path.display().to_string()),
+            line: None,
+        })?;
 
     let mut result = ParseResult {
         file_path: path.to_path_buf(),

@@ -1,5 +1,4 @@
-use crate::graph::{DependencyGraph, EdgeType, NodeType};
-use anyhow::Result;
+use skelex_core::{DependencyGraph, EdgeType, NodeType, Result, AppError};
 use serde::Serialize;
 use std::io::Write;
 use std::process::{Command, Stdio};
@@ -88,9 +87,9 @@ pub fn to_svg(graph: &DependencyGraph, filter: Option<&str>) -> Result<String> {
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .map_err(|e| anyhow::anyhow!(
-            "Failed to run 'dot' command. Make sure Graphviz is installed: {}", e
-        ))?;
+        .map_err(|e| AppError::Graph {
+            message: format!("Failed to run 'dot' command. Make sure Graphviz is installed: {}", e),
+        })?;
 
     if let Some(mut stdin) = child.stdin.take() {
         stdin.write_all(dot.as_bytes())?;
@@ -100,10 +99,14 @@ pub fn to_svg(graph: &DependencyGraph, filter: Option<&str>) -> Result<String> {
 
     if !output.status.success() {
         let stderr = String::from_utf8_lossy(&output.stderr);
-        anyhow::bail!("Graphviz error: {}", stderr);
+        return Err(AppError::Graph {
+            message: format!("Graphviz error: {}", stderr),
+        });
     }
 
-    Ok(String::from_utf8(output.stdout)?)
+    String::from_utf8(output.stdout).map_err(|e| AppError::Graph {
+        message: format!("Invalid UTF-8 in SVG output: {}", e),
+    })
 }
 
 #[derive(Serialize)]
@@ -173,7 +176,7 @@ pub fn to_json(graph: &DependencyGraph, filter: Option<&str>) -> Result<String> 
     }
 
     let json_graph = JsonGraph { nodes, edges };
-    Ok(serde_json::to_string_pretty(&json_graph)?)
+    serde_json::to_string_pretty(&json_graph).map_err(Into::into)
 }
 
 fn escape_dot_id(s: &str) -> String {

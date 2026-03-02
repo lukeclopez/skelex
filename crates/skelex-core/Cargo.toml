@@ -1,0 +1,38 @@
+[package]
+name = "skelex-core"
+description = "Core domain logic for Skelex: graph, parser, skeleton, storage"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+# Parsing
+tree-sitter.workspace = true
+tree-sitter-elixir.workspace = true
+
+# Graph
+petgraph.workspace = true
+
+# Storage
+rusqlite.workspace = true
+
+# Parallelism
+rayon.workspace = true
+
+# File walking
+walkdir.workspace = true
+glob.workspace = true
+
+# Serialization
+serde.workspace = true
+serde_json.workspace = true
+
+# Error handling
+thiserror.workspace = true
+
+# Logging
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

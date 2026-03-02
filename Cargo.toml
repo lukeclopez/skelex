@@ -1,21 +1,17 @@
-[package]
-name = "skelex"
+[workspace]
+members = ["crates/skelex-core", "crates/skelex-mcp", "crates/skelex-cli"]
+resolver = "2"
+
+[workspace.package]
 version = "0.1.0"
 edition = "2021"
-description = "Elixir dependency graph analyzer with tree-sitter parsing and SQLite storage"
 authors = ["skelex contributors"]
 license = "MIT"
-readme = "README.md"
-keywords = ["elixir", "dependency-graph", "tree-sitter", "static-analysis"]
-categories = ["development-tools", "command-line-utilities"]
 
-[[bin]]
-name = "skelex"
-path = "src/main.rs"
-
-[dependencies]
-# CLI
-clap = { version = "4.4", features = ["derive"] }
+[workspace.dependencies]
+# Internal crates
+skelex-core = { path = "crates/skelex-core" }
+skelex-mcp = { path = "crates/skelex-mcp" }
 
 # Parsing
 tree-sitter = "0.22"
@@ -39,24 +35,24 @@ serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 
 # Error handling
-anyhow = "1.0"
 thiserror = "1.0"
 
 # Logging
 tracing = "0.1"
-tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
 
-# Utilities
-open = "5.0"
-
-# MCP Server
+# Async
 tokio = { version = "1.0", features = ["full", "io-std"] }
 async-trait = "0.1"
 futures = "0.3"
 axum = "0.7"
 tower-http = { version = "0.5", features = ["cors"] }
 
-[dev-dependencies]
+# CLI
+clap = { version = "4.4", features = ["derive"] }
+open = "5.0"
+
+# Testing
 tempfile = "3.10"
 assert_cmd = "2.0"
 predicates = "3.1"

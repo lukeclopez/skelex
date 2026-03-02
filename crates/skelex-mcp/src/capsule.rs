@@ -1,7 +1,4 @@
-use crate::graph::GraphNode;
-use crate::skeleton::{generate_skeleton, DetailLevel};
-use crate::storage::Storage;
-use anyhow::Result;
+use skelex_core::{generate_skeleton, DetailLevel, GraphNode, Result, Storage};
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 

@@ -1,5 +1,7 @@
 # Codebase Architecture Analysis
 
+Since the codebase has changed a bit since this was generated, the first step, before implementing this plan, is to reanalyze the codebase and update this document.
+
 ## Current Structure Overview
 
 The codebase has a **moderately coupled** design with clear separation of concerns:

@@ -1,7 +1,6 @@
-use crate::mcp::capsule::{CapsuleConfig, CapsuleGenerator};
-use crate::mcp::protocol::{Tool, ToolCallResult, ToolInputSchema};
-use crate::skeleton::DetailLevel;
-use crate::storage::Storage;
+use crate::capsule::{CapsuleConfig, CapsuleGenerator};
+use crate::protocol::{Tool, ToolCallResult, ToolInputSchema};
+use skelex_core::{generate_skeleton, DetailLevel, GraphNode, Storage};
 use serde_json::{json, Value};
 use std::sync::Arc;
 
@@ -373,7 +372,7 @@ impl ToolRegistry {
         }
     }
 
-    fn format_impact_list(&self, symbol: &str, callers: &[Vec<crate::graph::GraphNode>], total: usize) -> String {
+    fn format_impact_list(&self, symbol: &str, callers: &[Vec<GraphNode>], total: usize) -> String {
         let mut output = format!(
             "=== Impact Analysis for '{}' ===\nTotal affected: {} functions\n\n",
             symbol, total
@@ -393,7 +392,7 @@ impl ToolRegistry {
         output
     }
 
-    fn format_impact_tree(&self, symbol: &str, callers: &[Vec<crate::graph::GraphNode>], total: usize) -> String {
+    fn format_impact_tree(&self, symbol: &str, callers: &[Vec<GraphNode>], total: usize) -> String {
         let mut output = format!(
             "=== Impact Analysis for '{}' ===\nTotal affected: {} functions\n\n{}\n",
             symbol, total, symbol
@@ -416,7 +415,7 @@ impl ToolRegistry {
         output
     }
 
-    fn format_impact_mermaid(&self, symbol: &str, callers: &[Vec<crate::graph::GraphNode>]) -> String {
+    fn format_impact_mermaid(&self, symbol: &str, callers: &[Vec<GraphNode>]) -> String {
         let mut output = String::from("```mermaid\nflowchart BT\n");
         let symbol_id = symbol.replace('.', "_").replace('/', "_");
         output.push_str(&format!("    {}[\"{}\"]\n", symbol_id, symbol));
@@ -458,9 +457,9 @@ impl ToolRegistry {
             .unwrap_or("standard");
 
         let detail_level = match detail {
-            "minimal" => crate::skeleton::DetailLevel::Minimal,
-            "detailed" => crate::skeleton::DetailLevel::Detailed,
-            _ => crate::skeleton::DetailLevel::Standard,
+            "minimal" => DetailLevel::Minimal,
+            "detailed" => DetailLevel::Detailed,
+            _ => DetailLevel::Standard,
         };
 
         let mut output = String::new();
@@ -468,7 +467,7 @@ impl ToolRegistry {
         let mut total_skeleton = 0usize;
 
         for file_path in &files {
-            match crate::skeleton::generate_skeleton(file_path, detail_level) {
+            match generate_skeleton(file_path, detail_level) {
                 Ok(skeleton) => {
                     let original_size = std::fs::read_to_string(file_path)
                         .map(|s| s.split_whitespace().count())

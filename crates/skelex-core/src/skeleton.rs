@@ -1,4 +1,4 @@
-use anyhow::{Context, Result};
+use crate::error::{AppError, Result};
 use std::path::Path;
 use tree_sitter::{Parser, Query, QueryCursor};
 
@@ -11,9 +11,7 @@ pub enum DetailLevel {
 
 pub fn generate_skeleton(file_path: &str, detail: DetailLevel) -> Result<String> {
     let path = Path::new(file_path);
-    let source = std::fs::read_to_string(path)
-        .with_context(|| format!("Failed to read file: {}", file_path))?;
-
+    let source = std::fs::read_to_string(path)?;
     generate_skeleton_from_source(&source, detail)
 }
 
@@ -24,7 +22,11 @@ pub fn generate_skeleton_from_source(source: &str, detail: DetailLevel) -> Resul
 
     let tree = parser
         .parse(source, None)
-        .ok_or_else(|| anyhow::anyhow!("Failed to parse Elixir source"))?;
+        .ok_or_else(|| AppError::Parse {
+            message: "Failed to parse Elixir source".to_string(),
+            file: None,
+            line: None,
+        })?;
 
     let mut skeleton = SkeletonBuilder::new(source, detail);
     skeleton.extract(&tree)?;
