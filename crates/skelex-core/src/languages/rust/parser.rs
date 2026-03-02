@@ -1,7 +1,5 @@
 use crate::error::{AppError, Result};
-use crate::parser::{
-    AliasDecl, CallSite, FunctionDecl, ImportDecl, ModuleDecl, ParseResult, UseDecl,
-};
+use crate::parser::{CallSite, FunctionDecl, ImportDecl, ModuleDecl, ParseResult};
 use std::path::Path;
 use tracing::debug;
 use tree_sitter::{Parser, Query, QueryCursor};

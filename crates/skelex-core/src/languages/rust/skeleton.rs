@@ -40,7 +40,6 @@ enum Item {
 struct ModuleSkeleton {
     name: String,
     is_public: bool,
-    line: usize,
 }
 
 #[derive(Debug)]
@@ -49,7 +48,6 @@ struct StructSkeleton {
     is_public: bool,
     fields: Vec<FieldSkeleton>,
     doc: Option<String>,
-    line: usize,
 }
 
 #[derive(Debug)]
@@ -65,16 +63,13 @@ struct EnumSkeleton {
     is_public: bool,
     variants: Vec<String>,
     doc: Option<String>,
-    line: usize,
 }
 
 #[derive(Debug)]
 struct TraitSkeleton {
     name: String,
     is_public: bool,
-    methods: Vec<FunctionSkeleton>,
     doc: Option<String>,
-    line: usize,
 }
 
 #[derive(Debug)]
@@ -82,7 +77,6 @@ struct ImplSkeleton {
     target_type: String,
     trait_name: Option<String>,
     methods: Vec<FunctionSkeleton>,
-    line: usize,
 }
 
 #[derive(Debug)]
@@ -93,7 +87,6 @@ struct FunctionSkeleton {
     params: String,
     return_type: Option<String>,
     doc: Option<String>,
-    line: usize,
 }
 
 impl<'a> SkeletonBuilder<'a> {
@@ -156,23 +149,18 @@ impl<'a> SkeletonBuilder<'a> {
         for match_ in cursor.matches(&query, tree.root_node(), self.source.as_bytes()) {
             let mut is_public = false;
             let mut name = String::new();
-            let mut line = 0;
 
             for capture in match_.captures {
                 if Some(capture.index) == visibility_idx {
                     is_public = self.node_text(&capture.node).starts_with("pub");
                 } else if capture.index == mod_name_idx {
                     name = self.node_text(&capture.node);
-                    line = capture.node.start_position().row + 1;
                 }
             }
 
             if !name.is_empty() {
-                self.items.push(Item::Module(ModuleSkeleton {
-                    name,
-                    is_public,
-                    line,
-                }));
+                self.items
+                    .push(Item::Module(ModuleSkeleton { name, is_public }));
             }
         }
 
@@ -223,7 +211,6 @@ impl<'a> SkeletonBuilder<'a> {
                     is_public,
                     fields,
                     doc,
-                    line,
                 }));
             }
         }
@@ -315,7 +302,6 @@ impl<'a> SkeletonBuilder<'a> {
                     is_public,
                     variants,
                     doc,
-                    line,
                 }));
             }
         }
@@ -379,9 +365,7 @@ impl<'a> SkeletonBuilder<'a> {
                 self.items.push(Item::Trait(TraitSkeleton {
                     name,
                     is_public,
-                    methods: Vec::new(), // TODO: extract trait methods
                     doc,
-                    line,
                 }));
             }
         }
@@ -407,12 +391,10 @@ impl<'a> SkeletonBuilder<'a> {
         for match_ in cursor.matches(&query, tree.root_node(), self.source.as_bytes()) {
             let mut target_type = String::new();
             let mut methods = Vec::new();
-            let mut line = 0;
 
             for capture in match_.captures {
                 if capture.index == impl_type_idx {
                     target_type = self.node_text(&capture.node);
-                    line = capture.node.start_position().row + 1;
                 } else if capture.index == body_idx {
                     methods = self.extract_impl_methods(&capture.node);
                 }
@@ -423,7 +405,6 @@ impl<'a> SkeletonBuilder<'a> {
                     target_type,
                     trait_name: None,
                     methods,
-                    line,
                 }));
             }
         }
@@ -484,7 +465,6 @@ impl<'a> SkeletonBuilder<'a> {
                         params,
                         return_type,
                         doc,
-                        line,
                     });
                 }
             }
@@ -555,7 +535,6 @@ impl<'a> SkeletonBuilder<'a> {
                     params,
                     return_type,
                     doc,
-                    line,
                 }));
             }
         }

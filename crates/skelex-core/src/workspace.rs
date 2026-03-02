@@ -81,9 +81,7 @@ impl WorkspaceManifest {
     ) {
         let now = SystemTime::now()
             .duration_since(SystemTime::UNIX_EPOCH)
-            .map(|d| {
-                chrono_format_iso8601(d.as_secs())
-            })
+            .map(|d| chrono_format_iso8601(d.as_secs()))
             .unwrap_or_else(|_| "unknown".to_string());
 
         self.languages.insert(
@@ -110,13 +108,13 @@ fn chrono_format_iso8601(secs: u64) -> String {
     // Simple ISO 8601 formatting without external chrono dependency
     let days_since_epoch = secs / 86400;
     let time_of_day = secs % 86400;
-    
+
     // Calculate year, month, day from days since 1970-01-01
     let (year, month, day) = days_to_ymd(days_since_epoch);
     let hours = time_of_day / 3600;
     let minutes = (time_of_day % 3600) / 60;
     let seconds = time_of_day % 60;
-    
+
     format!(
         "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}Z",
         year, month, day, hours, minutes, seconds
@@ -128,7 +126,7 @@ fn days_to_ymd(days: u64) -> (u64, u64, u64) {
     // Simplified calculation - good enough for our purposes
     let mut remaining = days as i64;
     let mut year = 1970i64;
-    
+
     loop {
         let days_in_year = if is_leap_year(year) { 366 } else { 365 };
         if remaining < days_in_year {
@@ -137,13 +135,13 @@ fn days_to_ymd(days: u64) -> (u64, u64, u64) {
         remaining -= days_in_year;
         year += 1;
     }
-    
+
     let days_in_months: [i64; 12] = if is_leap_year(year) {
         [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
     } else {
         [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
     };
-    
+
     let mut month = 1i64;
     for days_in_month in days_in_months.iter() {
         if remaining < *days_in_month {
@@ -152,7 +150,7 @@ fn days_to_ymd(days: u64) -> (u64, u64, u64) {
         remaining -= days_in_month;
         month += 1;
     }
-    
+
     (year as u64, month as u64, (remaining + 1) as u64)
 }
 
@@ -321,7 +319,12 @@ impl Workspace {
     pub fn combined_stats(&mut self) -> Result<WorkspaceStats> {
         let mut total = WorkspaceStats::default();
 
-        for language in self.indexed_languages().into_iter().map(String::from).collect::<Vec<_>>() {
+        for language in self
+            .indexed_languages()
+            .into_iter()
+            .map(String::from)
+            .collect::<Vec<_>>()
+        {
             if let Ok(stats) = self.language_stats(&language) {
                 total.languages.insert(language.clone(), stats);
             }
@@ -348,8 +351,13 @@ impl Workspace {
         limit: usize,
     ) -> Result<Vec<(String, Vec<crate::graph::GraphNode>)>> {
         let mut results = Vec::new();
-        
-        for language in self.indexed_languages().into_iter().map(String::from).collect::<Vec<_>>() {
+
+        for language in self
+            .indexed_languages()
+            .into_iter()
+            .map(String::from)
+            .collect::<Vec<_>>()
+        {
             if let Ok(nodes) = self.search_language(&language, query, limit) {
                 if !nodes.is_empty() {
                     results.push((language, nodes));
@@ -461,7 +469,9 @@ mod tests {
         // Use ends_with to handle macOS /private/var vs /var symlink
         assert!(workspace.skelex_dir().ends_with(".skelex"));
         assert!(workspace.manifest_path().ends_with(".skelex/manifest.json"));
-        assert!(workspace.database_path("elixir").ends_with(".skelex/elixir.db"));
+        assert!(workspace
+            .database_path("elixir")
+            .ends_with(".skelex/elixir.db"));
     }
 
     #[test]
