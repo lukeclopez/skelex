@@ -1,4 +1,5 @@
 mod graph;
+mod mcp;
 mod parser;
 mod storage;
 mod viz;
@@ -113,6 +114,17 @@ enum Commands {
         #[arg(short = 'd', long, default_value = "1")]
         depth: usize,
     },
+
+    /// Start MCP server for AI agent integration
+    Mcp {
+        /// Database file to serve
+        #[arg(short, long, default_value = "skelex.db")]
+        database: PathBuf,
+
+        /// Use stdio transport (for direct agent integration)
+        #[arg(long)]
+        stdio: bool,
+    },
 }
 
 #[derive(Clone, Debug, Default, clap::ValueEnum)]
@@ -189,6 +201,9 @@ fn main() -> Result<()> {
             depth,
         } => {
             cmd_callees(&function, database, depth)?;
+        }
+        Commands::Mcp { database, stdio } => {
+            cmd_mcp(database, stdio)?;
         }
     }
 
@@ -381,6 +396,21 @@ fn cmd_callees(function: &str, database: PathBuf, depth: usize) -> Result<()> {
                 );
             }
         }
+    }
+
+    Ok(())
+}
+
+fn cmd_mcp(database: PathBuf, stdio: bool) -> Result<()> {
+    use std::sync::Arc;
+
+    let storage = Arc::new(storage::Storage::open(&database)?);
+    let mut server = mcp::McpServer::new(storage);
+
+    if stdio {
+        server.run_stdio()?;
+    } else {
+        anyhow::bail!("HTTP transport not yet implemented. Use --stdio for now.");
     }
 
     Ok(())
