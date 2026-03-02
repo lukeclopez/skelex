@@ -193,7 +193,6 @@ fn escape_dot_label(s: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::graph::GraphNode;
 
     #[test]
     fn test_escape_dot_id() {

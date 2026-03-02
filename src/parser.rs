@@ -25,7 +25,6 @@ pub struct ParseResult {
 pub struct ModuleDecl {
     pub name: String,
     pub line: usize,
-    pub end_line: usize,
 }
 
 #[derive(Debug, Clone)]
@@ -42,7 +41,6 @@ pub struct ImportDecl {
     pub module: String,
     pub target: String,
     pub line: usize,
-    pub only: Option<Vec<(String, usize)>>,
 }
 
 #[derive(Debug, Clone)]
@@ -205,12 +203,10 @@ fn extract_modules(source: &str, tree: &tree_sitter::Tree, modules: &mut Vec<Mod
                 let node = capture.node;
                 let name = node_text(source, &node);
                 let line = node.start_position().row + 1;
-                let end_line = node.end_position().row + 1;
 
                 modules.push(ModuleDecl {
                     name,
                     line,
-                    end_line,
                 });
             }
         }
@@ -309,7 +305,6 @@ fn extract_imports(
                     module,
                     target,
                     line,
-                    only: None,
                 });
             }
         }

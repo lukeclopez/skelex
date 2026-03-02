@@ -52,13 +52,10 @@ struct ModuleSkeleton {
 
 struct StructSkeleton {
     fields: Vec<String>,
-    line: usize,
 }
 
 struct TypeSkeleton {
-    name: String,
     definition: String,
-    line: usize,
 }
 
 struct FunctionSkeleton {
@@ -146,9 +143,12 @@ impl<'a> SkeletonBuilder<'a> {
             (call
               target: (identifier) @keyword
               (arguments
-                (call
-                  target: (identifier) @func_name
-                  (arguments) @args)?)
+                [
+                  (call
+                    target: (identifier) @func_name
+                    (arguments) @args)
+                  (identifier) @func_name
+                ])
               (#match? @keyword "^(def|defp)$"))
         "#;
 
@@ -318,7 +318,7 @@ impl<'a> SkeletonBuilder<'a> {
                     let fields = self.parse_struct_fields(&fields_text);
 
                     if let Some(module) = self.find_module_for_line(line) {
-                        module.structs.push(StructSkeleton { fields, line });
+                        module.structs.push(StructSkeleton { fields });
                     }
                 }
             }
@@ -358,12 +358,9 @@ impl<'a> SkeletonBuilder<'a> {
             }
 
             if !type_def.is_empty() {
-                let type_name = type_def.split("::").next().unwrap_or("").trim().to_string();
                 if let Some(module) = self.find_module_for_line(line) {
                     module.types.push(TypeSkeleton {
-                        name: type_name,
                         definition: format!("@{} {}", attr_name, type_def),
-                        line,
                     });
                 }
             }
@@ -488,10 +485,6 @@ impl<'a> SkeletonBuilder<'a> {
 
     fn node_text(&self, node: &tree_sitter::Node) -> String {
         self.source[node.byte_range()].to_string()
-    }
-
-    fn node_text_ref(&self, node: &tree_sitter::Node) -> &str {
-        &self.source[node.byte_range()]
     }
 
     fn count_arguments(&self, node: &tree_sitter::Node) -> usize {

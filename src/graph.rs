@@ -1,6 +1,5 @@
 use crate::parser::ParseResult;
 use petgraph::graph::{DiGraph, NodeIndex};
-use petgraph::Direction;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -137,12 +136,6 @@ impl DependencyGraph {
         if let (Some(from), Some(to)) = (from_idx, to_idx) {
             self.graph.add_edge(from, to, edge);
         }
-    }
-
-    pub fn get_node(&self, id: &str) -> Option<&GraphNode> {
-        self.node_index_map
-            .get(id)
-            .and_then(|&idx| self.graph.node_weight(idx))
     }
 
     pub fn add_parse_result(&mut self, result: &ParseResult) {
@@ -307,32 +300,6 @@ impl DependencyGraph {
         })
     }
 
-    pub fn neighbors_directed(
-        &self,
-        node_id: &str,
-        direction: Direction,
-    ) -> Vec<&GraphNode> {
-        let Some(&idx) = self.node_index_map.get(node_id) else {
-            return vec![];
-        };
-
-        self.graph
-            .neighbors_directed(idx, direction)
-            .filter_map(|neighbor_idx| self.graph.node_weight(neighbor_idx))
-            .collect()
-    }
-
-    pub fn incoming(&self, node_id: &str) -> Vec<&GraphNode> {
-        self.neighbors_directed(node_id, Direction::Incoming)
-    }
-
-    pub fn outgoing(&self, node_id: &str) -> Vec<&GraphNode> {
-        self.neighbors_directed(node_id, Direction::Outgoing)
-    }
-
-    pub fn to_petgraph(&self) -> &DiGraph<GraphNode, GraphEdge> {
-        &self.graph
-    }
 }
 
 impl Default for DependencyGraph {
