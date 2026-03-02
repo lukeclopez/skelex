@@ -1,0 +1,3099 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: https://vexp.dev/#tools
+Subject: =?utf-8?Q?vexp=20=E2=80=94=20The=20Local-First=20Context=20Engine=20for?=
+ =?utf-8?Q?=20AI=20Coding=20Agents?=
+Date: Mon, 2 Mar 2026 11:47:45 +0300
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--d31sc62MBw8hSbngBCajFzu0ntDiynsr61a5m1RTPL----"
+
+
+------MultipartBoundary--d31sc62MBw8hSbngBCajFzu0ntDiynsr61a5m1RTPL----
+Content-Type: text/html
+Content-ID: <frame-7722E7A1102BFB0FFF8F3B5472FB2CF3@mhtml.blink>
+Content-Transfer-Encoding: quoted-printable
+Content-Location: https://vexp.dev/#tools
+
+<!DOCTYPE html><!--dJsvZULJ2iwPHEW0pG6j1--><html lang=3D"en" class=3D"dark =
+lenis" style=3D"color-scheme: dark;" data-jetski-tab-id=3D"error"><head><me=
+ta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8"><link=
+ rel=3D"stylesheet" type=3D"text/css" href=3D"cid:css-75882e48-6bb5-4775-a5=
+ad-c4e4c31101cb@mhtml.blink" /><link rel=3D"stylesheet" type=3D"text/css" h=
+ref=3D"cid:css-0bd8908a-3e78-4b7d-86e4-3c567cbad617@mhtml.blink" /><link re=
+l=3D"stylesheet" type=3D"text/css" href=3D"cid:css-25f47b9e-d80a-427f-8baf-=
+0a0fb7f511e3@mhtml.blink" /><link rel=3D"preload" href=3D"https://vexp.dev/=
+_next/static/media/797e433ab948586e-s.p.dbea232f.woff2" as=3D"font" crossor=
+igin=3D"" type=3D"font/woff2"><link rel=3D"preload" href=3D"https://vexp.de=
+v/_next/static/media/caa3a2e1cccd8315-s.p.853070df.woff2" as=3D"font" cross=
+origin=3D"" type=3D"font/woff2"><link rel=3D"stylesheet" href=3D"https://ve=
+xp.dev/_next/static/chunks/0c0956249613b702.css?dpl=3Ddpl_sc9CbzoUGxD7sZLni=
+ec6wA82AHX3" data-precedence=3D"next"><link rel=3D"preload" as=3D"script" f=
+etchpriority=3D"low" href=3D"https://vexp.dev/_next/static/chunks/789588bad=
+b0e5ea5.js?dpl=3Ddpl_sc9CbzoUGxD7sZLniec6wA82AHX3"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width, initial-scale=3D1"><title>vexp =E2=80=94 T=
+he Local-First Context Engine for AI Coding Agents</title><meta name=3D"des=
+cription" content=3D"Local-first context engine for AI coding agents. Depen=
+dency graph, pivot nodes, skeleton context =E2=80=94 running entirely on yo=
+ur machine. No cloud, no account, no code leaving your laptop. 65-70% token=
+ reduction."><meta name=3D"author" content=3D"vexp"><meta name=3D"keywords"=
+ content=3D"AI coding,context engine,MCP,Claude Code,Cursor,token reduction=
+,local-first,privacy,code context,dependency graph,single-call pipeline,ses=
+sion memory"><meta name=3D"creator" content=3D"vexp"><link rel=3D"canonical=
+" href=3D"https://vexp.dev/"><meta property=3D"og:title" content=3D"vexp =
+=E2=80=94 The Local-First Context Engine for AI Coding Agents"><meta proper=
+ty=3D"og:description" content=3D"Local-first context engine for AI coding a=
+gents. 65-70% token reduction, zero network calls. Your code never leaves y=
+our machine."><meta property=3D"og:url" content=3D"https://vexp.dev"><meta =
+property=3D"og:site_name" content=3D"vexp"><meta property=3D"og:locale" con=
+tent=3D"en_US"><meta property=3D"og:image" content=3D"https://vexp.dev/og-i=
+mage.png"><meta property=3D"og:image:width" content=3D"1200"><meta property=
+=3D"og:image:height" content=3D"630"><meta property=3D"og:image:alt" conten=
+t=3D"vexp =E2=80=94 Your codebase. Understood."><meta property=3D"og:type" =
+content=3D"website"><meta name=3D"twitter:card" content=3D"summary_large_im=
+age"><meta name=3D"twitter:title" content=3D"vexp =E2=80=94 The Local-First=
+ Context Engine for AI Coding Agents"><meta name=3D"twitter:description" co=
+ntent=3D"Local-first context engine for AI coding agents. 65-70% token redu=
+ction, zero network calls."><meta name=3D"twitter:image" content=3D"https:/=
+/vexp.dev/og-image.png"><link rel=3D"icon" href=3D"https://vexp.dev/favicon=
+.ico" sizes=3D"48x48"><link rel=3D"icon" href=3D"https://vexp.dev/vexp-icon=
+.svg" type=3D"image/svg+xml"><link rel=3D"apple-touch-icon" href=3D"https:/=
+/vexp.dev/apple-touch-icon.png"><meta name=3D"next-size-adjust" content=3D"=
+"></head><body class=3D"geist_ffcf1f4-module__Qhuxja__variable geist_mono_8=
+d43a2aa-module__8Li5zG__variable antialiased"><!--$--><!--/$--><next-route-=
+announcer style=3D"position: absolute;"><template shadowmode=3D"open"><div =
+aria-live=3D"assertive" id=3D"__next-route-announcer__" role=3D"alert" styl=
+e=3D"position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0=
+px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-spa=
+ce: nowrap; overflow-wrap: normal;">vexp =E2=80=94 The Local-First Context =
+Engine for AI Coding Agents</div></template></next-route-announcer><veepn-l=
+ock-screen><template shadowmode=3D"open"></template></veepn-lock-screen><ma=
+in class=3D"min-h-screen bg-[var(--color-void)]"><header class=3D"fixed top=
+-0 left-0 right-0 z-50 flex flex-col items-center pointer-events-none"><nav=
+ class=3D"pointer-events-auto mt-4 mx-4 flex items-center gap-1 px-2 py-2 r=
+ounded-full border transition-all duration-300 bg-[var(--color-void)]/80 ba=
+ckdrop-blur-xl border-[var(--color-ghost)] shadow-lg shadow-black/20" style=
+=3D"opacity: 1; transform: none;"><a class=3D"flex items-center shrink-0 pl=
+-2 pr-3" aria-label=3D"vexp home" href=3D"https://vexp.dev/"><svg viewBox=
+=3D"0 0 740 309" fill=3D"var(--color-snow)" class=3D"h-[22px] w-auto" role=
+=3D"img" aria-label=3D"vexp"><g transform=3D"translate(-238,-242)"><path d=
+=3D"M668.838 296.262L697.643 296.262L644.751 438.115L613.637 438.115L560.94=
+3 296.262L591.889 296.262L632.055 410.539L629.195 411.544L626.337 410.535L6=
+66.694 296.262L668.838 296.262ZM668.838 302.325L668.838 299.293L671.697 300=
+.303L629.189 420.666L586.882 300.299L589.742 299.293L589.742 302.325L565.30=
+2 302.325L565.302 299.293L568.144 298.238L618.586 434.028L615.744 435.084L6=
+15.744 432.053L642.647 432.053L642.647 435.084L639.806 434.025L690.438 298.=
+234L693.278 299.293L693.278 302.325L668.838 302.325ZM668.838 299.293L693.27=
+8 299.293L642.647 435.084L615.744 435.084L565.302 299.293L589.742 299.293L6=
+29.195 411.544L668.838 299.293ZM729.109 439.489Q713.893 439.489 702.197 432=
+.683Q690.51 425.853 683.996 413.633Q677.53 401.503 677.53 385.779Q677.53 37=
+0.845 683.915 359.131Q690.322 347.325 701.689 340.505Q713.116 333.679 727.4=
+04 333.679Q742.039 333.679 753.254 340.094Q764.51 346.534 770.841 358.082Q7=
+77.135 369.512 777.135 384.5Q777.135 386.935 776.834 389.749Q776.545 392.39=
+2 776.162 395.314L775.816 397.951L704.243 397.951L704.243 394.92L707.253 39=
+4.565Q707.97 400.635 710.951 404.941Q713.925 409.196 718.567 411.6Q723.205 =
+413.96 729.251 413.96Q736.63 413.96 742.475 411.016Q748.024 408.181 750.093=
+ 403.768L751.233 401.338L776.285 409.565L774.738 412.697Q768.511 425.303 75=
+6.362 432.44Q744.279 439.489 729.109 439.489ZM729.109 433.426Q742.64 433.42=
+6 753.291 427.213Q763.878 420.994 769.302 410.012L772.02 411.355L771.074 41=
+4.235L751.892 407.936L752.838 405.056L755.582 406.343Q752.631 412.635 745.2=
+02 416.43Q738.07 420.022 729.251 420.022Q721.751 420.022 715.779 416.983Q70=
+9.812 413.893 705.966 408.391Q702.126 402.845 701.233 395.275L700.833 391.8=
+89L773.157 391.889L773.157 394.92L770.151 394.526Q770.526 391.67 770.806 38=
+9.103Q771.073 386.612 771.073 384.5Q771.073 371.07 765.525 360.997Q760.016 =
+350.947 750.243 345.357Q740.428 339.742 727.404 339.742Q714.789 339.742 704=
+.808 345.704Q694.861 351.672 689.238 362.032Q683.593 372.39 683.593 385.779=
+Q683.593 399.988 689.346 410.782Q695.052 421.486 705.247 427.444Q715.528 43=
+3.426 729.109 433.426ZM747.108 377.112Q746.946 371.947 744.285 367.876Q741.=
+597 363.658 737.194 361.189Q732.827 358.74 727.427 358.782Q722.758 358.782 =
+718.624 361.133Q714.413 363.509 711.392 367.705Q708.44 371.821 707.468 377.=
+526L704.48 377.017L704.48 373.985L750.138 373.985L750.138 377.017L747.108 3=
+77.112ZM753.266 380.048L700.888 380.048L701.492 376.508Q702.698 369.424 706=
+.472 364.162Q710.272 358.885 715.627 355.863Q721.155 352.719 727.38 352.719=
+Q734.389 352.666 740.159 355.901Q745.891 359.115 749.36 364.56Q752.952 370.=
+056 753.168 376.921L753.266 380.048ZM729.109 436.458Q714.71 436.458 703.722=
+ 430.063Q692.781 423.669 686.671 412.208Q680.561 400.746 680.561 385.779Q68=
+0.561 371.617 686.576 360.582Q692.592 349.499 703.248 343.104Q713.952 336.7=
+11 727.404 336.711Q741.234 336.711 751.748 342.726Q762.263 348.741 768.183 =
+359.54Q774.104 370.291 774.104 384.5Q774.104 386.773 773.82 389.426Q773.535=
+ 392.031 773.157 394.92L704.243 394.92Q705.048 401.74 708.458 406.666Q711.8=
+68 411.544 717.173 414.292Q722.478 416.991 729.251 416.991Q737.35 416.991 7=
+43.839 413.723Q750.327 410.408 752.838 405.056L772.02 411.355Q766.194 423.1=
+48 754.827 429.827Q743.46 436.458 729.109 436.458ZM750.138 377.017Q749.949 =
+371.001 746.823 366.218Q743.744 361.387 738.676 358.545Q733.608 355.703 727=
+.404 355.751Q721.957 355.751 717.126 358.498Q712.342 361.197 708.932 365.93=
+4Q705.569 370.623 704.48 377.017L750.138 377.017ZM773.164 335.053L799.893 3=
+35.053L821.632 367.81L819.106 369.486L816.586 367.802L838.468 335.053L870.7=
+66 335.053L833.622 388.272L831.137 386.537L833.624 384.804L870.76 438.115L8=
+38.463 438.115L816.581 405.17L819.106 403.493L821.637 405.162L799.898 438.1=
+15L767.358 438.115L804.494 384.804L806.981 386.537L804.496 388.272L767.352 =
+335.053L773.164 335.053ZM773.164 341.115L773.164 338.084L775.65 336.349L810=
+.677 386.535L775.651 436.817L773.164 435.084L773.164 432.053L798.267 432.05=
+3L798.267 435.084L795.736 433.415L819.098 398.001L842.613 433.407L840.088 4=
+35.084L840.088 432.053L864.954 432.053L864.954 435.084L862.467 436.817L827.=
+441 386.535L862.468 336.349L864.954 338.084L864.954 341.115L840.088 341.115=
+L840.088 338.084L842.609 339.768L819.098 374.955L795.741 339.76L798.267 338=
+.084L798.267 341.115L773.164 341.115ZM773.164 338.084L798.267 338.084L819.1=
+06 369.486L840.088 338.084L864.954 338.084L831.137 386.537L864.954 435.084L=
+840.088 435.084L819.106 403.493L798.267 435.084L773.164 435.084L806.981 386=
+.537L773.164 338.084ZM892.108 417.732L898.283 416.307L898.283 476.906L870.2=
+92 476.906L870.292 335.053L895.926 335.053L897.832 349.724L894.826 350.114L=
+892.505 348.164Q897.648 342.044 906.028 337.88Q914.48 333.679 926.086 333.6=
+79Q939.709 333.679 950.21 340.357Q960.68 347.016 966.597 358.951Q972.454 37=
+0.715 972.454 386.584Q972.454 402.256 966.602 414.161Q960.686 426.144 950.3=
+16 432.804Q939.905 439.489 926.086 439.489Q913.721 439.489 904.477 434.535Q=
+895.311 429.595 890.303 422.42L887.736 418.741L892.108 417.732ZM893.471 423=
+.639L892.789 420.686L895.275 418.951Q899.457 424.943 907.341 429.192Q915.24=
+3 433.426 926.086 433.426Q938.126 433.426 947.04 427.702Q955.994 421.952 96=
+1.161 411.486Q966.392 400.846 966.392 386.584Q966.392 372.141 961.166 361.6=
+44Q956 351.224 946.957 345.473Q937.944 339.742 926.086 339.742Q915.904 339.=
+742 908.726 343.309Q901.477 346.912 897.147 352.064L892.709 357.345L890.257=
+ 338.474L893.263 338.084L893.263 341.115L873.323 341.115L873.323 338.084L87=
+6.354 338.084L876.354 473.875L873.323 473.875L873.323 470.843L895.252 470.8=
+43L895.252 473.875L892.221 473.875L892.221 420.117L895.252 420.117L895.934 =
+423.071L893.471 423.639ZM942.994 386.584Q942.994 374.302 936.62 366.864Q930=
+.459 359.587 920.734 359.587Q914.571 359.587 909.518 362.652Q904.501 365.67=
+9 901.39 371.565Q898.283 377.523 898.283 386.584Q898.283 395.465 901.406 40=
+1.538Q904.514 407.503 909.527 410.569Q914.571 413.628 920.734 413.628Q930.4=
+59 413.628 936.608 406.365Q942.994 398.871 942.994 386.584ZM949.057 386.584=
+Q949.057 401.104 941.235 410.282Q933.269 419.691 920.734 419.691Q912.876 41=
+9.691 906.364 415.741Q899.915 411.797 896.014 404.31Q892.221 396.932 892.22=
+1 386.584Q892.221 376.037 896.03 368.732Q899.928 361.357 906.373 357.469Q91=
+2.876 353.524 920.734 353.524Q933.269 353.524 941.223 362.919Q949.057 372.0=
+59 949.057 386.584ZM892.789 420.686L895.252 420.117L895.252 473.875L873.323=
+ 473.875L873.323 338.084L893.263 338.084L894.826 350.114Q899.562 344.478 90=
+7.377 340.594Q915.192 336.711 926.086 336.711Q938.826 336.711 948.583 342.9=
+15Q958.34 349.12 963.882 360.297Q969.423 371.428 969.423 386.584Q969.423 40=
+1.551 963.882 412.823Q958.34 424.048 948.678 430.253Q939.016 436.458 926.08=
+6 436.458Q914.482 436.458 905.909 431.863Q897.384 427.269 892.789 420.686ZM=
+946.026 386.584Q946.026 373.18 938.921 364.892Q931.864 356.556 920.734 356.=
+556Q913.724 356.556 907.946 360.061Q902.215 363.518 898.71 370.149Q895.252 =
+376.78 895.252 386.584Q895.252 396.199 898.71 402.924Q902.215 409.65 907.94=
+6 413.155Q913.724 416.66 920.734 416.66Q931.864 416.66 938.921 408.324Q946.=
+026 399.988 946.026 386.584Z"></path><path d=3D"M412.62 298.226C412.617 296=
+.515 412.56 295.188 412.62 293.865C412.845 288.972 414.885 286.89 419.821 2=
+86.863C431.615 286.798 443.408 286.858 455.202 286.844C461.283 286.838 462.=
+467 285.664 462.473 279.713C462.484 271.1 462.448 262.487 462.486 253.874C4=
+62.507 249.126 463.891 247.408 468.434 247.318C477.309 247.142 486.189 247.=
+19 495.066 247.282C498.766 247.32 500.49 249.362 500.446 253.149C500.347 26=
+1.496 500.442 269.845 500.401 278.193C500.378 282.704 499.26 283.891 494.79=
+6 283.944C487.907 284.025 481.015 283.93 474.125 283.983C468.581 284.026 46=
+7.735 284.931 467.735 290.538C467.735 302.993 467.768 315.449 467.746 327.9=
+05C467.737 333.426 466.192 334.937 460.612 334.951C449.481 334.979 438.35 3=
+34.961 427.219 334.983C418.913 334.998 418.349 335.751 418.43 343.889C418.5=
+67 357.668 418.475 371.45 418.478 385.231C418.483 400.47 418.465 415.708 41=
+8.5 430.947C418.519 439.491 422.035 442.939 430.613 442.935C462.017 442.92 =
+493.422 442.894 524.827 442.891C526.676 442.891 528.559 442.87 530.37 443.1=
+86C535.023 443.996 536.974 446.755 537.006 452.442C537.148 477.747 537.276 =
+503.052 537.371 528.357C537.383 531.533 537.347 534.726 537.026 537.879C536=
+.519 542.853 533.59 545.659 528.694 545.667C491.327 545.724 453.959 545.723=
+ 416.592 545.68C411.7 545.674 408.355 542.706 407.545 537.877C407.219 535.9=
+33 407.182 533.922 407.18 531.941C407.159 506.632 407.169 481.322 407.169 4=
+56.013C407.169 451.384 407.838 446.776 407.28 442.122C406.48 435.443 403.68=
+ 432.686 396.959 432.677C371.914 432.645 346.87 432.673 321.826 432.678C311=
+.628 432.681 308.281 429.341 308.277 419.142C308.268 393.302 308.274 367.46=
+3 308.249 341.624C308.241 333.083 305.93 330.765 297.42 330.745C283.109 330=
+.712 268.798 330.714 254.488 330.715C247.052 330.716 243.685 328.093 243.56=
+ 320.696C243.255 302.681 243.251 284.656 243.47 266.639C243.558 259.453 246=
+.853 256.699 254.038 256.686C272.59 256.652 291.141 256.651 309.693 256.691=
+C317.121 256.708 319.907 259.596 319.913 267.179C319.931 286.127 319.906 30=
+5.076 319.909 324.025C319.909 332.416 323.322 335.975 331.639 335.992C357.2=
+13 336.047 382.788 335.976 408.361 336.107C411.841 336.124 412.637 334.687 =
+412.612 331.604C412.527 320.607 412.605 309.609 412.62 298.226Z"></path></g=
+></svg></a><div class=3D"hidden md:flex items-center gap-1"><a class=3D"tex=
+t-sm text-[var(--color-snow)] hover:text-white px-3 py-1.5 rounded-full hov=
+er:bg-white/5 transition-colors" href=3D"https://vexp.dev/#how-it-works">Ho=
+w it works</a><a class=3D"text-sm text-[var(--color-snow)] hover:text-white=
+ px-3 py-1.5 rounded-full hover:bg-white/5 transition-colors" href=3D"https=
+://vexp.dev/#tools">Tools</a><a class=3D"text-sm text-[var(--color-snow)] h=
+over:text-white px-3 py-1.5 rounded-full hover:bg-white/5 transition-colors=
+" href=3D"https://vexp.dev/#pricing">Pricing</a><a class=3D"text-sm text-[v=
+ar(--color-snow)] hover:text-white px-3 py-1.5 rounded-full hover:bg-white/=
+5 transition-colors" href=3D"https://vexp.dev/docs">Docs</a><a class=3D"tex=
+t-sm text-[var(--color-snow)] hover:text-white px-3 py-1.5 rounded-full hov=
+er:bg-white/5 transition-colors" href=3D"https://vexp.dev/account">Account<=
+/a></div><div class=3D"hidden md:block relative ml-1"><button class=3D"inli=
+ne-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[var(--color-graph=
+-blue)] text-[var(--color-void)] text-sm font-medium hover:bg-[#6AB2FF] tra=
+nsition-colors shrink-0">Install<svg class=3D"w-3 h-3 opacity-70" viewBox=
+=3D"0 0 12 12" fill=3D"none" stroke=3D"currentColor" stroke-width=3D"2" str=
+oke-linecap=3D"round"><path d=3D"M3 5l3 3 3-3"></path></svg></button></div>=
+<button class=3D"md:hidden ml-1 flex items-center justify-center w-8 h-8 ro=
+unded-full hover:bg-white/5 transition-colors" aria-label=3D"Open menu" ari=
+a-expanded=3D"false"><div class=3D"relative w-4 h-3 flex flex-col justify-b=
+etween"><span class=3D"block h-[1.5px] w-full bg-[var(--color-snow)] rounde=
+d-full origin-center" style=3D"transform: none;"></span><span class=3D"bloc=
+k h-[1.5px] w-full bg-[var(--color-snow)] rounded-full" style=3D"opacity: 1=
+; transform: none;"></span><span class=3D"block h-[1.5px] w-full bg-[var(--=
+color-snow)] rounded-full origin-center" style=3D"transform: none;"></span>=
+</div></button></nav></header><section class=3D"relative overflow-hidden md=
+:min-h-screen md:flex md:items-center"><canvas class=3D"absolute inset-0 w-=
+full h-full pointer-events-none" width=3D"2488" height=3D"1866" style=3D"z-=
+index: 0;"></canvas><div class=3D"absolute inset-0 bg-radial-at-center from=
+-[#0a1628] to-transparent opacity-60"></div><div class=3D"relative z-10 max=
+-w-7xl mx-auto px-6 pt-24 pb-8 md:pb-24 w-full"><div class=3D"max-w-xl"><di=
+v class=3D"inline-flex items-center gap-2 px-3 py-1.5 rounded-full border b=
+order-[var(--color-ghost)] bg-[var(--color-graphite)] mb-8" style=3D"opacit=
+y: 1; transform: none;"><span class=3D"w-1.5 h-1.5 rounded-full bg-[var(--c=
+olor-pulse-green)] animate-pulse"></span><span class=3D"font-mono text-xs t=
+ext-[var(--color-ash)]">Local-first context engine for AI coding agents</sp=
+an></div><h1 class=3D"text-5xl md:text-6xl lg:text-7xl font-light leading-[=
+1.05] tracking-tight text-[var(--color-snow)] mb-6" style=3D"opacity: 1; tr=
+ansform: none;">74% fewer tokens.<br><span class=3D"gradient-text">100% on =
+your machine.</span></h1><p class=3D"text-lg text-[var(--color-ash)] leadin=
+g-relaxed mb-10" style=3D"opacity: 1; transform: none;">vexp gives your AI =
+agent only the code that matters =E2=80=94 via a local dependency graph wit=
+h session memory. <span class=3D"text-[var(--color-token-amber)] font-mediu=
+m">No cloud. No account. No data leaves your laptop.</span></p><div class=
+=3D"mb-8 h-10 md:h-5 flex items-center gap-2 font-mono text-sm text-[var(--=
+color-ash)] overflow-hidden" style=3D"opacity: 1;"><span class=3D"text-[var=
+(--color-graph-blue)]">=E2=80=BA</span><span>Add rate limiting to auth midd=
+leware</span><span class=3D"w-0.5 h-4 bg-[var(--color-graph-blue)] animate-=
+pulse"></span></div><div class=3D"mb-12" style=3D"opacity: 1; transform: no=
+ne;"><div class=3D"hidden md:flex flex-wrap gap-3 mb-3"><a target=3D"_blank=
+" rel=3D"noopener noreferrer" class=3D"inline-flex items-center gap-2 px-8 =
+py-3.5 rounded-lg bg-[var(--color-graph-blue)] text-[var(--color-void)] fon=
+t-medium text-sm hover:bg-[#6AB2FF] transition-colors" href=3D"https://mark=
+etplace.visualstudio.com/items?itemName=3DVexp.vexp-vscode"><span>Install F=
+ree for VS Code</span><svg width=3D"14" height=3D"14" viewBox=3D"0 0 14 14"=
+ fill=3D"none"><path d=3D"M3 7h8M7 3l4 4-4 4" stroke=3D"currentColor" strok=
+e-width=3D"1.5" stroke-linecap=3D"round" stroke-linejoin=3D"round"></path><=
+/svg></a><a target=3D"_blank" rel=3D"noopener noreferrer" class=3D"inline-f=
+lex items-center gap-2 px-6 py-3.5 rounded-lg border border-[var(--color-gh=
+ost)] text-[var(--color-ash)] font-mono text-sm hover:text-[var(--color-sno=
+w)] hover:border-[var(--color-wire)] transition-colors" href=3D"https://www=
+.npmjs.com/package/vexp-cli">npm install -g vexp-cli</a></div><p class=3D"h=
+idden md:block font-mono text-xs text-[var(--color-fog)]">Free =C2=B7 No ac=
+count =C2=B7 No credit card =C2=B7 Zero network calls</p><div class=3D"md:h=
+idden mb-3"><div class=3D"rounded-xl border border-[var(--color-ghost)] bg-=
+[var(--color-void)]/80 backdrop-blur-sm p-4"><div class=3D"flex items-cente=
+r gap-2 mb-3"><svg width=3D"16" height=3D"16" viewBox=3D"0 0 16 16" fill=3D=
+"none" class=3D"shrink-0"><rect x=3D"4" y=3D"1" width=3D"8" height=3D"14" r=
+x=3D"1.5" stroke=3D"var(--color-ash)" stroke-width=3D"1.2"></rect><line x1=
+=3D"7" y1=3D"12.5" x2=3D"9" y2=3D"12.5" stroke=3D"var(--color-ash)" stroke-=
+width=3D"1.2" stroke-linecap=3D"round"></line></svg><span class=3D"text-sm =
+text-[var(--color-ash)]">On mobile? Get the install links by email.</span><=
+/div><form class=3D"flex gap-2 mb-2"><input required=3D"" placeholder=3D"yo=
+ur@email.com" class=3D"flex-1 min-w-0 px-3 py-2.5 rounded-lg bg-[var(--colo=
+r-void)] border border-[var(--color-ghost)] text-sm text-[var(--color-snow)=
+] placeholder:text-[var(--color-fog)] focus:outline-none focus:border-[var(=
+--color-graph-blue)]/50 transition-colors" type=3D"email" value=3D""><butto=
+n type=3D"submit" class=3D"shrink-0 px-5 py-2.5 rounded-lg bg-[var(--color-=
+graph-blue)] text-[var(--color-void)] font-medium text-sm hover:bg-[#6AB2FF=
+] transition-colors disabled:opacity-50">Send link</button></form><p class=
+=3D"font-mono text-[10px] text-[var(--color-fog)]">One-time email with inst=
+all links. No spam.</p></div></div></div><div style=3D"opacity: 1;"><div cl=
+ass=3D"text-[10px] font-mono tracking-[0.15em] uppercase text-[var(--color-=
+fog)] mb-3">Works with</div><div class=3D"flex flex-wrap justify-center gap=
+-2 md:justify-start md:max-w-md"><div class=3D"inline-flex items-center gap=
+-1.5 px-2.5 py-1 rounded-full border border-[var(--color-ghost)] bg-[var(--=
+color-graphite)]"><div class=3D"w-1.5 h-1.5 rounded-full flex-shrink-0" sty=
+le=3D"background: rgb(204, 122, 0);"></div><span class=3D"text-[11px] text-=
+[var(--color-ash)] whitespace-nowrap">Claude Code</span></div><div class=3D=
+"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[v=
+ar(--color-ghost)] bg-[var(--color-graphite)]"><div class=3D"w-1.5 h-1.5 ro=
+unded-full flex-shrink-0" style=3D"background: rgb(74, 158, 255);"></div><s=
+pan class=3D"text-[11px] text-[var(--color-ash)] whitespace-nowrap">Cursor<=
+/span></div><div class=3D"inline-flex items-center gap-1.5 px-2.5 py-1 roun=
+ded-full border border-[var(--color-ghost)] bg-[var(--color-graphite)]"><di=
+v class=3D"w-1.5 h-1.5 rounded-full flex-shrink-0" style=3D"background: rgb=
+(14, 165, 233);"></div><span class=3D"text-[11px] text-[var(--color-ash)] w=
+hitespace-nowrap">Windsurf</span></div><div class=3D"inline-flex items-cent=
+er gap-1.5 px-2.5 py-1 rounded-full border border-[var(--color-ghost)] bg-[=
+var(--color-graphite)]"><div class=3D"w-1.5 h-1.5 rounded-full flex-shrink-=
+0" style=3D"background: rgb(110, 64, 201);"></div><span class=3D"text-[11px=
+] text-[var(--color-ash)] whitespace-nowrap">Copilot</span></div><div class=
+=3D"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border=
+-[var(--color-ghost)] bg-[var(--color-graphite)]"><div class=3D"w-1.5 h-1.5=
+ rounded-full flex-shrink-0" style=3D"background: rgb(124, 110, 255);"></di=
+v><span class=3D"text-[11px] text-[var(--color-ash)] whitespace-nowrap">Con=
+tinue.dev</span></div><div class=3D"inline-flex items-center gap-1.5 px-2.5=
+ py-1 rounded-full border border-[var(--color-ghost)] bg-[var(--color-graph=
+ite)]"><div class=3D"w-1.5 h-1.5 rounded-full flex-shrink-0" style=3D"backg=
+round: rgb(139, 157, 195);"></div><span class=3D"text-[11px] text-[var(--co=
+lor-ash)] whitespace-nowrap">Zed</span></div><div class=3D"inline-flex item=
+s-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--color-ghost)=
+] bg-[var(--color-graphite)]"><div class=3D"w-1.5 h-1.5 rounded-full flex-s=
+hrink-0" style=3D"background: rgb(0, 229, 160);"></div><span class=3D"text-=
+[11px] text-[var(--color-ash)] whitespace-nowrap">Augment</span></div><div =
+class=3D"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border b=
+order-[var(--color-ghost)] bg-[var(--color-graphite)]"><div class=3D"w-1.5 =
+h-1.5 rounded-full flex-shrink-0" style=3D"background: rgb(34, 197, 94);"><=
+/div><span class=3D"text-[11px] text-[var(--color-ash)] whitespace-nowrap">=
+Codex</span></div><div class=3D"inline-flex items-center gap-1.5 px-2.5 py-=
+1 rounded-full border border-[var(--color-ghost)] bg-[var(--color-graphite)=
+]"><div class=3D"w-1.5 h-1.5 rounded-full flex-shrink-0" style=3D"backgroun=
+d: rgb(249, 115, 22);"></div><span class=3D"text-[11px] text-[var(--color-a=
+sh)] whitespace-nowrap">Opencode</span></div><div class=3D"inline-flex item=
+s-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--color-ghost)=
+] bg-[var(--color-graphite)]"><div class=3D"w-1.5 h-1.5 rounded-full flex-s=
+hrink-0" style=3D"background: rgb(236, 72, 153);"></div><span class=3D"text=
+-[11px] text-[var(--color-ash)] whitespace-nowrap">Kilo Code</span></div><d=
+iv class=3D"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full borde=
+r border-[var(--color-ghost)] bg-[var(--color-graphite)]"><div class=3D"w-1=
+.5 h-1.5 rounded-full flex-shrink-0" style=3D"background: rgb(20, 184, 166)=
+;"></div><span class=3D"text-[11px] text-[var(--color-ash)] whitespace-nowr=
+ap">Kiro</span></div><div class=3D"inline-flex items-center gap-1.5 px-2.5 =
+py-1 rounded-full border border-[var(--color-ghost)] bg-[var(--color-graphi=
+te)]"><div class=3D"w-1.5 h-1.5 rounded-full flex-shrink-0" style=3D"backgr=
+ound: rgb(167, 139, 250);"></div><span class=3D"text-[11px] text-[var(--col=
+or-ash)] whitespace-nowrap">Antigravity</span></div></div></div></div></div=
+><div class=3D"relative h-[420px] mx-4 mb-10 rounded-2xl overflow-hidden bo=
+rder border-[var(--color-ghost)]/20 md:absolute md:inset-0 md:left-1/2 md:h=
+-auto md:m-0 md:rounded-none md:border-0"><div class=3D"absolute inset-0 po=
+inter-events-none"><div style=3D"position: relative; width: 100%; height: 1=
+00%; overflow: hidden; pointer-events: auto; background: transparent;"><div=
+ style=3D"width: 100%; height: 100%;"><canvas data-engine=3D"three.js r183"=
+ width=3D"933" height=3D"1399" style=3D"display: block; width: 622px; heigh=
+t: 933.031px;"></canvas></div></div></div><div class=3D"absolute top-6 righ=
+t-6 flex flex-col items-end gap-1" style=3D"opacity: 1; transform: none;"><=
+div class=3D"text-[10px] font-mono tracking-widest uppercase text-[var(--co=
+lor-fog)]">tokens</div><div class=3D"font-mono text-2xl font-light" style=
+=3D"color: var(--color-pulse-green);">2,100</div><div class=3D"text-[10px] =
+font-mono text-[var(--color-pulse-green)]" style=3D"opacity: 1;">=E2=88=927=
+4% saved</div></div><div class=3D"absolute left-1/2 top-1/2 -translate-x-1/=
+2 -translate-y-1/2 pointer-events-none" style=3D"opacity: 1; transform: non=
+e;"><div class=3D"relative"><div class=3D"absolute -inset-8 rounded-2xl bor=
+der border-[var(--color-graph-blue)]/12 bg-[var(--color-graph-blue)]/3 poin=
+ter-events-none"></div><div class=3D"relative border border-[var(--color-gr=
+aph-blue)]/55 rounded-xl bg-[var(--color-void)]/92 backdrop-blur-md w-52 ov=
+erflow-hidden shadow-[0_0_32px_rgba(74,158,255,0.12)]"><div class=3D"flex i=
+tems-center gap-2 px-3 py-2 border-b border-[var(--color-graph-blue)]/15 bg=
+-[var(--color-graph-blue)]/4"><span class=3D"w-1.5 h-1.5 rounded-full bg-[v=
+ar(--color-pulse-green)] animate-pulse flex-shrink-0"></span><span class=3D=
+"font-mono text-[10px] tracking-[0.15em] text-[var(--color-graph-blue)]">CO=
+NTEXT CAPSULE</span><span class=3D"ml-auto font-mono text-[10px] text-[var(=
+--color-pulse-green)] font-medium">2.1k</span></div><div class=3D"px-3 py-2=
+.5 space-y-2"><div class=3D"flex items-center gap-1.5" style=3D"opacity: 1;=
+ transform: none;"><span class=3D"w-1 h-1 rounded-full flex-shrink-0" style=
+=3D"background: var(--color-graph-blue);"></span><span class=3D"font-mono t=
+ext-[10px] text-[var(--color-snow)]">middleware.ts</span><span class=3D"ml-=
+auto font-mono text-[9px] text-[var(--color-ash)]">full</span></div><div cl=
+ass=3D"flex items-center gap-1.5" style=3D"opacity: 1; transform: none;"><s=
+pan class=3D"w-1 h-1 rounded-full flex-shrink-0" style=3D"background: var(-=
+-color-graph-blue);"></span><span class=3D"font-mono text-[10px] text-[var(=
+--color-snow)]">rateLimiter.ts</span><span class=3D"ml-auto font-mono text-=
+[9px] text-[var(--color-ash)]">full</span></div><div class=3D"flex items-ce=
+nter gap-1.5" style=3D"opacity: 1; transform: none;"><span class=3D"w-1 h-1=
+ rounded-full flex-shrink-0" style=3D"background: var(--color-edge-violet);=
+"></span><span class=3D"font-mono text-[10px] text-[var(--color-ash)]">conf=
+ig.ts</span><span class=3D"ml-auto font-mono text-[9px] text-[var(--color-f=
+og)]">skeleton</span></div><div class=3D"flex items-center gap-1.5" style=
+=3D"opacity: 1; transform: none;"><span class=3D"w-1 h-1 rounded-full flex-=
+shrink-0" style=3D"background: var(--color-edge-violet);"></span><span clas=
+s=3D"font-mono text-[10px] text-[var(--color-ash)]">types.ts</span><span cl=
+ass=3D"ml-auto font-mono text-[9px] text-[var(--color-fog)]">skeleton</span=
+></div></div><div class=3D"flex items-center justify-between px-3 py-1.5 bo=
+rder-t border-[var(--color-ghost)]/50 bg-[var(--color-slate)]/30"><span cla=
+ss=3D"font-mono text-[9px] text-[var(--color-fog)]">8.2k =E2=86=92 2.1k tok=
+ens</span><span class=3D"font-mono text-[9px] text-[var(--color-pulse-green=
+)] font-medium">=E2=88=9274%</span></div></div></div></div></div><div class=
+=3D"absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[var(--colo=
+r-void)] to-transparent pointer-events-none"></div></section><section class=
+=3D"py-12 relative border-y border-[var(--color-ghost)]"><div class=3D"max-=
+w-4xl mx-auto px-6"><div class=3D"text-center" style=3D"opacity: 1; transfo=
+rm: none;"><div class=3D"min-h-[100px] flex flex-col items-center justify-c=
+enter mb-4"><blockquote class=3D"text-lg md:text-xl text-[var(--color-snow)=
+] font-light leading-relaxed max-w-2xl" style=3D"opacity: 1; transform: non=
+e;">=E2=80=9CI like your approach to tackle search in large codebase and I=
+=E2=80=99d like to support you.=E2=80=9D</blockquote></div><div class=3D"fl=
+ex items-center justify-center gap-3 mb-5" style=3D"opacity: 1;"><span clas=
+s=3D"font-mono text-xs text-[var(--color-fog)]">Subscriber</span></div><div=
+ class=3D"flex items-center justify-center gap-2 mb-6"><button aria-label=
+=3D"Testimonial 1" class=3D"w-1.5 h-1.5 rounded-full transition-all duratio=
+n-300 bg-[var(--color-ghost)] hover:bg-[var(--color-wire)]"></button><butto=
+n aria-label=3D"Testimonial 2" class=3D"w-1.5 h-1.5 rounded-full transition=
+-all duration-300 bg-[var(--color-ghost)] hover:bg-[var(--color-wire)]"></b=
+utton><button aria-label=3D"Testimonial 3" class=3D"w-1.5 h-1.5 rounded-ful=
+l transition-all duration-300 bg-[var(--color-ghost)] hover:bg-[var(--color=
+-wire)]"></button><button aria-label=3D"Testimonial 4" class=3D"w-1.5 h-1.5=
+ rounded-full transition-all duration-300 bg-[var(--color-graph-blue)] scal=
+e-125"></button><button aria-label=3D"Testimonial 5" class=3D"w-1.5 h-1.5 r=
+ounded-full transition-all duration-300 bg-[var(--color-ghost)] hover:bg-[v=
+ar(--color-wire)]"></button></div><div class=3D"flex items-center justify-c=
+enter gap-6 font-mono text-xs text-[var(--color-ash)]"><span><span class=3D=
+"text-[var(--color-pulse-green)] font-medium">720+</span> downloads</span><=
+span class=3D"w-1 h-1 rounded-full bg-[var(--color-ghost)]"></span><span><s=
+pan class=3D"text-[var(--color-token-amber)] font-medium">12</span> AI agen=
+ts supported</span></div></div></div></section><section class=3D"relative p=
+y-32 overflow-hidden"><div class=3D"max-w-7xl mx-auto px-6"><div class=3D"m=
+b-16 max-w-xl"><div class=3D"" style=3D"opacity: 1; transform: none;"><span=
+ class=3D"inline-block font-mono text-xs tracking-[0.2em] text-[var(--color=
+-graph-blue)] uppercase mb-3">The problem</span><h2 class=3D"text-3xl md:te=
+xt-4xl font-light text-[var(--color-snow)] leading-tight tracking-tight">AI=
+ agents read everything. They understand nothing.</h2><p class=3D"mt-4 text=
+-base md:text-lg text-[var(--color-ash)] leading-relaxed max-w-2xl ">Every =
+coding session starts the same: the agent scans files, guesses dependencies=
+, and fills your context window with code it will never use. Cloud-based co=
+ntext engines solve this =E2=80=94 but send your code to their servers.</p>=
+</div></div><div class=3D"grid md:grid-cols-2 gap-6"><div class=3D"relative=
+ rounded-xl border border-[#FF4D6D]/20 bg-[var(--color-graphite)] overflow-=
+hidden" style=3D"opacity: 1; transform: none;"><div class=3D"flex items-cen=
+ter justify-between px-4 py-3 border-b border-[var(--color-ghost)]"><div cl=
+ass=3D"flex items-center gap-2"><div class=3D"w-2 h-2 rounded-full bg-[#FF4=
+D6D]"></div><span class=3D"font-mono text-xs text-[var(--color-ash)]">Witho=
+ut vexp</span></div><div class=3D"flex items-center gap-1.5"><span class=3D=
+"font-mono text-xs text-[var(--color-token-amber)]">8,247</span><span class=
+=3D"font-mono text-xs text-[var(--color-fog)]">tokens</span></div></div><di=
+v class=3D"relative h-64 overflow-hidden"><div class=3D"space-y-0.5 py-3 px=
+-4" style=3D"transform: translateY(-30%);"><div class=3D"font-mono text-xs =
+leading-5 whitespace-nowrap" style=3D"color: rgb(124, 110, 255);">import { =
+authenticate } from "./auth"</div><div class=3D"font-mono text-xs leading-5=
+ whitespace-nowrap" style=3D"color: rgb(124, 110, 255);">import { RateLimit=
+er } from "./limiter"</div><div class=3D"font-mono text-xs leading-5 whites=
+pace-nowrap" style=3D"color: rgb(124, 110, 255);">import { db } from "./dat=
+abase"</div><div class=3D"font-mono text-xs leading-5 whitespace-nowrap" st=
+yle=3D"color: rgb(124, 110, 255);">import { logger } from "./logger"</div><=
+div class=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color:=
+ rgb(124, 110, 255);">import { config } from "./config"</div><div class=3D"=
+font-mono text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(124, 110=
+, 255);">import { User } from "./types/user"</div><div class=3D"font-mono t=
+ext-xs leading-5 whitespace-nowrap" style=3D"color: rgb(124, 110, 255);">im=
+port { Session } from "./types/session"</div><div class=3D"font-mono text-x=
+s leading-5 whitespace-nowrap" style=3D"color: rgb(124, 110, 255);">import =
+{ CacheService } from "./cache"</div><div class=3D"font-mono text-xs leadin=
+g-5 whitespace-nowrap" style=3D"color: rgb(74, 158, 255);">export async fun=
+ction middleware(req, res, next) {</div><div class=3D"font-mono text-xs lea=
+ding-5 whitespace-nowrap" style=3D"color: rgb(139, 157, 195);">  const toke=
+n =3D req.headers.authorization</div><div class=3D"font-mono text-xs leadin=
+g-5 whitespace-nowrap" style=3D"color: rgb(139, 157, 195);">  if (!token) r=
+eturn res.status(401).json({ error: "Unauthorized" })</div><div class=3D"fo=
+nt-mono text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(139, 157, =
+195);">  try {</div><div class=3D"font-mono text-xs leading-5 whitespace-no=
+wrap" style=3D"color: rgb(139, 157, 195);">    const user =3D await authent=
+icate(token)</div><div class=3D"font-mono text-xs leading-5 whitespace-nowr=
+ap" style=3D"color: rgb(139, 157, 195);">    req.user =3D user</div><div cl=
+ass=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(1=
+39, 157, 195);">    logger.info(`Request from ${user.id}`)</div><div class=
+=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(139,=
+ 157, 195);">    next()</div><div class=3D"font-mono text-xs leading-5 whit=
+espace-nowrap" style=3D"color: rgb(139, 157, 195);">  } catch (err) {</div>=
+<div class=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color=
+: rgb(139, 157, 195);">    logger.error("Auth failed:", err)</div><div clas=
+s=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(139=
+, 157, 195);">    res.status(401).json({ error: "Invalid token" })</div><di=
+v class=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color: r=
+gb(139, 157, 195);">  }</div><div class=3D"font-mono text-xs leading-5 whit=
+espace-nowrap" style=3D"color: rgb(139, 157, 195);">}</div><div class=3D"fo=
+nt-mono text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(139, 157, =
+195);">&nbsp;</div><div class=3D"font-mono text-xs leading-5 whitespace-now=
+rap" style=3D"color: rgb(74, 158, 255);">export class RateLimiter {</div><d=
+iv class=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color: =
+rgb(139, 157, 195);">  private redis: Redis</div><div class=3D"font-mono te=
+xt-xs leading-5 whitespace-nowrap" style=3D"color: rgb(139, 157, 195);">  p=
+rivate limits: Map&lt;string, number&gt;</div><div class=3D"font-mono text-=
+xs leading-5 whitespace-nowrap" style=3D"color: rgb(139, 157, 195);">&nbsp;=
+</div><div class=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D=
+"color: rgb(139, 157, 195);">  constructor(config: RateLimitConfig) {</div>=
+<div class=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color=
+: rgb(139, 157, 195);">    this.redis =3D new Redis(config.redisUrl)</div><=
+div class=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color:=
+ rgb(139, 157, 195);">    this.limits =3D new Map(Object.entries(config.lim=
+its))</div><div class=3D"font-mono text-xs leading-5 whitespace-nowrap" sty=
+le=3D"color: rgb(139, 157, 195);">  }</div><div class=3D"font-mono text-xs =
+leading-5 whitespace-nowrap" style=3D"color: rgb(139, 157, 195);">&nbsp;</d=
+iv><div class=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"co=
+lor: rgb(139, 157, 195);">  async check(key: string): Promise&lt;boolean&gt=
+; {</div><div class=3D"font-mono text-xs leading-5 whitespace-nowrap" style=
+=3D"color: rgb(139, 157, 195);">    const count =3D await this.redis.incr(k=
+ey)</div><div class=3D"font-mono text-xs leading-5 whitespace-nowrap" style=
+=3D"color: rgb(139, 157, 195);">    const limit =3D this.limits.get(key) ??=
+ 100</div><div class=3D"font-mono text-xs leading-5 whitespace-nowrap" styl=
+e=3D"color: rgb(139, 157, 195);">    return count &lt;=3D limit</div><div c=
+lass=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(=
+139, 157, 195);">  }</div><div class=3D"font-mono text-xs leading-5 whitesp=
+ace-nowrap" style=3D"color: rgb(139, 157, 195);">}</div><div class=3D"font-=
+mono text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(124, 110, 255=
+);">import { authenticate } from "./auth"</div><div class=3D"font-mono text=
+-xs leading-5 whitespace-nowrap" style=3D"color: rgb(124, 110, 255);">impor=
+t { RateLimiter } from "./limiter"</div><div class=3D"font-mono text-xs lea=
+ding-5 whitespace-nowrap" style=3D"color: rgb(124, 110, 255);">import { db =
+} from "./database"</div><div class=3D"font-mono text-xs leading-5 whitespa=
+ce-nowrap" style=3D"color: rgb(124, 110, 255);">import { logger } from "./l=
+ogger"</div><div class=3D"font-mono text-xs leading-5 whitespace-nowrap" st=
+yle=3D"color: rgb(124, 110, 255);">import { config } from "./config"</div><=
+div class=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color:=
+ rgb(124, 110, 255);">import { User } from "./types/user"</div><div class=
+=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(124,=
+ 110, 255);">import { Session } from "./types/session"</div><div class=3D"f=
+ont-mono text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(124, 110,=
+ 255);">import { CacheService } from "./cache"</div><div class=3D"font-mono=
+ text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(74, 158, 255);">e=
+xport async function middleware(req, res, next) {</div><div class=3D"font-m=
+ono text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(139, 157, 195)=
+;">  const token =3D req.headers.authorization</div><div class=3D"font-mono=
+ text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(139, 157, 195);">=
+  if (!token) return res.status(401).json({ error: "Unauthorized" })</div><=
+div class=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color:=
+ rgb(139, 157, 195);">  try {</div><div class=3D"font-mono text-xs leading-=
+5 whitespace-nowrap" style=3D"color: rgb(139, 157, 195);">    const user =
+=3D await authenticate(token)</div><div class=3D"font-mono text-xs leading-=
+5 whitespace-nowrap" style=3D"color: rgb(139, 157, 195);">    req.user =3D =
+user</div><div class=3D"font-mono text-xs leading-5 whitespace-nowrap" styl=
+e=3D"color: rgb(139, 157, 195);">    logger.info(`Request from ${user.id}`)=
+</div><div class=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D=
+"color: rgb(139, 157, 195);">    next()</div><div class=3D"font-mono text-x=
+s leading-5 whitespace-nowrap" style=3D"color: rgb(139, 157, 195);">  } cat=
+ch (err) {</div><div class=3D"font-mono text-xs leading-5 whitespace-nowrap=
+" style=3D"color: rgb(139, 157, 195);">    logger.error("Auth failed:", err=
+)</div><div class=3D"font-mono text-xs leading-5 whitespace-nowrap" style=
+=3D"color: rgb(139, 157, 195);">    res.status(401).json({ error: "Invalid =
+token" })</div><div class=3D"font-mono text-xs leading-5 whitespace-nowrap"=
+ style=3D"color: rgb(139, 157, 195);">  }</div><div class=3D"font-mono text=
+-xs leading-5 whitespace-nowrap" style=3D"color: rgb(139, 157, 195);">}</di=
+v><div class=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"col=
+or: rgb(139, 157, 195);">&nbsp;</div><div class=3D"font-mono text-xs leadin=
+g-5 whitespace-nowrap" style=3D"color: rgb(74, 158, 255);">export class Rat=
+eLimiter {</div><div class=3D"font-mono text-xs leading-5 whitespace-nowrap=
+" style=3D"color: rgb(139, 157, 195);">  private redis: Redis</div><div cla=
+ss=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(13=
+9, 157, 195);">  private limits: Map&lt;string, number&gt;</div><div class=
+=3D"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(139,=
+ 157, 195);">&nbsp;</div><div class=3D"font-mono text-xs leading-5 whitespa=
+ce-nowrap" style=3D"color: rgb(139, 157, 195);">  constructor(config: RateL=
+imitConfig) {</div><div class=3D"font-mono text-xs leading-5 whitespace-now=
+rap" style=3D"color: rgb(139, 157, 195);">    this.redis =3D new Redis(conf=
+ig.redisUrl)</div><div class=3D"font-mono text-xs leading-5 whitespace-nowr=
+ap" style=3D"color: rgb(139, 157, 195);">    this.limits =3D new Map(Object=
+.entries(config.limits))</div><div class=3D"font-mono text-xs leading-5 whi=
+tespace-nowrap" style=3D"color: rgb(139, 157, 195);">  }</div><div class=3D=
+"font-mono text-xs leading-5 whitespace-nowrap" style=3D"color: rgb(139, 15=
+7, 195);">&nbsp;</div><div class=3D"font-mono text-xs leading-5 whitespace-=
+nowrap" style=3D"color: rgb(139, 157, 195);">  async check(key: string): Pr=
+omise&lt;boolean&gt; {</div><div class=3D"font-mono text-xs leading-5 white=
+space-nowrap" style=3D"color: rgb(139, 157, 195);">    const count =3D awai=
+t this.redis.incr(key)</div><div class=3D"font-mono text-xs leading-5 white=
+space-nowrap" style=3D"color: rgb(139, 157, 195);">    const limit =3D this=
+.limits.get(key) ?? 100</div><div class=3D"font-mono text-xs leading-5 whit=
+espace-nowrap" style=3D"color: rgb(139, 157, 195);">    return count &lt;=
+=3D limit</div><div class=3D"font-mono text-xs leading-5 whitespace-nowrap"=
+ style=3D"color: rgb(139, 157, 195);">  }</div><div class=3D"font-mono text=
+-xs leading-5 whitespace-nowrap" style=3D"color: rgb(139, 157, 195);">}</di=
+v></div><div class=3D"absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[v=
+ar(--color-graphite)] to-transparent pointer-events-none"></div><div class=
+=3D"absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[var(--color-grap=
+hite)] to-transparent pointer-events-none"></div></div><div class=3D"px-4 p=
+y-3 border-t border-[var(--color-ghost)]"><div class=3D"flex items-center j=
+ustify-between mb-1.5"><span class=3D"font-mono text-xs text-[var(--color-f=
+og)]">context budget</span><span class=3D"font-mono text-xs text-[#FF4D6D]"=
+>81% used</span></div><div class=3D"h-1.5 rounded-full bg-[var(--color-ghos=
+t)]"><div class=3D"h-full rounded-full bg-gradient-to-r from-[#FF4D6D] to-[=
+#FFB347]" style=3D"width: 81%;"></div></div></div></div><div class=3D"relat=
+ive rounded-xl border border-[var(--color-graph-blue)]/20 bg-[var(--color-g=
+raphite)] overflow-hidden" style=3D"opacity: 1; transform: none;"><div clas=
+s=3D"flex items-center justify-between px-4 py-3 border-b border-[var(--col=
+or-ghost)]"><div class=3D"flex items-center gap-2"><div class=3D"w-2 h-2 ro=
+unded-full bg-[var(--color-pulse-green)]"></div><span class=3D"font-mono te=
+xt-xs text-[var(--color-ash)]">With vexp</span></div><div class=3D"flex ite=
+ms-center gap-1.5"><span class=3D"font-mono text-xs text-[var(--color-pulse=
+-green)]">2,140</span><span class=3D"font-mono text-xs text-[var(--color-fo=
+g)]">tokens</span></div></div><div class=3D"relative h-64 overflow-hidden">=
+<div class=3D"capsule-scroll py-3 px-4 space-y-3"><div class=3D"rounded-lg =
+border bg-[var(--color-slate)] p-3" style=3D"border-color: color-mix(in srg=
+b, var(--color-graph-blue) 30%, transparent);"><div class=3D"flex items-cen=
+ter gap-2 mb-1.5"><span class=3D"font-mono text-xs" style=3D"color: var(--c=
+olor-graph-blue);">=E2=97=8F pivot</span><span class=3D"font-mono text-xs t=
+ext-[var(--color-ash)]">middleware/auth.ts</span></div><div class=3D"font-m=
+ono text-[10px] text-[var(--color-fog)]">export async function authenticate=
+(token: string): Promise&lt;User&gt;</div><div class=3D"font-mono text-[10p=
+x] text-[var(--color-fog)]">export async function middleware(req, res, next=
+): Promise&lt;void&gt;</div></div><div class=3D"rounded-lg border bg-[var(-=
+-color-slate)] p-3" style=3D"border-color: color-mix(in srgb, var(--color-e=
+dge-violet) 30%, transparent);"><div class=3D"flex items-center gap-2 mb-1.=
+5"><span class=3D"font-mono text-xs" style=3D"color: var(--color-edge-viole=
+t);">=E2=97=8B skeleton</span><span class=3D"font-mono text-xs text-[var(--=
+color-ash)]">services/cache.ts</span></div><div class=3D"font-mono text-[10=
+px] text-[var(--color-fog)]">class RateLimiter</div><div class=3D"font-mono=
+ text-[10px] text-[var(--color-fog)]">  check(key: string): Promise&lt;bool=
+ean&gt;</div><div class=3D"font-mono text-[10px] text-[var(--color-fog)]"> =
+ reset(key: string): Promise&lt;void&gt;</div></div><div class=3D"rounded-l=
+g border bg-[var(--color-slate)] p-3" style=3D"border-color: color-mix(in s=
+rgb, var(--color-edge-violet) 30%, transparent);"><div class=3D"flex items-=
+center gap-2 mb-1.5"><span class=3D"font-mono text-xs" style=3D"color: var(=
+--color-edge-violet);">=E2=97=8B skeleton</span><span class=3D"font-mono te=
+xt-xs text-[var(--color-ash)]">config/limits.ts</span></div><div class=3D"f=
+ont-mono text-[10px] text-[var(--color-fog)]">export const rateLimits: Reco=
+rd&lt;string, number&gt;</div></div><div class=3D"rounded-lg border bg-[var=
+(--color-slate)] p-3" style=3D"border-color: color-mix(in srgb, var(--color=
+-graph-blue) 30%, transparent);"><div class=3D"flex items-center gap-2 mb-1=
+.5"><span class=3D"font-mono text-xs" style=3D"color: var(--color-graph-blu=
+e);">=E2=97=8F pivot</span><span class=3D"font-mono text-xs text-[var(--col=
+or-ash)]">middleware/auth.ts</span></div><div class=3D"font-mono text-[10px=
+] text-[var(--color-fog)]">export async function authenticate(token: string=
+): Promise&lt;User&gt;</div><div class=3D"font-mono text-[10px] text-[var(-=
+-color-fog)]">export async function middleware(req, res, next): Promise&lt;=
+void&gt;</div></div><div class=3D"rounded-lg border bg-[var(--color-slate)]=
+ p-3" style=3D"border-color: color-mix(in srgb, var(--color-edge-violet) 30=
+%, transparent);"><div class=3D"flex items-center gap-2 mb-1.5"><span class=
+=3D"font-mono text-xs" style=3D"color: var(--color-edge-violet);">=E2=97=8B=
+ skeleton</span><span class=3D"font-mono text-xs text-[var(--color-ash)]">s=
+ervices/cache.ts</span></div><div class=3D"font-mono text-[10px] text-[var(=
+--color-fog)]">class RateLimiter</div><div class=3D"font-mono text-[10px] t=
+ext-[var(--color-fog)]">  check(key: string): Promise&lt;boolean&gt;</div><=
+/div><div class=3D"rounded-lg border bg-[var(--color-slate)] p-3" style=3D"=
+border-color: color-mix(in srgb, var(--color-edge-violet) 30%, transparent)=
+;"><div class=3D"flex items-center gap-2 mb-1.5"><span class=3D"font-mono t=
+ext-xs" style=3D"color: var(--color-edge-violet);">=E2=97=8B skeleton</span=
+><span class=3D"font-mono text-xs text-[var(--color-ash)]">config/limits.ts=
+</span></div><div class=3D"font-mono text-[10px] text-[var(--color-fog)]">e=
+xport const rateLimits: Record&lt;string, number&gt;</div></div></div><div =
+class=3D"absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[var(--color-gr=
+aphite)] to-transparent pointer-events-none"></div><div class=3D"absolute i=
+nset-x-0 bottom-0 h-8 bg-gradient-to-t from-[var(--color-graphite)] to-tran=
+sparent pointer-events-none"></div></div><div class=3D"px-4 py-3 border-t b=
+order-[var(--color-ghost)]"><div class=3D"flex items-center justify-between=
+ mb-1.5"><span class=3D"font-mono text-xs text-[var(--color-fog)]">context =
+budget</span><span class=3D"font-mono text-xs text-[var(--color-pulse-green=
+)]">21% used</span></div><div class=3D"h-1.5 rounded-full bg-[var(--color-g=
+host)]"><div class=3D"h-full rounded-full bg-gradient-to-r from-[var(--colo=
+r-graph-blue)] to-[var(--color-pulse-green)]" style=3D"width: 21%;"></div><=
+/div></div></div></div><div class=3D"mt-10 text-center" style=3D"opacity: 1=
+; transform: none;"><div class=3D"text-5xl md:text-6xl font-light text-[var=
+(--color-pulse-green)] mb-2">74%</div><div class=3D"text-sm text-[var(--col=
+or-ash)]">fewer tokens per query</div><p class=3D"mt-2 text-xs text-[var(--=
+color-fog)]">Not an optimization. A structural repair =E2=80=94 entirely on=
+ your machine.</p></div><div class=3D"mt-8 flex flex-col items-center gap-2=
+" style=3D"opacity: 1; transform: none;"><a target=3D"_blank" rel=3D"noopen=
+er noreferrer" class=3D"hidden md:inline-flex items-center gap-2 px-6 py-3 =
+rounded-lg bg-[var(--color-graph-blue)] text-[var(--color-void)] font-mediu=
+m text-sm hover:bg-[#6AB2FF] transition-colors" href=3D"https://marketplace=
+.visualstudio.com/items?itemName=3DVexp.vexp-vscode">Try it free =E2=80=94 =
+Install for VS Code</a><span class=3D"hidden md:inline font-mono text-xs te=
+xt-[var(--color-fog)]">No account required</span><div class=3D"md:hidden w-=
+full max-w-sm"><div class=3D"rounded-xl border border-[var(--color-ghost)] =
+bg-[var(--color-void)]/80 backdrop-blur-sm p-4"><div class=3D"flex items-ce=
+nter gap-2 mb-3"><svg width=3D"16" height=3D"16" viewBox=3D"0 0 16 16" fill=
+=3D"none" class=3D"shrink-0"><rect x=3D"4" y=3D"1" width=3D"8" height=3D"14=
+" rx=3D"1.5" stroke=3D"var(--color-ash)" stroke-width=3D"1.2"></rect><line =
+x1=3D"7" y1=3D"12.5" x2=3D"9" y2=3D"12.5" stroke=3D"var(--color-ash)" strok=
+e-width=3D"1.2" stroke-linecap=3D"round"></line></svg><span class=3D"text-s=
+m text-[var(--color-ash)]">On mobile? Get the install links by email.</span=
+></div><form class=3D"flex gap-2 mb-2"><input required=3D"" placeholder=3D"=
+your@email.com" class=3D"flex-1 min-w-0 px-3 py-2.5 rounded-lg bg-[var(--co=
+lor-void)] border border-[var(--color-ghost)] text-sm text-[var(--color-sno=
+w)] placeholder:text-[var(--color-fog)] focus:outline-none focus:border-[va=
+r(--color-graph-blue)]/50 transition-colors" type=3D"email" value=3D""><but=
+ton type=3D"submit" class=3D"shrink-0 px-5 py-2.5 rounded-lg bg-[var(--colo=
+r-graph-blue)] text-[var(--color-void)] font-medium text-sm hover:bg-[#6AB2=
+FF] transition-colors disabled:opacity-50">Send link</button></form><p clas=
+s=3D"font-mono text-[10px] text-[var(--color-fog)]">One-time email with ins=
+tall links. No spam.</p></div></div></div></div></section><section id=3D"de=
+mo" class=3D"py-32 relative"><div class=3D"max-w-7xl mx-auto px-6"><div cla=
+ss=3D"mb-12 max-w-xl"><div class=3D"" style=3D"opacity: 1; transform: none;=
+"><span class=3D"inline-block font-mono text-xs tracking-[0.2em] text-[var(=
+--color-graph-blue)] uppercase mb-3">Interactive demo</span><h2 class=3D"te=
+xt-3xl md:text-4xl font-light text-[var(--color-snow)] leading-tight tracki=
+ng-tight">See it work.</h2><p class=3D"mt-4 text-base md:text-lg text-[var(=
+--color-ash)] leading-relaxed max-w-2xl ">Three scenarios. Real MCP tool ca=
+lls. Token savings calculated.</p></div></div><div class=3D"flex flex-wrap =
+gap-2 mb-8"><button class=3D"px-4 py-2 rounded-lg text-sm font-mono transit=
+ion-all bg-[var(--color-graph-blue)]/15 border border-[var(--color-graph-bl=
+ue)]/40 text-[var(--color-graph-blue)]">Single-call pipeline</button><butto=
+n class=3D"px-4 py-2 rounded-lg text-sm font-mono transition-all border bor=
+der-[var(--color-ghost)] text-[var(--color-ash)] hover:border-[var(--color-=
+wire)] hover:text-[var(--color-snow)]">Refactor getUserById</button><button=
+ class=3D"px-4 py-2 rounded-lg text-sm font-mono transition-all border bord=
+er-[var(--color-ghost)] text-[var(--color-ash)] hover:border-[var(--color-w=
+ire)] hover:text-[var(--color-snow)]">JWT payload impact</button></div><div=
+ class=3D"grid md:grid-cols-2 gap-6 items-start"><div class=3D"rounded-xl b=
+order border-[var(--color-ghost)] bg-[var(--color-graphite)] overflow-hidde=
+n "><div class=3D"flex items-center gap-2 px-4 py-3 border-b border-[var(--=
+color-ghost)] bg-[var(--color-slate)]"><div class=3D"w-3 h-3 rounded-full b=
+g-[#FF5F57]"></div><div class=3D"w-3 h-3 rounded-full bg-[#FFBD2E]"></div><=
+div class=3D"w-3 h-3 rounded-full bg-[#28CA41]"></div><span class=3D"ml-2 t=
+ext-xs font-mono text-[var(--color-fog)]">MCP Tool Call</span></div><div cl=
+ass=3D"p-4 font-mono text-sm"><div class=3D"space-y-2"><div class=3D"text-[=
+var(--color-fog)] text-xs">// Claude Code \u2192 vexp</div><div><span class=
+=3D"text-[var(--color-edge-violet)]">tool</span><span class=3D"text-[var(--=
+color-ash)]">: </span><span style=3D"color: var(--color-pulse-green);">"run=
+_pipeline"</span></div><div><span class=3D"text-[var(--color-edge-violet)]"=
+>task</span><span class=3D"text-[var(--color-ash)]">: </span><span style=3D=
+"color: var(--color-snow);">"fix JWT validation bug"</span></div><div><span=
+ class=3D"text-[var(--color-edge-violet)]">preset</span><span class=3D"text=
+-[var(--color-ash)]">: </span><span style=3D"color: var(--color-token-amber=
+);">"auto"</span></div><div class=3D"mt-4 pt-4 border-t border-[var(--color=
+-ghost)]"><button class=3D"w-full flex items-center justify-center gap-2 px=
+-4 py-2 rounded-lg bg-[var(--color-slate)] border border-[var(--color-ghost=
+)] hover:border-[var(--color-wire)] text-[var(--color-ash)] hover:text-[var=
+(--color-snow)] text-sm transition-colors disabled:opacity-50"><span class=
+=3D"text-[var(--color-graph-blue)]">\u25B6</span><span class=3D"font-mono t=
+ext-xs">Run query</span></button></div></div></div></div><div class=3D"roun=
+ded-xl border border-[var(--color-ghost)] bg-[var(--color-graphite)] overfl=
+ow-hidden "><div class=3D"flex items-center gap-2 px-4 py-3 border-b border=
+-[var(--color-ghost)] bg-[var(--color-slate)]"><div class=3D"w-3 h-3 rounde=
+d-full bg-[#FF5F57]"></div><div class=3D"w-3 h-3 rounded-full bg-[#FFBD2E]"=
+></div><div class=3D"w-3 h-3 rounded-full bg-[#28CA41]"></div><span class=
+=3D"ml-2 text-xs font-mono text-[var(--color-fog)]">vexp Output</span></div=
+><div class=3D"p-4 font-mono text-sm"><div class=3D"space-y-3" style=3D"opa=
+city: 1;"><div class=3D"rounded-lg border border-[var(--color-ghost)] bg-[v=
+ar(--color-slate)] p-3 space-y-1" style=3D"opacity: 1; transform: none;"><d=
+iv class=3D"flex items-center justify-between"><div class=3D"flex items-cen=
+ter gap-2"><span class=3D"font-mono text-xs" style=3D"color: var(--color-gr=
+aph-blue);">=E2=97=8F pivot</span><span class=3D"font-mono text-xs text-[va=
+r(--color-ash)]">auth/jwt.ts</span></div><span class=3D"font-mono text-xs t=
+ext-[var(--color-fog)]">280 lines</span></div><div class=3D"font-mono text-=
+[10px] text-[var(--color-fog)]">export function validateToken(token: string=
+): JWTPayload</div></div><div class=3D"rounded-lg border border-[var(--colo=
+r-ghost)] bg-[var(--color-slate)] p-3 space-y-1" style=3D"opacity: 1; trans=
+form: none;"><div class=3D"flex items-center justify-between"><div class=3D=
+"flex items-center gap-2"><span class=3D"font-mono text-xs" style=3D"color:=
+ var(--color-token-amber);">=E2=86=92 impact</span><span class=3D"font-mono=
+ text-xs text-[var(--color-ash)]">middleware/auth.ts</span></div><span clas=
+s=3D"font-mono text-xs text-[var(--color-fog)]">12 lines</span></div><div c=
+lass=3D"font-mono text-[10px] text-[var(--color-fog)]">3 callers =C2=B7 2 c=
+ross-file dependents</div></div><div class=3D"rounded-lg border border-[var=
+(--color-ghost)] bg-[var(--color-slate)] p-3 space-y-1" style=3D"opacity: 1=
+; transform: none;"><div class=3D"flex items-center justify-between"><div c=
+lass=3D"flex items-center gap-2"><span class=3D"font-mono text-xs" style=3D=
+"color: var(--color-edge-violet);">=E2=97=8E memory</span><span class=3D"fo=
+nt-mono text-xs text-[var(--color-ash)]">session #4 =C2=B7 2h ago</span></d=
+iv><span class=3D"font-mono text-xs text-[var(--color-fog)]">1 lines</span>=
+</div><div class=3D"font-mono text-[10px] text-[var(--color-fog)]">"JWT cho=
+sen over sessions =E2=80=94 see decision #12"</div></div><div class=3D"roun=
+ded-lg border border-[var(--color-pulse-green)]/20 bg-[var(--color-pulse-gr=
+een)]/5 p-3" style=3D"opacity: 1; transform: none;"><div class=3D"grid grid=
+-cols-3 gap-3"><div><div class=3D"font-mono text-[10px] text-[var(--color-f=
+og)]">tokens used</div><div class=3D"font-mono text-sm text-[var(--color-pu=
+lse-green)]">1,640</div></div><div><div class=3D"font-mono text-[10px] text=
+-[var(--color-fog)]">tokens saved</div><div class=3D"font-mono text-sm text=
+-[var(--color-token-amber)]">7,360</div></div><div><div class=3D"font-mono =
+text-[10px] text-[var(--color-fog)]">latency</div><div class=3D"font-mono t=
+ext-sm text-[var(--color-ash)]">56ms</div></div></div><div class=3D"mt-2 h-=
+1 rounded-full bg-[var(--color-ghost)]"><div class=3D"h-full rounded-full b=
+g-gradient-to-r from-[var(--color-graph-blue)] to-[var(--color-pulse-green)=
+]" style=3D"width: 18%;"></div></div><div class=3D"mt-1 font-mono text-[10p=
+x] text-[var(--color-pulse-green)]">82% saving</div></div></div></div></div=
+></div></div></section><section id=3D"how-it-works" class=3D"py-32 relative=
+"><div class=3D"max-w-7xl mx-auto px-6"><div class=3D"mb-20 max-w-2xl"><div=
+ class=3D"" style=3D"opacity: 1; transform: none;"><span class=3D"inline-bl=
+ock font-mono text-xs tracking-[0.2em] text-[var(--color-graph-blue)] upper=
+case mb-3">How it works</span><h2 class=3D"text-3xl md:text-4xl font-light =
+text-[var(--color-snow)] leading-tight tracking-tight">Graph-native context=
+. Deterministic. Local. Zero network calls.</h2></div></div><div class=3D"s=
+pace-y-6"><div class=3D"group relative rounded-xl border border-[var(--colo=
+r-ghost)] bg-[var(--color-graphite)] hover:border-[var(--color-wire)] trans=
+ition-colors overflow-hidden" style=3D"opacity: 1; transform: none;"><div c=
+lass=3D"absolute left-0 top-0 bottom-0 w-[2px]" style=3D"background: var(--=
+color-graph-blue);"></div><div class=3D"grid md:grid-cols-[280px_1fr_200px]=
+ gap-6 p-6 pl-8"><div class=3D"flex flex-col gap-2"><span class=3D"font-mon=
+o text-xs text-[var(--color-fog)]">01</span><h3 class=3D"text-xl font-mediu=
+m text-[var(--color-snow)]">Index</h3><p class=3D"text-sm font-medium text-=
+[var(--color-ash)]">Parse. Graph. Persist.</p></div><div><p class=3D"text-s=
+m text-[var(--color-ash)] leading-relaxed mb-4">vexp uses tree-sitter to pa=
+rse your codebase into an AST, then builds a dependency graph: nodes for fu=
+nctions, classes, and types; edges for calls, imports, and implementations.=
+ Stored in local SQLite =E2=80=94 never uploaded, never shared. 5,000 files=
+ indexed in under 15 seconds.</p><div class=3D"font-mono text-xs text-[var(=
+--color-fog)] bg-[var(--color-slate)] rounded-lg px-3 py-2 border border-[v=
+ar(--color-ghost)]">.vexp/index.db (local) + manifest.json (git) =E2=80=94 =
+34.8k nodes | 89.2k edges</div></div><div class=3D"flex flex-col items-star=
+t md:items-end justify-start gap-1"><span class=3D"font-light text-3xl" sty=
+le=3D"color: var(--color-graph-blue);">&lt; 15s</span><span class=3D"font-m=
+ono text-xs text-[var(--color-fog)]">full index</span></div></div></div><di=
+v class=3D"group relative rounded-xl border border-[var(--color-ghost)] bg-=
+[var(--color-graphite)] hover:border-[var(--color-wire)] transition-colors =
+overflow-hidden" style=3D"opacity: 1; transform: none;"><div class=3D"absol=
+ute left-0 top-0 bottom-0 w-[2px]" style=3D"background: var(--color-edge-vi=
+olet);"></div><div class=3D"grid md:grid-cols-[280px_1fr_200px] gap-6 p-6 p=
+l-8"><div class=3D"flex flex-col gap-2"><span class=3D"font-mono text-xs te=
+xt-[var(--color-fog)]">02</span><h3 class=3D"text-xl font-medium text-[var(=
+--color-snow)]">Traverse</h3><p class=3D"text-sm font-medium text-[var(--co=
+lor-ash)]">Hybrid search + graph centrality.</p></div><div><p class=3D"text=
+-sm text-[var(--color-ash)] leading-relaxed mb-4">When an agent queries a t=
+ask, vexp runs hybrid search =E2=80=94 FTS5 full-text matching combined wit=
+h TF-IDF semantic similarity =E2=80=94 to find candidate pivot nodes, then =
+ranks them using graph centrality. Intent detection auto-selects the search=
+ strategy: 'fix bug' triggers debug mode, 'refactor' triggers blast-radius =
+mode. No embeddings. No external API. No hallucination.</p><div class=3D"fo=
+nt-mono text-xs text-[var(--color-fog)] bg-[var(--color-slate)] rounded-lg =
+px-3 py-2 border border-[var(--color-ghost)]">FTS5 + TF-IDF =E2=86=92 423 c=
+andidates =E2=86=92 intent: debug =E2=86=92 centrality rank =E2=86=92 top 1=
+2 pivots</div></div><div class=3D"flex flex-col items-start md:items-end ju=
+stify-start gap-1"><span class=3D"font-light text-3xl" style=3D"color: var(=
+--color-edge-violet);">&lt; 500ms</span><span class=3D"font-mono text-xs te=
+xt-[var(--color-fog)]">P95 query</span></div></div></div><div class=3D"grou=
+p relative rounded-xl border border-[var(--color-ghost)] bg-[var(--color-gr=
+aphite)] hover:border-[var(--color-wire)] transition-colors overflow-hidden=
+" style=3D"opacity: 1; transform: none;"><div class=3D"absolute left-0 top-=
+0 bottom-0 w-[2px]" style=3D"background: var(--color-pulse-green);"></div><=
+div class=3D"grid md:grid-cols-[280px_1fr_200px] gap-6 p-6 pl-8"><div class=
+=3D"flex flex-col gap-2"><span class=3D"font-mono text-xs text-[var(--color=
+-fog)]">03</span><h3 class=3D"text-xl font-medium text-[var(--color-snow)]"=
+>Capsule</h3><p class=3D"text-sm font-medium text-[var(--color-ash)]">Pivot=
+s in full. Scaffolding skeletonized.</p></div><div><p class=3D"text-sm text=
+-[var(--color-ash)] leading-relaxed mb-4">Pivot nodes are returned with ful=
+l source. Adjacent nodes are reduced to signatures, docstrings, and return =
+types =E2=80=94 no implementation bodies. The capsule is bounded to your to=
+ken budget. Exact context, nothing more.</p><div class=3D"font-mono text-xs=
+ text-[var(--color-fog)] bg-[var(--color-slate)] rounded-lg px-3 py-2 borde=
+r border-[var(--color-ghost)]">pivot: 350 lines =E2=86=92 skeleton: 8 lines=
+ (97.7% reduction)</div></div><div class=3D"flex flex-col items-start md:it=
+ems-end justify-start gap-1"><span class=3D"font-light text-3xl" style=3D"c=
+olor: var(--color-pulse-green);">70-90%</span><span class=3D"font-mono text=
+-xs text-[var(--color-fog)]">skeleton reduction</span></div></div></div></d=
+iv><div class=3D"mt-12" style=3D"opacity: 1; transform: none;"><div class=
+=3D"font-mono text-xs text-[var(--color-fog)] mb-6 tracking-widest uppercas=
+e">Architecture</div><div class=3D"grid md:grid-cols-3 gap-3"><div class=3D=
+"rounded-xl border border-[var(--color-ghost)] bg-[var(--color-graphite)] p=
+-5" style=3D"opacity: 1; transform: none;"><div class=3D"flex items-center =
+gap-2 mb-3"><div class=3D"w-2 h-2 rounded-full bg-[var(--color-snow)]"></di=
+v><span class=3D"text-xs font-medium text-[var(--color-snow)] tracking-wide=
+">AI Agents</span></div><div class=3D"space-y-1.5"><div class=3D"font-mono =
+text-xs text-[var(--color-fog)]">Claude Code</div><div class=3D"font-mono t=
+ext-xs text-[var(--color-fog)]">Cursor</div><div class=3D"font-mono text-xs=
+ text-[var(--color-fog)]">Windsurf</div><div class=3D"font-mono text-xs tex=
+t-[var(--color-fog)]">Copilot</div><div class=3D"font-mono text-xs text-[va=
+r(--color-fog)]">Continue.dev</div><div class=3D"font-mono text-xs text-[va=
+r(--color-fog)]/50">+ 7 more</div></div><div class=3D"mt-4 pt-3 border-t bo=
+rder-[var(--color-ghost)]"><div class=3D"inline-flex items-center gap-1.5 p=
+x-2 py-1 rounded border border-[var(--color-wire)] bg-[var(--color-slate)]"=
+><span class=3D"font-mono text-[10px] text-[var(--color-ash)]">MCP Protocol=
+</span><span class=3D"font-mono text-[10px] text-[var(--color-fog)]">stdio =
+/ HTTP</span></div></div></div><div class=3D"flex flex-col gap-3" style=3D"=
+opacity: 1; transform: none;"><div class=3D"hidden md:flex items-center abs=
+olute"></div><div class=3D"rounded-xl border border-[var(--color-edge-viole=
+t)]/40 bg-[var(--color-graphite)] p-5 flex-1"><div class=3D"flex items-cent=
+er gap-2 mb-3"><div class=3D"w-2 h-2 rounded-full bg-[var(--color-edge-viol=
+et)]"></div><span class=3D"text-xs font-medium text-[var(--color-edge-viole=
+t)]">vexp-mcp</span></div><div class=3D"font-mono text-xs text-[var(--color=
+-fog)] mb-3">TypeScript =C2=B7 Node.js</div><div class=3D"space-y-1.5"><div=
+ class=3D"flex items-center gap-2"><span class=3D"w-1 h-1 rounded-full bg-[=
+var(--color-edge-violet)]/50 flex-shrink-0"></span><span class=3D"font-mono=
+ text-[10px] text-[var(--color-ash)]">11 MCP tools</span></div><div class=
+=3D"flex items-center gap-2"><span class=3D"w-1 h-1 rounded-full bg-[var(--=
+color-edge-violet)]/50 flex-shrink-0"></span><span class=3D"font-mono text-=
+[10px] text-[var(--color-ash)]">Session memory dispatch</span></div><div cl=
+ass=3D"flex items-center gap-2"><span class=3D"w-1 h-1 rounded-full bg-[var=
+(--color-edge-violet)]/50 flex-shrink-0"></span><span class=3D"font-mono te=
+xt-[10px] text-[var(--color-ash)]">Tool schema validation</span></div><div =
+class=3D"flex items-center gap-2"><span class=3D"w-1 h-1 rounded-full bg-[v=
+ar(--color-edge-violet)]/50 flex-shrink-0"></span><span class=3D"font-mono =
+text-[10px] text-[var(--color-ash)]">Bundled in VSIX</span></div></div><div=
+ class=3D"mt-4 pt-3 border-t border-[var(--color-ghost)]"><div class=3D"inl=
+ine-flex items-center gap-1.5 px-2 py-1 rounded border border-[var(--color-=
+wire)] bg-[var(--color-slate)]"><span class=3D"font-mono text-[10px] text-[=
+var(--color-ash)]">Unix socket</span><span class=3D"font-mono text-[10px] t=
+ext-[var(--color-fog)]">/ Named pipe</span></div></div></div></div><div cla=
+ss=3D"rounded-xl border border-[var(--color-graph-blue)]/40 bg-[var(--color=
+-graphite)] p-5" style=3D"opacity: 1; transform: none;"><div class=3D"flex =
+items-center gap-2 mb-3"><div class=3D"w-2 h-2 rounded-full bg-[var(--color=
+-graph-blue)]"></div><span class=3D"text-xs font-medium text-[var(--color-g=
+raph-blue)]">vexp-core</span></div><div class=3D"font-mono text-xs text-[va=
+r(--color-fog)] mb-3">Rust daemon</div><div class=3D"space-y-1.5 mb-4"><div=
+ class=3D"flex items-center gap-2"><span class=3D"w-1 h-1 rounded-full bg-[=
+var(--color-graph-blue)]/50 flex-shrink-0"></span><span class=3D"font-mono =
+text-[10px] text-[var(--color-ash)]">Indexer (tree-sitter)</span></div><div=
+ class=3D"flex items-center gap-2"><span class=3D"w-1 h-1 rounded-full bg-[=
+var(--color-graph-blue)]/50 flex-shrink-0"></span><span class=3D"font-mono =
+text-[10px] text-[var(--color-ash)]">Graph engine (petgraph)</span></div><d=
+iv class=3D"flex items-center gap-2"><span class=3D"w-1 h-1 rounded-full bg=
+-[var(--color-graph-blue)]/50 flex-shrink-0"></span><span class=3D"font-mon=
+o text-[10px] text-[var(--color-ash)]">Skeletonizer (AST)</span></div><div =
+class=3D"flex items-center gap-2"><span class=3D"w-1 h-1 rounded-full bg-[v=
+ar(--color-graph-blue)]/50 flex-shrink-0"></span><span class=3D"font-mono t=
+ext-[10px] text-[var(--color-ash)]">SQLite persistence</span></div><div cla=
+ss=3D"flex items-center gap-2"><span class=3D"w-1 h-1 rounded-full bg-[var(=
+--color-graph-blue)]/50 flex-shrink-0"></span><span class=3D"font-mono text=
+-[10px] text-[var(--color-ash)]">File watcher (.gitignore-aware)</span></di=
+v></div><div class=3D"grid grid-cols-2 gap-1.5"><div class=3D"font-mono tex=
+t-[10px] text-[var(--color-fog)] bg-[var(--color-slate)] rounded px-2 py-1 =
+border border-[var(--color-ghost)]">.vexp/index.db (gitignored)</div><div c=
+lass=3D"font-mono text-[10px] text-[var(--color-fog)] bg-[var(--color-slate=
+)] rounded px-2 py-1 border border-[var(--color-ghost)]">.vexp/manifest.jso=
+n (git)</div></div></div></div><div class=3D"hidden md:flex items-center ju=
+stify-center gap-0 mt-0 -mt-2 pointer-events-none select-none"><div class=
+=3D"flex-1"></div><div class=3D"flex items-center gap-2 text-[var(--color-f=
+og)] text-xs font-mono px-4"><span class=3D"text-[var(--color-snow)]/20">ag=
+ents</span><span>=E2=86=92</span><span class=3D"text-[var(--color-edge-viol=
+et)]/40">mcp</span><span>=E2=86=92</span><span class=3D"text-[var(--color-g=
+raph-blue)]/40">core</span></div><div class=3D"flex-1"></div></div></div><d=
+iv class=3D"mt-16" style=3D"opacity: 1; transform: none;"><div class=3D"fle=
+x items-center gap-3 mb-6"><div class=3D"font-mono text-xs text-[var(--colo=
+r-fog)] tracking-widest uppercase">Smart Features</div><span class=3D"px-2 =
+py-0.5 rounded-full text-[10px] font-mono font-medium bg-[var(--color-pulse=
+-green)]/10 text-[var(--color-pulse-green)] border border-[var(--color-puls=
+e-green)]/20">v1.2</span></div><div class=3D"grid sm:grid-cols-2 gap-3"><di=
+v class=3D"rounded-xl border border-[var(--color-ghost)] bg-[var(--color-gr=
+aphite)] p-5 hover:border-[var(--color-wire)] transition-colors" style=3D"o=
+pacity: 1; transform: none;"><div class=3D"flex items-center gap-2 mb-2"><d=
+iv class=3D"w-1.5 h-1.5 rounded-full" style=3D"background: var(--color-grap=
+h-blue);"></div><span class=3D"text-sm font-medium text-[var(--color-snow)]=
+">Intent Detection</span></div><p class=3D"text-xs text-[var(--color-ash)] =
+leading-relaxed">run_pipeline auto-detects intent from your task descriptio=
+n. "fix bug" activates debug mode (follows error paths), "refactor" trigger=
+s blast-radius mode, "add feature" uses modify mode.</p></div><div class=3D=
+"rounded-xl border border-[var(--color-ghost)] bg-[var(--color-graphite)] p=
+-5 hover:border-[var(--color-wire)] transition-colors" style=3D"opacity: 1;=
+ transform: none;"><div class=3D"flex items-center gap-2 mb-2"><div class=
+=3D"w-1.5 h-1.5 rounded-full" style=3D"background: var(--color-edge-violet)=
+;"></div><span class=3D"text-sm font-medium text-[var(--color-snow)]">Hybri=
+d Search</span></div><p class=3D"text-xs text-[var(--color-ash)] leading-re=
+laxed">Combines FTS5 keyword matching with TF-IDF semantic similarity and g=
+raph centrality. Finds validateCredentials when you search for "authenticat=
+ion" =E2=80=94 no embeddings required.</p></div><div class=3D"rounded-xl bo=
+rder border-[var(--color-ghost)] bg-[var(--color-graphite)] p-5 hover:borde=
+r-[var(--color-wire)] transition-colors" style=3D"opacity: 1; transform: no=
+ne;"><div class=3D"flex items-center gap-2 mb-2"><div class=3D"w-1.5 h-1.5 =
+rounded-full" style=3D"background: var(--color-token-amber);"></div><span c=
+lass=3D"text-sm font-medium text-[var(--color-snow)]">LSP Bridge</span></di=
+v><p class=3D"text-xs text-[var(--color-ash)] leading-relaxed">VS Code capt=
+ures type-resolved call edges from the language server for high-confidence =
+call graphs. Supplements tree-sitter static analysis with runtime type info=
+rmation.</p></div><div class=3D"rounded-xl border border-[var(--color-ghost=
+)] bg-[var(--color-graphite)] p-5 hover:border-[var(--color-wire)] transiti=
+on-colors" style=3D"opacity: 1; transform: none;"><div class=3D"flex items-=
+center gap-2 mb-2"><div class=3D"w-1.5 h-1.5 rounded-full" style=3D"backgro=
+und: var(--color-pulse-green);"></div><span class=3D"text-sm font-medium te=
+xt-[var(--color-snow)]">Feedback Loop</span></div><p class=3D"text-xs text-=
+[var(--color-ash)] leading-relaxed">Repeated queries with similar terms aut=
+omatically expand the result budget. The engine learns your session focus a=
+nd returns progressively broader context.</p></div><div class=3D"rounded-xl=
+ border border-[var(--color-ghost)] bg-[var(--color-graphite)] p-5 hover:bo=
+rder-[var(--color-wire)] transition-colors" style=3D"opacity: 1; transform:=
+ none;"><div class=3D"flex items-center gap-2 mb-2"><div class=3D"w-1.5 h-1=
+.5 rounded-full" style=3D"background: var(--color-graph-blue);"></div><span=
+ class=3D"text-sm font-medium text-[var(--color-snow)]">Session Memory</spa=
+n></div><p class=3D"text-xs text-[var(--color-ash)] leading-relaxed">Auto-c=
+aptures every tool call (&lt; 1ms overhead). Memories surface automatically=
+ in context capsules. When linked code changes, memories are marked stale. =
+Consolidates similar observations automatically. Detects anti-patterns like=
+ dead-end exploration and file thrashing.</p></div><div class=3D"rounded-xl=
+ border border-[var(--color-ghost)] bg-[var(--color-graphite)] p-5 hover:bo=
+rder-[var(--color-wire)] transition-colors" style=3D"opacity: 1; transform:=
+ none;"><div class=3D"flex items-center gap-2 mb-2"><div class=3D"w-1.5 h-1=
+.5 rounded-full" style=3D"background: var(--color-token-amber);"></div><spa=
+n class=3D"text-sm font-medium text-[var(--color-snow)]">Passive Observatio=
+n</span></div><p class=3D"text-xs text-[var(--color-ash)] leading-relaxed">=
+Watches every file change via blake3 hashing, computes AST-level structural=
+ diffs (added, removed, renamed, signature/body/visibility changed), and au=
+to-correlates changes with tool calls. Recurring patterns are auto-promoted=
+ into project rules =E2=80=94 all without agent cooperation.</p></div></div=
+></div><div class=3D"mt-12 text-center" style=3D"opacity: 1; transform: non=
+e;"><a target=3D"_blank" rel=3D"noopener noreferrer" class=3D"inline-flex i=
+tems-center gap-2 px-6 py-3 rounded-lg bg-[var(--color-graph-blue)] text-[v=
+ar(--color-void)] font-medium text-sm hover:bg-[#6AB2FF] transition-colors"=
+ href=3D"https://marketplace.visualstudio.com/items?itemName=3DVexp.vexp-vs=
+code">Install Free for VS Code</a><p class=3D"mt-2 font-mono text-xs text-[=
+var(--color-fog)]">or <a href=3D"https://www.npmjs.com/package/vexp-cli" ta=
+rget=3D"_blank" rel=3D"noopener noreferrer" class=3D"text-[var(--color-ash)=
+] hover:text-[var(--color-snow)] underline underline-offset-2 decoration-[v=
+ar(--color-ghost)]">npm install -g vexp-cli</a></p></div></div></section><s=
+ection id=3D"tools" class=3D"py-32 relative"><div class=3D"max-w-7xl mx-aut=
+o px-6"><div class=3D"mb-16 max-w-2xl"><div class=3D"" style=3D"opacity: 1;=
+ transform: none;"><span class=3D"inline-block font-mono text-xs tracking-[=
+0.2em] text-[var(--color-graph-blue)] uppercase mb-3">MCP Tools</span><h2 c=
+lass=3D"text-3xl md:text-4xl font-light text-[var(--color-snow)] leading-ti=
+ght tracking-tight">One primary call. Ten specialized tools.</h2></div></di=
+v><div class=3D"mb-8"><div class=3D"rounded-xl border overflow-hidden trans=
+ition-colors border-[var(--color-graph-blue)]/30 bg-[var(--color-graphite)]=
+ shadow-[0_0_30px_rgba(74,158,255,0.08)] col-span-full" style=3D"opacity: 1=
+; transform: none;"><button class=3D"w-full text-left p-5"><div class=3D"fl=
+ex items-start justify-between gap-3 mb-3"><div class=3D"flex items-center =
+gap-2"><span class=3D"inline-block font-mono text-xs px-2 py-0.5 rounded-fu=
+ll border" style=3D"color: var(--color-graph-blue); border-color: color-mix=
+(in srgb, var(--color-graph-blue) 30%, transparent); background-color: colo=
+r-mix(in srgb, var(--color-graph-blue) 8%, transparent);">Primary</span><sp=
+an class=3D"font-mono text-[10px] px-2 py-0.5 rounded-full bg-[var(--color-=
+graph-blue)] text-[var(--color-void)] font-medium">Use this for everything<=
+/span></div><span class=3D"text-[var(--color-fog)] flex-shrink-0 mt-0.5" st=
+yle=3D"transform: none;">+</span></div><h3 class=3D"font-mono mb-2 text-bas=
+e" style=3D"color: var(--color-graph-blue);">run_pipeline</h3><p class=3D"t=
+ext-[var(--color-ash)] leading-relaxed text-sm md:max-w-3xl">Single-call pi=
+peline that combines context search, impact analysis, and memory recall. Au=
+to-detects intent from your task description =E2=80=94 debug, modify, refac=
+tor, or explore. Returns compressed results with full file content for pivo=
+t files. ~60% fewer context tokens vs calling tools individually.</p></butt=
+on></div></div><div class=3D"mb-4"><span class=3D"font-mono text-xs text-[v=
+ar(--color-fog)] tracking-widest uppercase">Specialized tools</span></div><=
+div class=3D"grid md:grid-cols-2 lg:grid-cols-3 gap-4"><div class=3D"rounde=
+d-xl border overflow-hidden transition-colors border-[var(--color-ghost)] b=
+g-[var(--color-graphite)] hover:border-[var(--color-wire)]" style=3D"opacit=
+y: 1; transform: none;"><button class=3D"w-full text-left p-5"><div class=
+=3D"flex items-start justify-between gap-3 mb-3"><div class=3D"flex items-c=
+enter gap-2"><span class=3D"inline-block font-mono text-xs px-2 py-0.5 roun=
+ded-full border" style=3D"color: var(--color-graph-blue); border-color: col=
+or-mix(in srgb, var(--color-graph-blue) 30%, transparent); background-color=
+: color-mix(in srgb, var(--color-graph-blue) 8%, transparent);">Before codi=
+ng</span></div><span class=3D"text-[var(--color-fog)] flex-shrink-0 mt-0.5"=
+ style=3D"transform: none;">+</span></div><h3 class=3D"font-mono mb-2 text-=
+sm" style=3D"color: var(--color-graph-blue);">get_context_capsule</h3><p cl=
+ass=3D"text-[var(--color-ash)] leading-relaxed text-sm">Lightweight context=
+ search. Hybrid search (FTS + TF-IDF + graph centrality) with intent detect=
+ion returns only the code that matters for your task, bounded to your token=
+ budget. A safety net auto-relaxes the relevance threshold if no pivots sco=
+re high enough =E2=80=94 never returns an empty capsule.</p></button></div>=
+<div class=3D"rounded-xl border overflow-hidden transition-colors border-[v=
+ar(--color-ghost)] bg-[var(--color-graphite)] hover:border-[var(--color-wir=
+e)]" style=3D"opacity: 1; transform: none;"><button class=3D"w-full text-le=
+ft p-5"><div class=3D"flex items-start justify-between gap-3 mb-3"><div cla=
+ss=3D"flex items-center gap-2"><span class=3D"inline-block font-mono text-x=
+s px-2 py-0.5 rounded-full border" style=3D"color: var(--color-token-amber)=
+; border-color: color-mix(in srgb, var(--color-token-amber) 30%, transparen=
+t); background-color: color-mix(in srgb, var(--color-token-amber) 8%, trans=
+parent);">Before refactoring</span></div><span class=3D"text-[var(--color-f=
+og)] flex-shrink-0 mt-0.5" style=3D"transform: none;">+</span></div><h3 cla=
+ss=3D"font-mono mb-2 text-sm" style=3D"color: var(--color-graph-blue);">get=
+_impact_graph</h3><p class=3D"text-[var(--color-ash)] leading-relaxed text-=
+sm">Show every caller, importer, and dependent that would break if this sym=
+bol changes. Understand the blast radius before you touch anything.</p></bu=
+tton></div><div class=3D"rounded-xl border overflow-hidden transition-color=
+s border-[var(--color-ghost)] bg-[var(--color-graphite)] hover:border-[var(=
+--color-wire)]" style=3D"opacity: 1; transform: none;"><button class=3D"w-f=
+ull text-left p-5"><div class=3D"flex items-start justify-between gap-3 mb-=
+3"><div class=3D"flex items-center gap-2"><span class=3D"inline-block font-=
+mono text-xs px-2 py-0.5 rounded-full border" style=3D"color: var(--color-p=
+ulse-green); border-color: color-mix(in srgb, var(--color-pulse-green) 30%,=
+ transparent); background-color: color-mix(in srgb, var(--color-pulse-green=
+) 8%, transparent);">Debugging</span></div><span class=3D"text-[var(--color=
+-fog)] flex-shrink-0 mt-0.5" style=3D"transform: none;">+</span></div><h3 c=
+lass=3D"font-mono mb-2 text-sm" style=3D"color: var(--color-graph-blue);">s=
+earch_logic_flow</h3><p class=3D"text-[var(--color-ash)] leading-relaxed te=
+xt-sm">Trace the exact execution path between any two functions across any =
+number of files. Debug flow issues without reading every file in between.</=
+p></button></div><div class=3D"rounded-xl border overflow-hidden transition=
+-colors border-[var(--color-ghost)] bg-[var(--color-graphite)] hover:border=
+-[var(--color-wire)]" style=3D"opacity: 1; transform: none;"><button class=
+=3D"w-full text-left p-5"><div class=3D"flex items-start justify-between ga=
+p-3 mb-3"><div class=3D"flex items-center gap-2"><span class=3D"inline-bloc=
+k font-mono text-xs px-2 py-0.5 rounded-full border" style=3D"color: var(--=
+color-edge-violet); border-color: color-mix(in srgb, var(--color-edge-viole=
+t) 30%, transparent); background-color: color-mix(in srgb, var(--color-edge=
+-violet) 8%, transparent);">Exploration</span></div><span class=3D"text-[va=
+r(--color-fog)] flex-shrink-0 mt-0.5" style=3D"transform: none;">+</span></=
+div><h3 class=3D"font-mono mb-2 text-sm" style=3D"color: var(--color-graph-=
+blue);">get_skeleton</h3><p class=3D"text-[var(--color-ash)] leading-relaxe=
+d text-sm">File structure without implementation bodies. Signatures, docstr=
+ings, return types only. 70-90% token reduction for understanding API surfa=
+ces. Standard and minimal skeletons are pre-computed at index time =E2=80=
+=94 zero overhead at query time.</p></button></div><div class=3D"rounded-xl=
+ border overflow-hidden transition-colors border-[var(--color-ghost)] bg-[v=
+ar(--color-graphite)] hover:border-[var(--color-wire)]" style=3D"opacity: 1=
+; transform: none;"><button class=3D"w-full text-left p-5"><div class=3D"fl=
+ex items-start justify-between gap-3 mb-3"><div class=3D"flex items-center =
+gap-2"><span class=3D"inline-block font-mono text-xs px-2 py-0.5 rounded-fu=
+ll border" style=3D"color: var(--color-ash); border-color: color-mix(in srg=
+b, var(--color-ash) 30%, transparent); background-color: color-mix(in srgb,=
+ var(--color-ash) 8%, transparent);">Monitoring</span></div><span class=3D"=
+text-[var(--color-fog)] flex-shrink-0 mt-0.5" style=3D"transform: none;">+<=
+/span></div><h3 class=3D"font-mono mb-2 text-sm" style=3D"color: var(--colo=
+r-graph-blue);">index_status</h3><p class=3D"text-[var(--color-ash)] leadin=
+g-relaxed text-sm">Health check and statistics. Node count, edge count, fil=
+e count, daemon uptime, and indexing progress in a single call.</p></button=
+></div><div class=3D"rounded-xl border overflow-hidden transition-colors bo=
+rder-[var(--color-ghost)] bg-[var(--color-graphite)] hover:border-[var(--co=
+lor-wire)]" style=3D"opacity: 1; transform: none;"><button class=3D"w-full =
+text-left p-5"><div class=3D"flex items-start justify-between gap-3 mb-3"><=
+div class=3D"flex items-center gap-2"><span class=3D"inline-block font-mono=
+ text-xs px-2 py-0.5 rounded-full border" style=3D"color: var(--color-pulse=
+-green); border-color: color-mix(in srgb, var(--color-pulse-green) 30%, tra=
+nsparent); background-color: color-mix(in srgb, var(--color-pulse-green) 8%=
+, transparent);">Setup</span></div><span class=3D"text-[var(--color-fog)] f=
+lex-shrink-0 mt-0.5" style=3D"transform: none;">+</span></div><h3 class=3D"=
+font-mono mb-2 text-sm" style=3D"color: var(--color-graph-blue);">workspace=
+_setup</h3><p class=3D"text-[var(--color-ash)] leading-relaxed text-sm">One=
+-call onboarding. Auto-detects installed AI agents, generates all config fi=
+les, registers repositories, and installs git hooks.</p></button></div><div=
+ class=3D"rounded-xl border overflow-hidden transition-colors border-[var(-=
+-color-ghost)] bg-[var(--color-graphite)] hover:border-[var(--color-wire)]"=
+ style=3D"opacity: 1; transform: none;"><button class=3D"w-full text-left p=
+-5"><div class=3D"flex items-start justify-between gap-3 mb-3"><div class=
+=3D"flex items-center gap-2"><span class=3D"inline-block font-mono text-xs =
+px-2 py-0.5 rounded-full border" style=3D"color: var(--color-token-amber); =
+border-color: color-mix(in srgb, var(--color-token-amber) 30%, transparent)=
+; background-color: color-mix(in srgb, var(--color-token-amber) 8%, transpa=
+rent);">IDE Bridge</span></div><span class=3D"text-[var(--color-fog)] flex-=
+shrink-0 mt-0.5" style=3D"transform: none;">+</span></div><h3 class=3D"font=
+-mono mb-2 text-sm" style=3D"color: var(--color-graph-blue);">submit_lsp_ed=
+ges</h3><p class=3D"text-[var(--color-ash)] leading-relaxed text-sm">Submit=
+s type-resolved call edges captured from the VS Code Language Server. Suppl=
+ements static analysis with runtime type information for higher-confidence =
+call graphs.</p></button></div><div class=3D"rounded-xl border overflow-hid=
+den transition-colors border-[var(--color-ghost)] bg-[var(--color-graphite)=
+] hover:border-[var(--color-wire)]" style=3D"opacity: 1; transform: none;">=
+<button class=3D"w-full text-left p-5"><div class=3D"flex items-start justi=
+fy-between gap-3 mb-3"><div class=3D"flex items-center gap-2"><span class=
+=3D"inline-block font-mono text-xs px-2 py-0.5 rounded-full border" style=
+=3D"color: var(--color-pulse-green); border-color: color-mix(in srgb, var(-=
+-color-pulse-green) 30%, transparent); background-color: color-mix(in srgb,=
+ var(--color-pulse-green) 8%, transparent);">Memory</span></div><span class=
+=3D"text-[var(--color-fog)] flex-shrink-0 mt-0.5" style=3D"transform: none;=
+">+</span></div><h3 class=3D"font-mono mb-2 text-sm" style=3D"color: var(--=
+color-graph-blue);">get_session_context</h3><p class=3D"text-[var(--color-a=
+sh)] leading-relaxed text-sm">Returns observations from the current and pre=
+vious sessions with stale flags and chronological ordering. See what the ag=
+ent explored, decided, and learned =E2=80=94 across sessions.</p></button><=
+/div><div class=3D"rounded-xl border overflow-hidden transition-colors bord=
+er-[var(--color-ghost)] bg-[var(--color-graphite)] hover:border-[var(--colo=
+r-wire)]" style=3D"opacity: 1; transform: none;"><button class=3D"w-full te=
+xt-left p-5"><div class=3D"flex items-start justify-between gap-3 mb-3"><di=
+v class=3D"flex items-center gap-2"><span class=3D"inline-block font-mono t=
+ext-xs px-2 py-0.5 rounded-full border" style=3D"color: var(--color-edge-vi=
+olet); border-color: color-mix(in srgb, var(--color-edge-violet) 30%, trans=
+parent); background-color: color-mix(in srgb, var(--color-edge-violet) 8%, =
+transparent);">Memory Search</span></div><span class=3D"text-[var(--color-f=
+og)] flex-shrink-0 mt-0.5" style=3D"transform: none;">+</span></div><h3 cla=
+ss=3D"font-mono mb-2 text-sm" style=3D"color: var(--color-graph-blue);">sea=
+rch_memory</h3><p class=3D"text-[var(--color-ash)] leading-relaxed text-sm"=
+>Cross-session hybrid search with transparent scoring: FTS5 BM25 + TF-IDF c=
+osine + recency decay + graph proximity =E2=88=92 staleness penalty. Every =
+result includes a "why" field with per-component breakdown =E2=80=94 no bla=
+ck box, fully auditable.</p></button></div><div class=3D"rounded-xl border =
+overflow-hidden transition-colors border-[var(--color-ghost)] bg-[var(--col=
+or-graphite)] hover:border-[var(--color-wire)]" style=3D"opacity: 1; transf=
+orm: none;"><button class=3D"w-full text-left p-5"><div class=3D"flex items=
+-start justify-between gap-3 mb-3"><div class=3D"flex items-center gap-2"><=
+span class=3D"inline-block font-mono text-xs px-2 py-0.5 rounded-full borde=
+r" style=3D"color: var(--color-token-amber); border-color: color-mix(in srg=
+b, var(--color-token-amber) 30%, transparent); background-color: color-mix(=
+in srgb, var(--color-token-amber) 8%, transparent);">Manual Memory</span></=
+div><span class=3D"text-[var(--color-fog)] flex-shrink-0 mt-0.5" style=3D"t=
+ransform: none;">+</span></div><h3 class=3D"font-mono mb-2 text-sm" style=
+=3D"color: var(--color-graph-blue);">save_observation</h3><p class=3D"text-=
+[var(--color-ash)] leading-relaxed text-sm">Manually persist insights, deci=
+sions, or errors with optional symbol linking via FQN resolution. Linked ob=
+servations are auto-flagged stale when the code changes.</p></button></div>=
+</div></div></section><section class=3D"py-32 relative"><div class=3D"max-w=
+-7xl mx-auto px-6"><div class=3D"mb-16"><div class=3D"" style=3D"opacity: 1=
+; transform: none;"><span class=3D"inline-block font-mono text-xs tracking-=
+[0.2em] text-[var(--color-graph-blue)] uppercase mb-3">Multi-repo &amp; Git=
+</span><h2 class=3D"text-3xl md:text-4xl font-light text-[var(--color-snow)=
+] leading-tight tracking-tight">Cross-repo context. Git-native manifest.</h=
+2><p class=3D"mt-4 text-base md:text-lg text-[var(--color-ash)] leading-rel=
+axed max-w-2xl ">Most AI agents are repo-blind. Cloud context engines can l=
+ink repos =E2=80=94 but require uploading your code. vexp builds cross-repo=
+ dependency graphs entirely on your machine, spanning frontend, backend, an=
+d infra in a single local query.</p></div></div><div class=3D"grid sm:grid-=
+cols-3 gap-4 mb-12"><div class=3D"rounded-xl border border-[var(--color-gho=
+st)] bg-[var(--color-graphite)] p-5" style=3D"opacity: 1; transform: none;"=
+><div class=3D"text-2xl font-light mb-1" style=3D"color: var(--color-graph-=
+blue);">1 query</div><div class=3D"text-sm text-[var(--color-ash)]">spans a=
+ll repos</div></div><div class=3D"rounded-xl border border-[var(--color-gho=
+st)] bg-[var(--color-graphite)] p-5" style=3D"opacity: 1; transform: none;"=
+><div class=3D"text-2xl font-light mb-1" style=3D"color: var(--color-pulse-=
+green);">auto-detected</div><div class=3D"text-sm text-[var(--color-ash)]">=
+API contracts &amp; shared types</div></div><div class=3D"rounded-xl border=
+ border-[var(--color-ghost)] bg-[var(--color-graphite)] p-5" style=3D"opaci=
+ty: 1; transform: none;"><div class=3D"text-2xl font-light mb-1" style=3D"c=
+olor: var(--color-edge-violet);">zero config</div><div class=3D"text-sm tex=
+t-[var(--color-ash)]">cross-repo linking</div></div></div><div class=3D"gri=
+d md:grid-cols-2 gap-8 items-start"><div class=3D"rounded-xl border border-=
+[var(--color-ghost)] bg-[var(--color-graphite)] p-6" style=3D"opacity: 1; t=
+ransform: none;"><div class=3D"font-mono text-xs text-[var(--color-fog)] mb=
+-5 tracking-widest uppercase">Cross-repo graph</div><div class=3D"space-y-3=
+ mb-5"><div class=3D"flex items-center gap-3 rounded-lg border border-[var(=
+--color-ghost)] bg-[var(--color-slate)] px-4 py-3" style=3D"opacity: 1; tra=
+nsform: none;"><div class=3D"w-2 h-2 rounded-full flex-shrink-0" style=3D"b=
+ackground: var(--color-graph-blue);"></div><div class=3D"flex-1 min-w-0"><s=
+pan class=3D"text-sm text-[var(--color-snow)] mr-2">frontend</span><span cl=
+ass=3D"font-mono text-xs text-[var(--color-fog)]">TypeScript</span></div><s=
+pan class=3D"font-mono text-[10px] px-2 py-0.5 rounded-full border" style=
+=3D"color: var(--color-graph-blue); border-color: color-mix(in srgb, var(--=
+color-graph-blue) 30%, transparent); background: color-mix(in srgb, var(--c=
+olor-graph-blue) 8%, transparent);">consumer</span></div><div class=3D"flex=
+ items-center gap-3 rounded-lg border border-[var(--color-ghost)] bg-[var(-=
+-color-slate)] px-4 py-3" style=3D"opacity: 1; transform: none;"><div class=
+=3D"w-2 h-2 rounded-full flex-shrink-0" style=3D"background: var(--color-pu=
+lse-green);"></div><div class=3D"flex-1 min-w-0"><span class=3D"text-sm tex=
+t-[var(--color-snow)] mr-2">backend</span><span class=3D"font-mono text-xs =
+text-[var(--color-fog)]">Go</span></div><span class=3D"font-mono text-[10px=
+] px-2 py-0.5 rounded-full border" style=3D"color: var(--color-pulse-green)=
+; border-color: color-mix(in srgb, var(--color-pulse-green) 30%, transparen=
+t); background: color-mix(in srgb, var(--color-pulse-green) 8%, transparent=
+);">provider</span></div><div class=3D"flex items-center gap-3 rounded-lg b=
+order border-[var(--color-ghost)] bg-[var(--color-slate)] px-4 py-3" style=
+=3D"opacity: 1; transform: none;"><div class=3D"w-2 h-2 rounded-full flex-s=
+hrink-0" style=3D"background: var(--color-edge-violet);"></div><div class=
+=3D"flex-1 min-w-0"><span class=3D"text-sm text-[var(--color-snow)] mr-2">i=
+nfra</span><span class=3D"font-mono text-xs text-[var(--color-fog)]">Terraf=
+orm</span></div><span class=3D"font-mono text-[10px] px-2 py-0.5 rounded-fu=
+ll border" style=3D"color: var(--color-edge-violet); border-color: color-mi=
+x(in srgb, var(--color-edge-violet) 30%, transparent); background: color-mi=
+x(in srgb, var(--color-edge-violet) 8%, transparent);">infrastructure</span=
+></div></div><div class=3D"space-y-2 mb-5"><div class=3D"flex items-center =
+gap-2" style=3D"opacity: 1; transform: none; transform-origin: 0% 50% 0px;"=
+><div class=3D"h-px flex-1" style=3D"background: linear-gradient(90deg, var=
+(--color-graph-blue), transparent);"></div><span class=3D"font-mono text-[1=
+0px] px-2 py-0.5 rounded" style=3D"color: var(--color-graph-blue); backgrou=
+nd: color-mix(in srgb, var(--color-graph-blue) 10%, transparent);">openapi =
+contract</span></div><div class=3D"flex items-center gap-2" style=3D"opacit=
+y: 1; transform: none; transform-origin: 0% 50% 0px;"><div class=3D"h-px fl=
+ex-1" style=3D"background: linear-gradient(90deg, var(--color-edge-violet),=
+ transparent);"></div><span class=3D"font-mono text-[10px] px-2 py-0.5 roun=
+ded" style=3D"color: var(--color-edge-violet); background: color-mix(in srg=
+b, var(--color-edge-violet) 10%, transparent);">shared types</span></div><d=
+iv class=3D"flex items-center gap-2" style=3D"opacity: 1; transform: none; =
+transform-origin: 0% 50% 0px;"><div class=3D"h-px flex-1" style=3D"backgrou=
+nd: linear-gradient(90deg, var(--color-pulse-green), transparent);"></div><=
+span class=3D"font-mono text-[10px] px-2 py-0.5 rounded" style=3D"color: va=
+r(--color-pulse-green); background: color-mix(in srgb, var(--color-pulse-gr=
+een) 10%, transparent);">env vars</span></div></div><div class=3D"rounded-l=
+g border border-[var(--color-graph-blue)]/20 bg-[var(--color-graph-blue)]/5=
+ p-3"><div class=3D"font-mono text-[10px] text-[var(--color-fog)] mb-1">Sin=
+gle query across all repos:</div><div class=3D"font-mono text-xs text-[var(=
+--color-graph-blue)]">get_context_capsule("Add JWT refresh to auth")</div><=
+div class=3D"font-mono text-[10px] text-[var(--color-pulse-green)] mt-1">=
+=E2=86=92 3 repos =C2=B7 8 pivots =C2=B7 2,840 tokens</div></div></div><div=
+ class=3D"space-y-4"><div class=3D"rounded-xl border border-[var(--color-gh=
+ost)] bg-[var(--color-graphite)] p-6" style=3D"opacity: 1; transform: none;=
+"><div class=3D"font-mono text-xs text-[var(--color-fog)] mb-4 tracking-wid=
+est uppercase">Cross-repo advantage</div><div class=3D"space-y-4"><div clas=
+s=3D"space-y-1.5" style=3D"opacity: 1; transform: none;"><div class=3D"flex=
+ items-start gap-2"><span class=3D"text-xs text-[var(--color-fog)] italic">=
+You ask: "Add JWT refresh to the auth endpoint"</span></div><div class=3D"f=
+lex items-start gap-2"><span class=3D"font-mono text-[10px] text-[var(--col=
+or-pulse-green)] flex-shrink-0 mt-0.5">=E2=9C=93</span><span class=3D"text-=
+xs text-[var(--color-ash)]">vexp returns: auth handler (backend) + token ty=
+pe (shared) + refresh logic stub (frontend) =E2=80=94 one query, three repo=
+s</span></div><div class=3D"ml-4"><span class=3D"font-mono text-[10px] px-2=
+ py-0.5 rounded-full" style=3D"color: var(--color-graph-blue); background: =
+color-mix(in srgb, var(--color-graph-blue) 8%, transparent);">3 repos =C2=
+=B7 1 query</span></div><div class=3D"h-px bg-[var(--color-ghost)] mt-3"></=
+div></div><div class=3D"space-y-1.5" style=3D"opacity: 1; transform: none;"=
+><div class=3D"flex items-start gap-2"><span class=3D"text-xs text-[var(--c=
+olor-fog)] italic">Agent reads backend auth.go blindly, misses shared Token=
+ type</span></div><div class=3D"flex items-start gap-2"><span class=3D"font=
+-mono text-[10px] text-[var(--color-pulse-green)] flex-shrink-0 mt-0.5">=E2=
+=9C=93</span><span class=3D"text-xs text-[var(--color-ash)]">vexp detects t=
+he OpenAPI contract edge, includes the TypeScript Token type skeleton autom=
+atically</span></div><div class=3D"ml-4"><span class=3D"font-mono text-[10p=
+x] px-2 py-0.5 rounded-full" style=3D"color: var(--color-graph-blue); backg=
+round: color-mix(in srgb, var(--color-graph-blue) 8%, transparent);">Zero m=
+issed dependencies</span></div><div class=3D"h-px bg-[var(--color-ghost)] m=
+t-3"></div></div><div class=3D"space-y-1.5" style=3D"opacity: 1; transform:=
+ none;"><div class=3D"flex items-start gap-2"><span class=3D"text-xs text-[=
+var(--color-fog)] italic">"What environment variables does the frontend exp=
+ect from infra?"</span></div><div class=3D"flex items-start gap-2"><span cl=
+ass=3D"font-mono text-[10px] text-[var(--color-pulse-green)] flex-shrink-0 =
+mt-0.5">=E2=9C=93</span><span class=3D"text-xs text-[var(--color-ash)]">vex=
+p traces ENV_CONTRACT edges: infra .env.example =E2=86=92 backend config =
+=E2=86=92 frontend process.env refs</span></div><div class=3D"ml-4"><span c=
+lass=3D"font-mono text-[10px] px-2 py-0.5 rounded-full" style=3D"color: var=
+(--color-graph-blue); background: color-mix(in srgb, var(--color-graph-blue=
+) 8%, transparent);">Full env lineage</span></div></div></div></div><div cl=
+ass=3D"rounded-xl border border-[var(--color-ghost)] bg-[var(--color-graphi=
+te)] p-6" style=3D"opacity: 0; transform: translateX(20px);"><div class=3D"=
+font-mono text-xs text-[var(--color-fog)] mb-4 tracking-widest uppercase">G=
+it-native manifest</div><div class=3D"rounded-lg bg-[var(--color-slate)] bo=
+rder border-[var(--color-ghost)] p-3 font-mono text-xs space-y-1 mb-4"><div=
+ class=3D"text-[var(--color-fog)]">$ git clone git@github.com/org/repo.git<=
+/div><div class=3D"text-[var(--color-ash)]">Receiving objects: 100% (12,847=
+ objects)</div><div class=3D"text-[var(--color-pulse-green)] mt-1">vexp: ma=
+nifest found =E2=86=92 rebuilding from hashes...</div><div class=3D"text-[v=
+ar(--color-pulse-green)]">vexp: 34,821 nodes ready (4.8s from manifest)</di=
+v></div></div></div></div></div></section><section class=3D"py-24 relative =
+border-y border-[var(--color-ghost)]"><div class=3D"max-w-7xl mx-auto px-6"=
+><div class=3D"text-center mb-12"><div class=3D"text-center" style=3D"opaci=
+ty: 0; transform: translateY(20px);"><span class=3D"inline-block font-mono =
+text-xs tracking-[0.2em] text-[var(--color-graph-blue)] uppercase mb-3">Com=
+patibility</span><h2 class=3D"text-3xl md:text-4xl font-light text-[var(--c=
+olor-snow)] leading-tight tracking-tight">Already in your workflow.</h2><p =
+class=3D"mt-4 text-base md:text-lg text-[var(--color-ash)] leading-relaxed =
+max-w-2xl mx-auto">Install the VS Code extension or the standalone CLI. vex=
+p auto-detects your agents, writes their config files, and starts working. =
+No login. No API key.</p></div></div><div class=3D"flex flex-wrap justify-c=
+enter gap-3"><div class=3D"flex items-center gap-2 px-4 py-2.5 rounded-xl b=
+order border-[var(--color-ghost)] bg-[var(--color-graphite)] hover:border-[=
+var(--color-wire)] transition-colors cursor-default" style=3D"opacity: 0; t=
+ransform: scale(0.9);"><div class=3D"w-2 h-2 rounded-full flex-shrink-0" st=
+yle=3D"background: rgb(204, 122, 0);"></div><span class=3D"text-sm text-[va=
+r(--color-ash)]">Claude Code</span></div><div class=3D"flex items-center ga=
+p-2 px-4 py-2.5 rounded-xl border border-[var(--color-ghost)] bg-[var(--col=
+or-graphite)] hover:border-[var(--color-wire)] transition-colors cursor-def=
+ault" style=3D"opacity: 0; transform: scale(0.9);"><div class=3D"w-2 h-2 ro=
+unded-full flex-shrink-0" style=3D"background: rgb(74, 158, 255);"></div><s=
+pan class=3D"text-sm text-[var(--color-ash)]">Cursor</span></div><div class=
+=3D"flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--col=
+or-ghost)] bg-[var(--color-graphite)] hover:border-[var(--color-wire)] tran=
+sition-colors cursor-default" style=3D"opacity: 0; transform: scale(0.9);">=
+<div class=3D"w-2 h-2 rounded-full flex-shrink-0" style=3D"background: rgb(=
+14, 165, 233);"></div><span class=3D"text-sm text-[var(--color-ash)]">Winds=
+urf</span></div><div class=3D"flex items-center gap-2 px-4 py-2.5 rounded-x=
+l border border-[var(--color-ghost)] bg-[var(--color-graphite)] hover:borde=
+r-[var(--color-wire)] transition-colors cursor-default" style=3D"opacity: 0=
+; transform: scale(0.9);"><div class=3D"w-2 h-2 rounded-full flex-shrink-0"=
+ style=3D"background: rgb(110, 64, 201);"></div><span class=3D"text-sm text=
+-[var(--color-ash)]">GitHub Copilot</span></div><div class=3D"flex items-ce=
+nter gap-2 px-4 py-2.5 rounded-xl border border-[var(--color-ghost)] bg-[va=
+r(--color-graphite)] hover:border-[var(--color-wire)] transition-colors cur=
+sor-default" style=3D"opacity: 0; transform: scale(0.9);"><div class=3D"w-2=
+ h-2 rounded-full flex-shrink-0" style=3D"background: rgb(124, 110, 255);">=
+</div><span class=3D"text-sm text-[var(--color-ash)]">Continue.dev</span></=
+div><div class=3D"flex items-center gap-2 px-4 py-2.5 rounded-xl border bor=
+der-[var(--color-ghost)] bg-[var(--color-graphite)] hover:border-[var(--col=
+or-wire)] transition-colors cursor-default" style=3D"opacity: 0; transform:=
+ scale(0.9);"><div class=3D"w-2 h-2 rounded-full flex-shrink-0" style=3D"ba=
+ckground: rgb(0, 229, 160);"></div><span class=3D"text-sm text-[var(--color=
+-ash)]">Augment</span></div><div class=3D"flex items-center gap-2 px-4 py-2=
+.5 rounded-xl border border-[var(--color-ghost)] bg-[var(--color-graphite)]=
+ hover:border-[var(--color-wire)] transition-colors cursor-default" style=
+=3D"opacity: 0; transform: scale(0.9);"><div class=3D"w-2 h-2 rounded-full =
+flex-shrink-0" style=3D"background: rgb(240, 244, 248);"></div><span class=
+=3D"text-sm text-[var(--color-ash)]">Zed</span></div><div class=3D"flex ite=
+ms-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--color-ghost)] b=
+g-[var(--color-graphite)] hover:border-[var(--color-wire)] transition-color=
+s cursor-default" style=3D"opacity: 0; transform: scale(0.9);"><div class=
+=3D"w-2 h-2 rounded-full flex-shrink-0" style=3D"background: rgb(34, 197, 9=
+4);"></div><span class=3D"text-sm text-[var(--color-ash)]">Codex</span></di=
+v><div class=3D"flex items-center gap-2 px-4 py-2.5 rounded-xl border borde=
+r-[var(--color-ghost)] bg-[var(--color-graphite)] hover:border-[var(--color=
+-wire)] transition-colors cursor-default" style=3D"opacity: 0; transform: s=
+cale(0.9);"><div class=3D"w-2 h-2 rounded-full flex-shrink-0" style=3D"back=
+ground: rgb(249, 115, 22);"></div><span class=3D"text-sm text-[var(--color-=
+ash)]">Opencode</span></div><div class=3D"flex items-center gap-2 px-4 py-2=
+.5 rounded-xl border border-[var(--color-ghost)] bg-[var(--color-graphite)]=
+ hover:border-[var(--color-wire)] transition-colors cursor-default" style=
+=3D"opacity: 0; transform: scale(0.9);"><div class=3D"w-2 h-2 rounded-full =
+flex-shrink-0" style=3D"background: rgb(236, 72, 153);"></div><span class=
+=3D"text-sm text-[var(--color-ash)]">Kilo Code</span></div><div class=3D"fl=
+ex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--color-gho=
+st)] bg-[var(--color-graphite)] hover:border-[var(--color-wire)] transition=
+-colors cursor-default" style=3D"opacity: 0; transform: scale(0.9);"><div c=
+lass=3D"w-2 h-2 rounded-full flex-shrink-0" style=3D"background: rgb(20, 18=
+4, 166);"></div><span class=3D"text-sm text-[var(--color-ash)]">Kiro</span>=
+</div><div class=3D"flex items-center gap-2 px-4 py-2.5 rounded-xl border b=
+order-[var(--color-ghost)] bg-[var(--color-graphite)] hover:border-[var(--c=
+olor-wire)] transition-colors cursor-default" style=3D"opacity: 0; transfor=
+m: scale(0.9);"><div class=3D"w-2 h-2 rounded-full flex-shrink-0" style=3D"=
+background: rgb(167, 139, 250);"></div><span class=3D"text-sm text-[var(--c=
+olor-ash)]">Antigravity</span></div></div><p class=3D"text-center mt-8 font=
+-mono text-xs text-[var(--color-fog)]" style=3D"opacity: 0; transform: tran=
+slateY(8px);">Distributed as a VS Code extension and standalone CLI =C2=B7 =
+works with any MCP agent =C2=B7 generates configs for 12 agents automatical=
+ly</p></div></section><section class=3D"py-32 relative"><div class=3D"max-w=
+-7xl mx-auto px-6"><div class=3D"mb-16 max-w-xl"><div class=3D"" style=3D"o=
+pacity: 0; transform: translateY(20px);"><span class=3D"inline-block font-m=
+ono text-xs tracking-[0.2em] text-[var(--color-graph-blue)] uppercase mb-3"=
+>Performance</span><h2 class=3D"text-3xl md:text-4xl font-light text-[var(-=
+-color-snow)] leading-tight tracking-tight">The numbers.</h2></div></div><d=
+iv class=3D"grid sm:grid-cols-2 lg:grid-cols-4 gap-4"><div class=3D"relativ=
+e rounded-xl border border-[var(--color-ghost)] bg-[var(--color-graphite)] =
+p-8 overflow-hidden pulse-border" style=3D"--pulse-color: var(--color-pulse=
+-green); opacity: 0; transform: scale(0.96);"><div class=3D"absolute -top-8=
+ -right-8 w-32 h-32 rounded-full blur-3xl opacity-10" style=3D"background: =
+var(--color-pulse-green);"></div><div class=3D"relative"><div class=3D"text=
+-4xl md:text-5xl font-light mb-3" style=3D"color: var(--color-pulse-green);=
+">65-70%</div><div class=3D"text-base text-[var(--color-snow)] mb-1">Averag=
+e token reduction</div><div class=3D"text-sm text-[var(--color-fog)]">Measu=
+red across 5 real codebases</div></div></div><div class=3D"relative rounded=
+-xl border border-[var(--color-ghost)] bg-[var(--color-graphite)] p-8 overf=
+low-hidden pulse-border" style=3D"--pulse-color: var(--color-graph-blue); o=
+pacity: 0; transform: scale(0.96);"><div class=3D"absolute -top-8 -right-8 =
+w-32 h-32 rounded-full blur-3xl opacity-10" style=3D"background: var(--colo=
+r-graph-blue);"></div><div class=3D"relative"><div class=3D"text-4xl md:tex=
+t-5xl font-light mb-3" style=3D"color: var(--color-graph-blue);">&lt; 15s</=
+div><div class=3D"text-base text-[var(--color-snow)] mb-1">Index 5,000 file=
+s from scratch</div><div class=3D"text-sm text-[var(--color-fog)]">Parallel=
+ tree-sitter parsing with rayon</div></div></div><div class=3D"relative rou=
+nded-xl border border-[var(--color-ghost)] bg-[var(--color-graphite)] p-8 o=
+verflow-hidden pulse-border" style=3D"--pulse-color: var(--color-edge-viole=
+t); opacity: 0; transform: scale(0.96);"><div class=3D"absolute -top-8 -rig=
+ht-8 w-32 h-32 rounded-full blur-3xl opacity-10" style=3D"background: var(-=
+-color-edge-violet);"></div><div class=3D"relative"><div class=3D"text-4xl =
+md:text-5xl font-light mb-3" style=3D"color: var(--color-edge-violet);">&lt=
+; 500ms</div><div class=3D"text-base text-[var(--color-snow)] mb-1">P95 con=
+text capsule query</div><div class=3D"text-sm text-[var(--color-fog)]">Hybr=
+id search: FTS + TF-IDF + graph centrality</div></div></div><div class=3D"r=
+elative rounded-xl border border-[var(--color-ghost)] bg-[var(--color-graph=
+ite)] p-8 overflow-hidden pulse-border" style=3D"--pulse-color: var(--color=
+-pulse-green); opacity: 0; transform: scale(0.96);"><div class=3D"absolute =
+-top-8 -right-8 w-32 h-32 rounded-full blur-3xl opacity-10" style=3D"backgr=
+ound: var(--color-pulse-green);"></div><div class=3D"relative"><div class=
+=3D"text-4xl md:text-5xl font-light mb-3" style=3D"color: var(--color-pulse=
+-green);">0</div><div class=3D"text-base text-[var(--color-snow)] mb-1">Net=
+work calls to external servers</div><div class=3D"text-sm text-[var(--color=
+-fog)]">Native Rust binary. Local SQLite. Your code never leaves your machi=
+ne.</div></div></div></div><p class=3D"mt-8 text-center text-xs text-[var(-=
+-color-fog)] font-mono" style=3D"opacity: 0;">Benchmarked against Next.js, =
+FastAPI, Gin, and vexp itself</p></div></section><section id=3D"pricing" cl=
+ass=3D"py-32 relative"><div class=3D"max-w-7xl mx-auto px-6"><div class=3D"=
+text-center mb-10"><div class=3D"text-center" style=3D"opacity: 0; transfor=
+m: translateY(20px);"><span class=3D"inline-block font-mono text-xs trackin=
+g-[0.2em] text-[var(--color-graph-blue)] uppercase mb-3">Pricing</span><h2 =
+class=3D"text-3xl md:text-4xl font-light text-[var(--color-snow)] leading-t=
+ight tracking-tight">Flat pricing. No credits. No surprises.</h2></div></di=
+v><div class=3D"flex flex-col items-center gap-3 mb-6"><div class=3D"relati=
+ve inline-flex items-center rounded-full border border-[var(--color-ghost)]=
+ bg-[var(--color-graphite)] p-1"><div class=3D"absolute top-1 bottom-1 w-[c=
+alc(50%-4px)] rounded-full bg-[var(--color-graph-blue)]/15 border border-[v=
+ar(--color-graph-blue)]/30" style=3D"transform: none;"></div><button class=
+=3D"relative z-10 w-28 py-1.5 rounded-full text-sm text-center font-medium =
+transition-colors text-[var(--color-snow)]">Individual</button><button clas=
+s=3D"relative z-10 w-28 py-1.5 rounded-full text-sm text-center font-medium=
+ transition-colors text-[var(--color-fog)] hover:text-[var(--color-ash)]">T=
+eams</button></div><div class=3D"flex items-center gap-3"><button class=3D"=
+text-sm transition-colors text-[var(--color-snow)] font-medium">Monthly</bu=
+tton><button class=3D"relative w-10 h-5 rounded-full border border-[var(--c=
+olor-ghost)] bg-[var(--color-graphite)] transition-colors"><div class=3D"ab=
+solute top-0.5 w-4 h-4 rounded-full bg-[var(--color-graph-blue)]" style=3D"=
+left: 2px;"></div></button><button class=3D"text-sm transition-colors text-=
+[var(--color-fog)] hover:text-[var(--color-ash)]">Annual</button></div></di=
+v><p class=3D"text-center text-sm text-[var(--color-fog)] max-w-lg mx-auto =
+mb-12" style=3D"opacity: 1; transform: none;">Starter lets you try vexp wit=
+h session memory on any project =E2=80=94 no account, no API key. Pro unloc=
+ks all 11 tools including the full pipeline, multi-repo workspaces, and 50,=
+000 nodes for $19/mo.</p><div class=3D"max-w-lg mx-auto mb-10 rounded-lg bo=
+rder border-[var(--color-ghost)] bg-[var(--color-graphite)] p-4 text-center=
+"><p class=3D"text-sm text-[var(--color-ash)]">If you spend $20=E2=80=93200=
+/mo on AI coding, vexp pays for itself in the first week. <span class=3D"te=
+xt-[var(--color-pulse-green)] font-medium">65=E2=80=9370% fewer tokens =3D =
+2=E2=80=933x more work before hitting limits.</span></p></div><div class=3D=
+"max-w-2xl mx-auto"><div class=3D"grid sm:grid-cols-2 gap-4" style=3D"opaci=
+ty: 1; transform: none;"><div class=3D"relative rounded-xl border bg-[var(-=
+-color-graphite)] p-6 flex flex-col border-[var(--color-ghost)]" style=3D"o=
+pacity: 1; transform: none;"><div class=3D"mb-6"><div class=3D"text-sm text=
+-[var(--color-ash)] mb-2">Starter</div><div class=3D"flex items-baseline ga=
+p-1 mb-1"><span class=3D"text-3xl font-light text-[var(--color-snow)]" styl=
+e=3D"opacity: 1; transform: none;">$0</span><span class=3D"text-sm text-[va=
+r(--color-fog)]">forever</span></div><p class=3D"text-xs text-[var(--color-=
+fog)] mt-1">Try vexp on a personal project. No account required.</p></div><=
+ul class=3D"space-y-2.5 flex-1 mb-6"><li class=3D"flex items-start gap-2 te=
+xt-sm text-[var(--color-ash)]"><span class=3D"text-[var(--color-pulse-green=
+)] flex-shrink-0 mt-0.5">=E2=9C=93</span>=E2=89=A4 2,000 nodes</li><li clas=
+s=3D"flex items-start gap-2 text-sm text-[var(--color-ash)]"><span class=3D=
+"text-[var(--color-pulse-green)] flex-shrink-0 mt-0.5">=E2=9C=93</span>Sing=
+le-repo workspace</li><li class=3D"flex items-start gap-2 text-sm text-[var=
+(--color-ash)]"><span class=3D"text-[var(--color-pulse-green)] flex-shrink-=
+0 mt-0.5">=E2=9C=93</span>7 MCP tools (4 core + 3 memory)</li><li class=3D"=
+flex items-start gap-2 text-sm text-[var(--color-ash)]"><span class=3D"text=
+-[var(--color-pulse-green)] flex-shrink-0 mt-0.5">=E2=9C=93</span>VS Code e=
+xtension or standalone CLI</li><li class=3D"flex items-start gap-2 text-sm =
+text-[var(--color-ash)]"><span class=3D"text-[var(--color-pulse-green)] fle=
+x-shrink-0 mt-0.5">=E2=9C=93</span>Git manifest sync</li><li class=3D"flex =
+items-start gap-2 text-sm text-[var(--color-ash)]"><span class=3D"text-[var=
+(--color-pulse-green)] flex-shrink-0 mt-0.5">=E2=9C=93</span>Community supp=
+ort</li></ul><button class=3D"block w-full text-center px-4 py-2.5 rounded-=
+lg text-sm font-medium transition-colors disabled:opacity-50 border border-=
+[var(--color-ghost)] text-[var(--color-ash)] hover:border-[var(--color-wire=
+)] hover:text-[var(--color-snow)]">Get Started</button></div><div class=3D"=
+relative rounded-xl border bg-[var(--color-graphite)] p-6 flex flex-col bor=
+der-[var(--color-graph-blue)]/50 shadow-[0_0_30px_color-mix(in_srgb,var(--c=
+olor-graph-blue)_10%,transparent)]" style=3D"opacity: 1; transform: none;">=
+<div class=3D"absolute -top-3 left-1/2 -translate-x-1/2"><span class=3D"px-=
+3 py-1 rounded-full text-xs font-medium bg-[var(--color-graph-blue)] text-[=
+var(--color-void)]">Most popular</span></div><div class=3D"mb-6"><div class=
+=3D"text-sm text-[var(--color-ash)] mb-2">Pro</div><div class=3D"flex items=
+-baseline gap-1 mb-1"><span class=3D"text-3xl font-light text-[var(--color-=
+snow)]" style=3D"opacity: 1; transform: none;">$19</span><span class=3D"tex=
+t-sm text-[var(--color-fog)]">/month</span></div><p class=3D"text-xs text-[=
+var(--color-fog)] mt-1">Full context engine for professional developers. Un=
+der $20 =E2=80=94 expense without approval.</p></div><ul class=3D"space-y-2=
+.5 flex-1 mb-6"><li class=3D"flex items-start gap-2 text-sm text-[var(--col=
+or-ash)]"><span class=3D"text-[var(--color-pulse-green)] flex-shrink-0 mt-0=
+.5">=E2=9C=93</span>50,000 nodes</li><li class=3D"flex items-start gap-2 te=
+xt-sm text-[var(--color-ash)]"><span class=3D"text-[var(--color-pulse-green=
+)] flex-shrink-0 mt-0.5">=E2=9C=93</span>Up to 3 repos per workspace</li><l=
+i class=3D"flex items-start gap-2 text-sm text-[var(--color-ash)]"><span cl=
+ass=3D"text-[var(--color-pulse-green)] flex-shrink-0 mt-0.5">=E2=9C=93</spa=
+n>All 11 MCP tools</li><li class=3D"flex items-start gap-2 text-sm text-[va=
+r(--color-ash)]"><span class=3D"text-[var(--color-pulse-green)] flex-shrink=
+-0 mt-0.5">=E2=9C=93</span>Intent detection &amp; CodeLens</li><li class=3D=
+"flex items-start gap-2 text-sm text-[var(--color-ash)]"><span class=3D"tex=
+t-[var(--color-pulse-green)] flex-shrink-0 mt-0.5">=E2=9C=93</span>Email su=
+pport</li></ul><button class=3D"mb-2 text-[10px] text-[var(--color-fog)] ho=
+ver:text-[var(--color-ash)] transition-colors underline underline-offset-2"=
+>Have a promo code?</button><button class=3D"block w-full text-center px-4 =
+py-2.5 rounded-lg text-sm font-medium transition-colors disabled:opacity-50=
+ bg-[var(--color-graph-blue)] text-[var(--color-void)] hover:bg-[#6AB2FF]">=
+Start Pro</button></div></div><p class=3D"text-center text-xs text-[var(--c=
+olor-fog)] mt-6 max-w-md mx-auto leading-relaxed">All plans work on unlimit=
+ed individual repositories. The workspace limit defines how many repos can =
+be linked together for cross-repo queries.</p></div></div></section><sectio=
+n id=3D"install" class=3D"py-32 relative"><div class=3D"max-w-7xl mx-auto p=
+x-6"><div class=3D"mb-16 max-w-xl"><div class=3D"" style=3D"opacity: 0; tra=
+nsform: translateY(20px);"><span class=3D"inline-block font-mono text-xs tr=
+acking-[0.2em] text-[var(--color-graph-blue)] uppercase mb-3">Get started</=
+span><h2 class=3D"text-3xl md:text-4xl font-light text-[var(--color-snow)] =
+leading-tight tracking-tight">Install. Open. Done.</h2></div></div><div cla=
+ss=3D"grid md:grid-cols-3 gap-6"><div class=3D"flex flex-col gap-4" style=
+=3D"opacity: 0; transform: translateY(20px);"><div class=3D"flex items-cent=
+er gap-3"><span class=3D"font-mono text-xs text-[var(--color-fog)]">01</spa=
+n><div class=3D"flex-1 h-px bg-gradient-to-r from-[var(--color-ghost)] to-t=
+ransparent"></div></div><h3 class=3D"text-sm text-[var(--color-snow)]">Inst=
+all the extension or CLI</h3><div class=3D"space-y-3"><div class=3D"rounded=
+-xl border border-[var(--color-ghost)] bg-[var(--color-graphite)] overflow-=
+hidden "><div class=3D"flex items-center gap-2 px-4 py-3 border-b border-[v=
+ar(--color-ghost)] bg-[var(--color-slate)]"><div class=3D"w-3 h-3 rounded-f=
+ull bg-[#FF5F57]"></div><div class=3D"w-3 h-3 rounded-full bg-[#FFBD2E]"></=
+div><div class=3D"w-3 h-3 rounded-full bg-[#28CA41]"></div><span class=3D"m=
+l-2 text-xs font-mono text-[var(--color-fog)]">VS Code / Cursor / Windsurf<=
+/span></div><div class=3D"p-4 font-mono text-sm"><div class=3D"space-y-1.5 =
+text-xs"><div class=3D"text-[var(--color-fog)]"># Search in the Extensions =
+panel</div><div class=3D"text-[var(--color-ash)]">Extensions =E2=86=92 Sear=
+ch "vexp" =E2=86=92 Install</div><div class=3D"mt-3 text-[var(--color-pulse=
+-green)]">=E2=9C=93 Auto-detects your AI agent and configures MCP</div></di=
+v></div></div><div class=3D"rounded-xl border border-[var(--color-ghost)] b=
+g-[var(--color-graphite)] overflow-hidden "><div class=3D"flex items-center=
+ gap-2 px-4 py-3 border-b border-[var(--color-ghost)] bg-[var(--color-slate=
+)]"><div class=3D"w-3 h-3 rounded-full bg-[#FF5F57]"></div><div class=3D"w-=
+3 h-3 rounded-full bg-[#FFBD2E]"></div><div class=3D"w-3 h-3 rounded-full b=
+g-[#28CA41]"></div><span class=3D"ml-2 text-xs font-mono text-[var(--color-=
+fog)]">Standalone CLI</span></div><div class=3D"p-4 font-mono text-sm"><div=
+ class=3D"space-y-1.5 text-xs"><div class=3D"text-[var(--color-fog)]"># Ins=
+tall globally via npm</div><div class=3D"text-[var(--color-ash)]">npm insta=
+ll -g vexp-cli</div><div class=3D"mt-2 text-[var(--color-fog)]"># Or run th=
+e daemon directly</div><div class=3D"text-[var(--color-ash)]">vexp-core mcp=
+ --workspace .</div><div class=3D"mt-3 text-[var(--color-pulse-green)]">=E2=
+=9C=93 Works with Claude Code, Codex, Opencode &amp; more</div></div></div>=
+</div></div></div><div class=3D"flex flex-col gap-4" style=3D"opacity: 0; t=
+ransform: translateY(20px);"><div class=3D"flex items-center gap-3"><span c=
+lass=3D"font-mono text-xs text-[var(--color-fog)]">02</span><div class=3D"f=
+lex-1 h-px bg-gradient-to-r from-[var(--color-ghost)] to-transparent"></div=
+></div><h3 class=3D"text-sm text-[var(--color-snow)]">Open your workspace =
+=E2=80=94 vexp indexes automatically</h3><div class=3D"rounded-xl border bo=
+rder-[var(--color-ghost)] bg-[var(--color-graphite)] overflow-hidden "><div=
+ class=3D"flex items-center gap-2 px-4 py-3 border-b border-[var(--color-gh=
+ost)] bg-[var(--color-slate)]"><div class=3D"w-3 h-3 rounded-full bg-[#FF5F=
+57]"></div><div class=3D"w-3 h-3 rounded-full bg-[#FFBD2E]"></div><div clas=
+s=3D"w-3 h-3 rounded-full bg-[#28CA41]"></div><span class=3D"ml-2 text-xs f=
+ont-mono text-[var(--color-fog)]">Status Bar</span></div><div class=3D"p-4 =
+font-mono text-sm"><div class=3D"space-y-2 text-xs font-mono"><div class=3D=
+"text-[var(--color-fog)]"><span class=3D"text-[var(--color-token-amber)]">=
+=E2=97=88</span> vexp: indexing... 2,341/5,000 files</div><div class=3D"h-1=
+ rounded-full bg-[var(--color-ghost)]"><div class=3D"h-full rounded-full bg=
+-[var(--color-token-amber)]" style=3D"width: 0%;"></div></div><div class=3D=
+"mt-2 text-[var(--color-pulse-green)]"><span>=E2=97=88</span> vexp: 34.8k n=
+odes | 89.2k edges | ready</div></div></div></div></div><div class=3D"flex =
+flex-col gap-4" style=3D"opacity: 0; transform: translateY(20px);"><div cla=
+ss=3D"flex items-center gap-3"><span class=3D"font-mono text-xs text-[var(-=
+-color-fog)]">03</span></div><h3 class=3D"text-sm text-[var(--color-snow)]"=
+>Your agent has context =E2=80=94 no account needed</h3><div class=3D"round=
+ed-xl border border-[var(--color-ghost)] bg-[var(--color-graphite)] overflo=
+w-hidden "><div class=3D"flex items-center gap-2 px-4 py-3 border-b border-=
+[var(--color-ghost)] bg-[var(--color-slate)]"><div class=3D"w-3 h-3 rounded=
+-full bg-[#FF5F57]"></div><div class=3D"w-3 h-3 rounded-full bg-[#FFBD2E]">=
+</div><div class=3D"w-3 h-3 rounded-full bg-[#28CA41]"></div><span class=3D=
+"ml-2 text-xs font-mono text-[var(--color-fog)]">Claude Code</span></div><d=
+iv class=3D"p-4 font-mono text-sm"><div class=3D"space-y-1.5 text-xs font-m=
+ono"><div class=3D"text-[var(--color-fog)]"># Auto-called before every code=
+ edit</div><div><span class=3D"text-[var(--color-edge-violet)]">tool_call</=
+span><span class=3D"text-[var(--color-ash)]">: get_context_capsule</span></=
+div><div><span class=3D"text-[var(--color-fog)] pl-2">query</span><span cla=
+ss=3D"text-[var(--color-ash)]">: "{task}"</span></div><div class=3D"mt-2 te=
+xt-[var(--color-pulse-green)]">=E2=9C=93 12 pivots =C2=B7 8 skeletons =C2=
+=B7 2,140 tokens</div></div></div></div></div></div><div class=3D"mt-12" st=
+yle=3D"opacity: 0; transform: translateY(12px);"><div class=3D"hidden md:fl=
+ex flex-wrap gap-3"><a target=3D"_blank" rel=3D"noopener noreferrer" class=
+=3D"inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[var(--color-gra=
+ph-blue)] text-[var(--color-void)] font-medium text-sm hover:bg-[#6AB2FF] t=
+ransition-colors" href=3D"https://marketplace.visualstudio.com/items?itemNa=
+me=3DVexp.vexp-vscode">Install VS Code Extension</a><a target=3D"_blank" re=
+l=3D"noopener noreferrer" class=3D"inline-flex items-center gap-2 px-6 py-3=
+ rounded-lg border border-[var(--color-ghost)] text-[var(--color-ash)] hove=
+r:text-[var(--color-snow)] hover:border-[var(--color-wire)] font-medium tex=
+t-sm transition-colors" href=3D"https://www.npmjs.com/package/vexp-cli">npm=
+ install -g vexp-cli</a></div><div class=3D"md:hidden max-w-sm"><div class=
+=3D"rounded-xl border border-[var(--color-ghost)] bg-[var(--color-void)]/80=
+ backdrop-blur-sm p-4"><div class=3D"flex items-center gap-2 mb-3"><svg wid=
+th=3D"16" height=3D"16" viewBox=3D"0 0 16 16" fill=3D"none" class=3D"shrink=
+-0"><rect x=3D"4" y=3D"1" width=3D"8" height=3D"14" rx=3D"1.5" stroke=3D"va=
+r(--color-ash)" stroke-width=3D"1.2"></rect><line x1=3D"7" y1=3D"12.5" x2=
+=3D"9" y2=3D"12.5" stroke=3D"var(--color-ash)" stroke-width=3D"1.2" stroke-=
+linecap=3D"round"></line></svg><span class=3D"text-sm text-[var(--color-ash=
+)]">On mobile? Get the install links by email.</span></div><form class=3D"f=
+lex gap-2 mb-2"><input required=3D"" placeholder=3D"your@email.com" class=
+=3D"flex-1 min-w-0 px-3 py-2.5 rounded-lg bg-[var(--color-void)] border bor=
+der-[var(--color-ghost)] text-sm text-[var(--color-snow)] placeholder:text-=
+[var(--color-fog)] focus:outline-none focus:border-[var(--color-graph-blue)=
+]/50 transition-colors" type=3D"email" value=3D""><button type=3D"submit" c=
+lass=3D"shrink-0 px-5 py-2.5 rounded-lg bg-[var(--color-graph-blue)] text-[=
+var(--color-void)] font-medium text-sm hover:bg-[#6AB2FF] transition-colors=
+ disabled:opacity-50">Send link</button></form><p class=3D"font-mono text-[=
+10px] text-[var(--color-fog)]">One-time email with install links. No spam.<=
+/p></div></div></div></div></section><section class=3D"py-32 relative overf=
+low-hidden"><div class=3D"absolute inset-0 bg-gradient-to-b from-transparen=
+t via-[#0A1628]/40 to-transparent pointer-events-none"></div><div class=3D"=
+absolute inset-0 grid-bg opacity-20 pointer-events-none"></div><div class=
+=3D"relative max-w-4xl mx-auto px-6 text-center"><div style=3D"opacity: 0; =
+transform: translateY(24px);"><h2 class=3D"text-4xl md:text-5xl font-light =
+text-[var(--color-snow)] leading-tight mb-4">74% fewer tokens.<br><span cla=
+ss=3D"gradient-text">Zero cloud dependency.</span></h2><p class=3D"text-lg =
+text-[var(--color-ash)] mb-10">One call: context + impact + memory. Native =
+Rust binary. Local SQLite. Works with 12 agents.</p><div class=3D"hidden md=
+:flex flex-wrap gap-4 justify-center mb-4"><a target=3D"_blank" rel=3D"noop=
+ener noreferrer" class=3D"inline-flex items-center gap-2 px-8 py-4 rounded-=
+xl bg-[var(--color-graph-blue)] text-[var(--color-void)] font-medium hover:=
+bg-[#6AB2FF] transition-colors text-base" href=3D"https://marketplace.visua=
+lstudio.com/items?itemName=3DVexp.vexp-vscode">Install Free for VS Code</a>=
+<a class=3D"inline-flex items-center gap-2 px-8 py-4 rounded-xl border bord=
+er-[var(--color-ghost)] text-[var(--color-ash)] hover:text-[var(--color-sno=
+w)] hover:border-[var(--color-wire)] transition-colors text-base" href=3D"h=
+ttps://vexp.dev/docs">Read the Docs</a></div><p class=3D"hidden md:block fo=
+nt-mono text-xs text-[var(--color-fog)] mb-2">or <span class=3D"text-[var(-=
+-color-ash)]">npm install -g vexp-cli</span></p><div class=3D"md:hidden mb-=
+4 max-w-sm mx-auto"><div class=3D"rounded-xl border border-[var(--color-gho=
+st)] bg-[var(--color-void)]/80 backdrop-blur-sm p-4"><div class=3D"flex ite=
+ms-center gap-2 mb-3"><svg width=3D"16" height=3D"16" viewBox=3D"0 0 16 16"=
+ fill=3D"none" class=3D"shrink-0"><rect x=3D"4" y=3D"1" width=3D"8" height=
+=3D"14" rx=3D"1.5" stroke=3D"var(--color-ash)" stroke-width=3D"1.2"></rect>=
+<line x1=3D"7" y1=3D"12.5" x2=3D"9" y2=3D"12.5" stroke=3D"var(--color-ash)"=
+ stroke-width=3D"1.2" stroke-linecap=3D"round"></line></svg><span class=3D"=
+text-sm text-[var(--color-ash)]">On mobile? Get the install links by email.=
+</span></div><form class=3D"flex gap-2 mb-2"><input required=3D"" placehold=
+er=3D"your@email.com" class=3D"flex-1 min-w-0 px-3 py-2.5 rounded-lg bg-[va=
+r(--color-void)] border border-[var(--color-ghost)] text-sm text-[var(--col=
+or-snow)] placeholder:text-[var(--color-fog)] focus:outline-none focus:bord=
+er-[var(--color-graph-blue)]/50 transition-colors" type=3D"email" value=3D"=
+"><button type=3D"submit" class=3D"shrink-0 px-5 py-2.5 rounded-lg bg-[var(=
+--color-graph-blue)] text-[var(--color-void)] font-medium text-sm hover:bg-=
+[#6AB2FF] transition-colors disabled:opacity-50">Send link</button></form><=
+p class=3D"font-mono text-[10px] text-[var(--color-fog)]">One-time email wi=
+th install links. No spam.</p></div></div><p class=3D"font-mono text-xs tex=
+t-[var(--color-fog)] mb-12">No account =C2=B7 No credit card =C2=B7 Zero ne=
+twork calls</p></div></div></section><footer class=3D"border-t border-[var(=
+--color-ghost)] bg-[var(--color-graphite)]"><div class=3D"max-w-7xl mx-auto=
+ px-6 py-16"><div class=3D"grid grid-cols-2 md:grid-cols-4 gap-12"><div><h3=
+ class=3D"text-xs font-medium tracking-[0.15em] uppercase text-[var(--color=
+-fog)] mb-4">Product</h3><ul class=3D"space-y-2"><li><a class=3D"text-sm te=
+xt-[var(--color-ash)] hover:text-[var(--color-snow)] transition-colors" hre=
+f=3D"https://vexp.dev/docs">Docs</a></li><li><a class=3D"text-sm text-[var(=
+--color-ash)] hover:text-[var(--color-snow)] transition-colors" href=3D"htt=
+ps://vexp.dev/changelog">Changelog</a></li><li><a class=3D"text-sm text-[va=
+r(--color-ash)] hover:text-[var(--color-snow)] transition-colors" href=3D"h=
+ttps://vexp.dev/#pricing">Pricing</a></li></ul></div><div><h3 class=3D"text=
+-xs font-medium tracking-[0.15em] uppercase text-[var(--color-fog)] mb-4">A=
+gents</h3><ul class=3D"space-y-2"><li><a target=3D"_blank" rel=3D"noopener =
+noreferrer" class=3D"text-sm text-[var(--color-ash)] hover:text-[var(--colo=
+r-snow)] transition-colors" href=3D"https://claude.ai/code">Claude Code</a>=
+</li><li><a target=3D"_blank" rel=3D"noopener noreferrer" class=3D"text-sm =
+text-[var(--color-ash)] hover:text-[var(--color-snow)] transition-colors" h=
+ref=3D"https://www.cursor.com/">Cursor</a></li><li><a target=3D"_blank" rel=
+=3D"noopener noreferrer" class=3D"text-sm text-[var(--color-ash)] hover:tex=
+t-[var(--color-snow)] transition-colors" href=3D"https://windsurf.com/">Win=
+dsurf</a></li><li><a target=3D"_blank" rel=3D"noopener noreferrer" class=3D=
+"text-sm text-[var(--color-ash)] hover:text-[var(--color-snow)] transition-=
+colors" href=3D"https://github.com/features/copilot">GitHub Copilot</a></li=
+><li><a target=3D"_blank" rel=3D"noopener noreferrer" class=3D"text-sm text=
+-[var(--color-ash)] hover:text-[var(--color-snow)] transition-colors" href=
+=3D"https://www.continue.dev/">Continue.dev</a></li><li><a target=3D"_blank=
+" rel=3D"noopener noreferrer" class=3D"text-sm text-[var(--color-ash)] hove=
+r:text-[var(--color-snow)] transition-colors" href=3D"https://www.augmentco=
+de.com/">Augment</a></li><li><a target=3D"_blank" rel=3D"noopener noreferre=
+r" class=3D"text-sm text-[var(--color-ash)] hover:text-[var(--color-snow)] =
+transition-colors" href=3D"https://zed.dev/">Zed</a></li><li><a class=3D"te=
+xt-sm text-[var(--color-ash)] hover:text-[var(--color-snow)] transition-col=
+ors" href=3D"https://vexp.dev/#">Codex</a></li><li><a class=3D"text-sm text=
+-[var(--color-ash)] hover:text-[var(--color-snow)] transition-colors" href=
+=3D"https://vexp.dev/#">Opencode</a></li><li><a class=3D"text-sm text-[var(=
+--color-ash)] hover:text-[var(--color-snow)] transition-colors" href=3D"htt=
+ps://vexp.dev/#">Kilo Code</a></li><li><a class=3D"text-sm text-[var(--colo=
+r-ash)] hover:text-[var(--color-snow)] transition-colors" href=3D"https://v=
+exp.dev/#">Kiro</a></li><li><a class=3D"text-sm text-[var(--color-ash)] hov=
+er:text-[var(--color-snow)] transition-colors" href=3D"https://vexp.dev/#">=
+Antigravity</a></li></ul></div><div><h3 class=3D"text-xs font-medium tracki=
+ng-[0.15em] uppercase text-[var(--color-fog)] mb-4">Company</h3><ul class=
+=3D"space-y-2"><li><a class=3D"text-sm text-[var(--color-ash)] hover:text-[=
+var(--color-snow)] transition-colors" href=3D"https://vexp.dev/privacy">Pri=
+vacy</a></li><li><a class=3D"text-sm text-[var(--color-ash)] hover:text-[va=
+r(--color-snow)] transition-colors" href=3D"https://vexp.dev/terms">Terms</=
+a></li></ul></div><div><h3 class=3D"text-xs font-medium tracking-[0.15em] u=
+ppercase text-[var(--color-fog)] mb-4">Get Started</h3><ul class=3D"space-y=
+-2"><li><a target=3D"_blank" rel=3D"noopener noreferrer" class=3D"text-sm t=
+ext-[var(--color-ash)] hover:text-[var(--color-snow)] transition-colors" hr=
+ef=3D"https://marketplace.visualstudio.com/items?itemName=3DVexp.vexp-vscod=
+e">Install Extension</a></li><li><a class=3D"text-sm text-[var(--color-ash)=
+] hover:text-[var(--color-snow)] transition-colors" href=3D"https://vexp.de=
+v/docs">Read the Docs</a></li></ul></div></div><div class=3D"mt-16 pt-8 bor=
+der-t border-[var(--color-ghost)] flex flex-col md:flex-row items-center ju=
+stify-between gap-4"><div class=3D"flex items-center gap-2"><span class=3D"=
+text-sm text-[var(--color-fog)]">=C2=A9 2026 Vexp</span><span class=3D"text=
+-[var(--color-ghost)]">=C2=B7</span><span class=3D"font-mono text-xs text-[=
+var(--color-fog)]">Built in Italy with love</span></div><div class=3D"flex =
+gap-6"><a class=3D"text-xs text-[var(--color-fog)] hover:text-[var(--color-=
+ash)] transition-colors" href=3D"https://vexp.dev/privacy">Privacy</a><a cl=
+ass=3D"text-xs text-[var(--color-fog)] hover:text-[var(--color-ash)] transi=
+tion-colors" href=3D"https://vexp.dev/terms">Terms</a></div></div></div></f=
+ooter></main></body></html>
+------MultipartBoundary--d31sc62MBw8hSbngBCajFzu0ntDiynsr61a5m1RTPL----
+Content-Type: text/css
+Content-Transfer-Encoding: quoted-printable
+Content-Location: https://vexp.dev/_next/static/chunks/0c0956249613b702.css?dpl=dpl_sc9CbzoUGxD7sZLniec6wA82AHX3
+
+@charset "utf-8";
+
+@font-face { font-family: Geist; font-style: normal; font-weight: 300; font=
+-display: swap; src: url("../media/8a480f0b521d4e75-s.8e0177b5.woff2") form=
+at("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;=
+ }
+
+@font-face { font-family: Geist; font-style: normal; font-weight: 300; font=
+-display: swap; src: url("../media/7178b3e590c64307-s.b97b3418.woff2") form=
+at("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2=
+DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,=
+ U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Geist; font-style: normal; font-weight: 300; font=
+-display: swap; src: url("../media/caa3a2e1cccd8315-s.p.853070df.woff2") fo=
+rmat("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U=
++2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+21=
+93, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Geist; font-style: normal; font-weight: 400; font=
+-display: swap; src: url("../media/8a480f0b521d4e75-s.8e0177b5.woff2") form=
+at("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;=
+ }
+
+@font-face { font-family: Geist; font-style: normal; font-weight: 400; font=
+-display: swap; src: url("../media/7178b3e590c64307-s.b97b3418.woff2") form=
+at("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2=
+DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,=
+ U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Geist; font-style: normal; font-weight: 400; font=
+-display: swap; src: url("../media/caa3a2e1cccd8315-s.p.853070df.woff2") fo=
+rmat("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U=
++2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+21=
+93, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Geist; font-style: normal; font-weight: 500; font=
+-display: swap; src: url("../media/8a480f0b521d4e75-s.8e0177b5.woff2") form=
+at("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;=
+ }
+
+@font-face { font-family: Geist; font-style: normal; font-weight: 500; font=
+-display: swap; src: url("../media/7178b3e590c64307-s.b97b3418.woff2") form=
+at("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2=
+DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,=
+ U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Geist; font-style: normal; font-weight: 500; font=
+-display: swap; src: url("../media/caa3a2e1cccd8315-s.p.853070df.woff2") fo=
+rmat("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U=
++2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+21=
+93, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Geist; font-style: normal; font-weight: 700; font=
+-display: swap; src: url("../media/8a480f0b521d4e75-s.8e0177b5.woff2") form=
+at("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;=
+ }
+
+@font-face { font-family: Geist; font-style: normal; font-weight: 700; font=
+-display: swap; src: url("../media/7178b3e590c64307-s.b97b3418.woff2") form=
+at("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2=
+DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,=
+ U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Geist; font-style: normal; font-weight: 700; font=
+-display: swap; src: url("../media/caa3a2e1cccd8315-s.p.853070df.woff2") fo=
+rmat("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U=
++2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+21=
+93, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: "Geist Fallback"; src: local("Arial"); ascent-ove=
+rride: 95.94%; descent-override: 28.16%; line-gap-override: 0%; size-adjust=
+: 104.76%; }
+
+.geist_ffcf1f4-module__Qhuxja__className { font-family: Geist, "Geist Fallb=
+ack"; font-style: normal; }
+
+.geist_ffcf1f4-module__Qhuxja__variable { --font-geist-sans: "Geist","Geist=
+ Fallback"; }
+
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 10=
+0 900; font-display: swap; src: url("../media/4fa387ec64143e14-s.c1fdd6c2.w=
+off2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4=
+B1, U+2116; }
+
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 10=
+0 900; font-display: swap; src: url("../media/bbc41e54d2fcbd21-s.799d8ef8.w=
+off2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2=
+CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1E=
+FF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 10=
+0 900; font-display: swap; src: url("../media/797e433ab948586e-s.p.dbea232f=
+.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2B=
+C, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U=
++2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: "Geist Mono Fallback"; src: local("Arial"); ascen=
+t-override: 74.67%; descent-override: 21.92%; line-gap-override: 0%; size-a=
+djust: 134.59%; }
+
+.geist_mono_8d43a2aa-module__8Li5zG__className { font-family: "Geist Mono",=
+ "Geist Mono Fallback"; font-style: normal; }
+
+.geist_mono_8d43a2aa-module__8Li5zG__variable { --font-geist-mono: "Geist M=
+ono","Geist Mono Fallback"; }
+
+@layer properties {
+  @supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((=
+-moz-orient:inline) and (not (color:rgb(from red r g b)))) {
+  *, ::before, ::after, ::backdrop { --tw-translate-x: 0; --tw-translate-y:=
+ 0; --tw-translate-z: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-scale-z: 1;=
+ --tw-rotate-x: initial; --tw-rotate-y: initial; --tw-rotate-z: initial; --=
+tw-skew-x: initial; --tw-skew-y: initial; --tw-space-y-reverse: 0; --tw-div=
+ide-y-reverse: 0; --tw-border-style: solid; --tw-gradient-position: initial=
+; --tw-gradient-from: #0000; --tw-gradient-via: #0000; --tw-gradient-to: #0=
+000; --tw-gradient-stops: initial; --tw-gradient-via-stops: initial; --tw-g=
+radient-from-position: 0%; --tw-gradient-via-position: 50%; --tw-gradient-t=
+o-position: 100%; --tw-leading: initial; --tw-font-weight: initial; --tw-tr=
+acking: initial; --tw-shadow: 0 0 #0000; --tw-shadow-color: initial; --tw-s=
+hadow-alpha: 100%; --tw-inset-shadow: 0 0 #0000; --tw-inset-shadow-color: i=
+nitial; --tw-inset-shadow-alpha: 100%; --tw-ring-color: initial; --tw-ring-=
+shadow: 0 0 #0000; --tw-inset-ring-color: initial; --tw-inset-ring-shadow: =
+0 0 #0000; --tw-ring-inset: initial; --tw-ring-offset-width: 0px; --tw-ring=
+-offset-color: #fff; --tw-ring-offset-shadow: 0 0 #0000; --tw-blur: initial=
+; --tw-brightness: initial; --tw-contrast: initial; --tw-grayscale: initial=
+; --tw-hue-rotate: initial; --tw-invert: initial; --tw-opacity: initial; --=
+tw-saturate: initial; --tw-sepia: initial; --tw-drop-shadow: initial; --tw-=
+drop-shadow-color: initial; --tw-drop-shadow-alpha: 100%; --tw-drop-shadow-=
+size: initial; --tw-backdrop-blur: initial; --tw-backdrop-brightness: initi=
+al; --tw-backdrop-contrast: initial; --tw-backdrop-grayscale: initial; --tw=
+-backdrop-hue-rotate: initial; --tw-backdrop-invert: initial; --tw-backdrop=
+-opacity: initial; --tw-backdrop-saturate: initial; --tw-backdrop-sepia: in=
+itial; --tw-duration: initial; }
+}
+}
+
+@layer theme {
+  :root, :host { --font-sans: var(--font-geist-sans); --color-red-400: #ff6=
+568; --color-red-500: #fb2c36; --color-black: #000; --color-white: #fff; --=
+spacing: .25rem; --container-sm: 24rem; --container-md: 28rem; --container-=
+lg: 32rem; --container-xl: 36rem; --container-2xl: 42rem; --container-3xl: =
+48rem; --container-4xl: 56rem; --container-7xl: 80rem; --text-xs: .75rem; -=
+-text-xs--line-height: calc(1/.75); --text-sm: .875rem; --text-sm--line-hei=
+ght: calc(1.25/.875); --text-base: 1rem; --text-base--line-height: calc(1.5=
+/1); --text-lg: 1.125rem; --text-lg--line-height: calc(1.75/1.125); --text-=
+xl: 1.25rem; --text-xl--line-height: calc(1.75/1.25); --text-2xl: 1.5rem; -=
+-text-2xl--line-height: calc(2/1.5); --text-3xl: 1.875rem; --text-3xl--line=
+-height: calc(2.25/1.875); --text-4xl: 2.25rem; --text-4xl--line-height: ca=
+lc(2.5/2.25); --text-5xl: 3rem; --text-5xl--line-height: 1; --text-6xl: 3.7=
+5rem; --text-6xl--line-height: 1; --text-7xl: 4.5rem; --text-7xl--line-heig=
+ht: 1; --font-weight-light: 300; --font-weight-medium: 500; --tracking-tigh=
+t: -.025em; --tracking-wide: .025em; --tracking-wider: .05em; --tracking-wi=
+dest: .1em; --leading-tight: 1.25; --leading-relaxed: 1.625; --radius-md: .=
+375rem; --radius-lg: .5rem; --radius-xl: .75rem; --radius-2xl: 1rem; --anim=
+ate-spin: spin 1s linear infinite; --animate-pulse: pulse 2s cubic-bezier(.=
+4,0,.6,1)infinite; --blur-sm: 8px; --blur-md: 12px; --blur-xl: 24px; --blur=
+-3xl: 64px; --default-transition-duration: .15s; --default-transition-timin=
+g-function: cubic-bezier(.4,0,.2,1); --default-font-family: var(--font-geis=
+t-sans); --default-mono-font-family: var(--font-geist-mono); --color-void: =
+#080b0f; --color-graphite: #0e1117; --color-slate: #161b22; --color-ghost: =
+#1e2530; --color-wire: #2d3748; --color-graph-blue: #4a9eff; --color-pulse-=
+green: #00e5a0; --color-edge-violet: #7c6eff; --color-snow: #f0f4f8; --colo=
+r-ash: #8b9dc3; --color-fog: #4a5568; --color-token-amber: #ffb347; }
+  @supports (color:lab(0% 0 0)) {
+  :root, :host { --color-red-400: lab(63.7053% 60.745 31.3109); --color-red=
+-500: lab(55.4814% 75.0732 48.8528); }
+}
+}
+
+@layer base {
+  *, ::after, ::before, ::backdrop { box-sizing: border-box; border: 0px so=
+lid; margin: 0px; padding: 0px; }
+  ::file-selector-button { box-sizing: border-box; border: 0px solid; margi=
+n: 0px; padding: 0px; }
+  html, :host { text-size-adjust: 100%; tab-size: 4; line-height: 1.5; font=
+-family: var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Appl=
+e Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"); font=
+-feature-settings: var(--default-font-feature-settings,normal); font-variat=
+ion-settings: var(--default-font-variation-settings,normal); -webkit-tap-hi=
+ghlight-color: transparent; }
+  hr { height: 0px; color: inherit; border-top-width: 1px; }
+  abbr:where([title]) { text-decoration: underline dotted; }
+  h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+  a { color: inherit; text-decoration: inherit; }
+  b, strong { font-weight: bolder; }
+  code, kbd, samp, pre { font-family: var(--default-mono-font-family,ui-mon=
+ospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New"=
+,monospace); font-feature-settings: var(--default-mono-font-feature-setting=
+s,normal); font-variation-settings: var(--default-mono-font-variation-setti=
+ngs,normal); font-size: 1em; }
+  small { font-size: 80%; }
+  sub, sup { vertical-align: baseline; font-size: 75%; line-height: 0; posi=
+tion: relative; }
+  sub { bottom: -0.25em; }
+  sup { top: -0.5em; }
+  table { text-indent: 0px; border-color: inherit; border-collapse: collaps=
+e; }
+  progress { vertical-align: baseline; }
+  summary { display: list-item; }
+  ol, ul, menu { list-style: none; }
+  img, svg, video, canvas, audio, iframe, embed, object { vertical-align: m=
+iddle; display: block; }
+  img, video { max-width: 100%; height: auto; }
+  button, input, select, optgroup, textarea { font: inherit; letter-spacing=
+: inherit; color: inherit; opacity: 1; background-color: rgba(0, 0, 0, 0); =
+border-radius: 0px; }
+  ::file-selector-button { font: inherit; letter-spacing: inherit; color: i=
+nherit; opacity: 1; background-color: rgba(0, 0, 0, 0); border-radius: 0px;=
+ }
+  :where(select:is([multiple], [size])) optgroup { font-weight: bolder; }
+  :where(select:is([multiple], [size])) optgroup option { padding-inline-st=
+art: 20px; }
+  ::file-selector-button { margin-inline-end: 4px; }
+  ::placeholder { opacity: 1; }
+  @supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intr=
+insic-size:1px) {
+  ::placeholder { color: currentcolor; }
+  @supports (color:color-mix(in lab, red, red)) {
+  ::placeholder { color: color-mix(in oklab, currentcolor, transparent); }
+}
+}
+  textarea { resize: vertical; }
+  ::-webkit-search-decoration { appearance: none; }
+  ::-webkit-date-and-time-value { min-height: 1lh; text-align: inherit; }
+  ::-webkit-datetime-edit { display: inline-flex; }
+  ::-webkit-datetime-edit-fields-wrapper { padding: 0px; }
+  ::-webkit-datetime-edit { padding-block: 0px; }
+  ::-webkit-datetime-edit-year-field { padding-block: 0px; }
+  ::-webkit-datetime-edit-month-field { padding-block: 0px; }
+  ::-webkit-datetime-edit-day-field { padding-block: 0px; }
+  ::-webkit-datetime-edit-hour-field { padding-block: 0px; }
+  ::-webkit-datetime-edit-minute-field { padding-block: 0px; }
+  ::-webkit-datetime-edit-second-field { padding-block: 0px; }
+  ::-webkit-datetime-edit-millisecond-field { padding-block: 0px; }
+  ::-webkit-datetime-edit-meridiem-field { padding-block: 0px; }
+  ::-webkit-calendar-picker-indicator { line-height: 1; }
+  button, input:where([type=3D"button"], [type=3D"reset"], [type=3D"submit"=
+]) { appearance: button; }
+  ::file-selector-button { appearance: button; }
+  ::-webkit-inner-spin-button { height: auto; }
+  ::-webkit-outer-spin-button { height: auto; }
+  [hidden]:where(:not([hidden=3D"until-found"])) { display: none !important=
+; }
+}
+
+@layer components;
+
+@layer utilities {
+  .pointer-events-auto { pointer-events: auto; }
+  .pointer-events-none { pointer-events: none; }
+  .invisible { visibility: hidden; }
+  .visible { visibility: visible; }
+  .absolute { position: absolute; }
+  .fixed { position: fixed; }
+  .relative { position: relative; }
+  .static { position: static; }
+  .sticky { position: sticky; }
+  .-inset-8 { inset: calc(var(--spacing)*-8); }
+  .inset-0 { inset: calc(var(--spacing)*0); }
+  .inset-x-0 { inset-inline: calc(var(--spacing)*0); }
+  .start { inset-inline-start: var(--spacing); }
+  .end { inset-inline-end: var(--spacing); }
+  .-top-3 { top: calc(var(--spacing)*-3); }
+  .-top-8 { top: calc(var(--spacing)*-8); }
+  .top-0 { top: calc(var(--spacing)*0); }
+  .top-0\.5 { top: calc(var(--spacing)*.5); }
+  .top-1 { top: calc(var(--spacing)*1); }
+  .top-1\/2 { top: 50%; }
+  .top-3 { top: calc(var(--spacing)*3); }
+  .top-4 { top: calc(var(--spacing)*4); }
+  .top-6 { top: calc(var(--spacing)*6); }
+  .top-20 { top: calc(var(--spacing)*20); }
+  .top-24 { top: calc(var(--spacing)*24); }
+  .top-full { top: 100%; }
+  .-right-8 { right: calc(var(--spacing)*-8); }
+  .right-0 { right: calc(var(--spacing)*0); }
+  .right-3 { right: calc(var(--spacing)*3); }
+  .right-4 { right: calc(var(--spacing)*4); }
+  .right-6 { right: calc(var(--spacing)*6); }
+  .bottom-0 { bottom: calc(var(--spacing)*0); }
+  .bottom-1 { bottom: calc(var(--spacing)*1); }
+  .left-0 { left: calc(var(--spacing)*0); }
+  .left-1\/2 { left: 50%; }
+  .z-10 { z-index: 10; }
+  .z-50 { z-index: 50; }
+  .col-span-full { grid-column: 1 / -1; }
+  .mx-4 { margin-inline: calc(var(--spacing)*4); }
+  .mx-auto { margin-inline: auto; }
+  .my-1 { margin-block: calc(var(--spacing)*1); }
+  .my-4 { margin-block: calc(var(--spacing)*4); }
+  .my-6 { margin-block: calc(var(--spacing)*6); }
+  .-mt-2 { margin-top: calc(var(--spacing)*-2); }
+  .mt-0 { margin-top: calc(var(--spacing)*0); }
+  .mt-0\.5 { margin-top: calc(var(--spacing)*.5); }
+  .mt-1 { margin-top: calc(var(--spacing)*1); }
+  .mt-1\.5 { margin-top: calc(var(--spacing)*1.5); }
+  .mt-2 { margin-top: calc(var(--spacing)*2); }
+  .mt-3 { margin-top: calc(var(--spacing)*3); }
+  .mt-4 { margin-top: calc(var(--spacing)*4); }
+  .mt-6 { margin-top: calc(var(--spacing)*6); }
+  .mt-8 { margin-top: calc(var(--spacing)*8); }
+  .mt-10 { margin-top: calc(var(--spacing)*10); }
+  .mt-12 { margin-top: calc(var(--spacing)*12); }
+  .mt-16 { margin-top: calc(var(--spacing)*16); }
+  .mr-2 { margin-right: calc(var(--spacing)*2); }
+  .mb-1 { margin-bottom: calc(var(--spacing)*1); }
+  .mb-1\.5 { margin-bottom: calc(var(--spacing)*1.5); }
+  .mb-2 { margin-bottom: calc(var(--spacing)*2); }
+  .mb-3 { margin-bottom: calc(var(--spacing)*3); }
+  .mb-4 { margin-bottom: calc(var(--spacing)*4); }
+  .mb-5 { margin-bottom: calc(var(--spacing)*5); }
+  .mb-6 { margin-bottom: calc(var(--spacing)*6); }
+  .mb-8 { margin-bottom: calc(var(--spacing)*8); }
+  .mb-10 { margin-bottom: calc(var(--spacing)*10); }
+  .mb-12 { margin-bottom: calc(var(--spacing)*12); }
+  .mb-16 { margin-bottom: calc(var(--spacing)*16); }
+  .mb-20 { margin-bottom: calc(var(--spacing)*20); }
+  .ml-1 { margin-left: calc(var(--spacing)*1); }
+  .ml-2 { margin-left: calc(var(--spacing)*2); }
+  .ml-4 { margin-left: calc(var(--spacing)*4); }
+  .ml-auto { margin-left: auto; }
+  .block { display: block; }
+  .contents { display: contents; }
+  .flex { display: flex; }
+  .grid { display: grid; }
+  .hidden { display: none; }
+  .inline { display: inline; }
+  .inline-block { display: inline-block; }
+  .inline-flex { display: inline-flex; }
+  .table { display: table; }
+  .h-1 { height: calc(var(--spacing)*1); }
+  .h-1\.5 { height: calc(var(--spacing)*1.5); }
+  .h-2 { height: calc(var(--spacing)*2); }
+  .h-3 { height: calc(var(--spacing)*3); }
+  .h-4 { height: calc(var(--spacing)*4); }
+  .h-5 { height: calc(var(--spacing)*5); }
+  .h-6 { height: calc(var(--spacing)*6); }
+  .h-8 { height: calc(var(--spacing)*8); }
+  .h-10 { height: calc(var(--spacing)*10); }
+  .h-12 { height: calc(var(--spacing)*12); }
+  .h-20 { height: calc(var(--spacing)*20); }
+  .h-32 { height: calc(var(--spacing)*32); }
+  .h-40 { height: calc(var(--spacing)*40); }
+  .h-64 { height: calc(var(--spacing)*64); }
+  .h-\[1\.5px\] { height: 1.5px; }
+  .h-\[22px\] { height: 22px; }
+  .h-\[28px\] { height: 28px; }
+  .h-\[420px\] { height: 420px; }
+  .h-full { height: 100%; }
+  .h-px { height: 1px; }
+  .min-h-\[60vh\] { min-height: 60vh; }
+  .min-h-\[100px\] { min-height: 100px; }
+  .min-h-screen { min-height: 100vh; }
+  .w-0\.5 { width: calc(var(--spacing)*.5); }
+  .w-1 { width: calc(var(--spacing)*1); }
+  .w-1\.5 { width: calc(var(--spacing)*1.5); }
+  .w-2 { width: calc(var(--spacing)*2); }
+  .w-3 { width: calc(var(--spacing)*3); }
+  .w-4 { width: calc(var(--spacing)*4); }
+  .w-6 { width: calc(var(--spacing)*6); }
+  .w-8 { width: calc(var(--spacing)*8); }
+  .w-10 { width: calc(var(--spacing)*10); }
+  .w-12 { width: calc(var(--spacing)*12); }
+  .w-20 { width: calc(var(--spacing)*20); }
+  .w-28 { width: calc(var(--spacing)*28); }
+  .w-32 { width: calc(var(--spacing)*32); }
+  .w-52 { width: calc(var(--spacing)*52); }
+  .w-56 { width: calc(var(--spacing)*56); }
+  .w-\[2px\] { width: 2px; }
+  .w-\[calc\(50\%-4px\)\] { width: calc(50% - 4px); }
+  .w-\[calc\(100\%-2rem\)\] { width: calc(100% - 2rem); }
+  .w-auto { width: auto; }
+  .w-fit { width: fit-content; }
+  .w-full { width: 100%; }
+  .max-w-2xl { max-width: var(--container-2xl); }
+  .max-w-3xl { max-width: var(--container-3xl); }
+  .max-w-4xl { max-width: var(--container-4xl); }
+  .max-w-7xl { max-width: var(--container-7xl); }
+  .max-w-lg { max-width: var(--container-lg); }
+  .max-w-md { max-width: var(--container-md); }
+  .max-w-sm { max-width: var(--container-sm); }
+  .max-w-xl { max-width: var(--container-xl); }
+  .min-w-0 { min-width: calc(var(--spacing)*0); }
+  .flex-1 { flex: 1 1 0%; }
+  .flex-shrink-0, .shrink-0 { flex-shrink: 0; }
+  .grow { flex-grow: 1; }
+  .border-collapse { border-collapse: collapse; }
+  .origin-center { transform-origin: 50% center; }
+  .-translate-x-1\/2 { --tw-translate-x: calc(calc(1/2*100%)*-1); translate=
+: var(--tw-translate-x)var(--tw-translate-y); }
+  .-translate-y-1\/2 { --tw-translate-y: calc(calc(1/2*100%)*-1); translate=
+: var(--tw-translate-x)var(--tw-translate-y); }
+  .scale-125 { --tw-scale-x: 125%; --tw-scale-y: 125%; --tw-scale-z: 125%; =
+scale: var(--tw-scale-x)var(--tw-scale-y); }
+  .transform { transform: var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-ro=
+tate-z,)var(--tw-skew-x,)var(--tw-skew-y,); }
+  .animate-pulse { animation: var(--animate-pulse); }
+  .animate-spin { animation: var(--animate-spin); }
+  .cursor-default { cursor: default; }
+  .resize { resize: both; }
+  .resize-none { resize: none; }
+  .scroll-mt-24 { scroll-margin-top: calc(var(--spacing)*24); }
+  .list-inside { list-style-position: inside; }
+  .list-decimal { list-style-type: decimal; }
+  .list-disc { list-style-type: disc; }
+  .grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+  .flex-col { flex-direction: column; }
+  .flex-wrap { flex-wrap: wrap; }
+  .items-baseline { align-items: baseline; }
+  .items-center { align-items: center; }
+  .items-end { align-items: flex-end; }
+  .items-start { align-items: flex-start; }
+  .justify-between { justify-content: space-between; }
+  .justify-center { justify-content: center; }
+  .justify-start { justify-content: flex-start; }
+  .gap-0 { gap: calc(var(--spacing)*0); }
+  .gap-0\.5 { gap: calc(var(--spacing)*.5); }
+  .gap-1 { gap: calc(var(--spacing)*1); }
+  .gap-1\.5 { gap: calc(var(--spacing)*1.5); }
+  .gap-2 { gap: calc(var(--spacing)*2); }
+  .gap-3 { gap: calc(var(--spacing)*3); }
+  .gap-4 { gap: calc(var(--spacing)*4); }
+  .gap-6 { gap: calc(var(--spacing)*6); }
+  .gap-8 { gap: calc(var(--spacing)*8); }
+  .gap-12 { gap: calc(var(--spacing)*12); }
+  :where(.space-y-0 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-=
+block-start: calc(calc(var(--spacing)*0)*var(--tw-space-y-reverse)); margin=
+-block-end: calc(calc(var(--spacing)*0)*calc(1 - var(--tw-space-y-reverse))=
+); }
+  :where(.space-y-0\.5 > :not(:last-child)) { --tw-space-y-reverse: 0; marg=
+in-block-start: calc(calc(var(--spacing)*.5)*var(--tw-space-y-reverse)); ma=
+rgin-block-end: calc(calc(var(--spacing)*.5)*calc(1 - var(--tw-space-y-reve=
+rse))); }
+  :where(.space-y-1 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-=
+block-start: calc(calc(var(--spacing)*1)*var(--tw-space-y-reverse)); margin=
+-block-end: calc(calc(var(--spacing)*1)*calc(1 - var(--tw-space-y-reverse))=
+); }
+  :where(.space-y-1\.5 > :not(:last-child)) { --tw-space-y-reverse: 0; marg=
+in-block-start: calc(calc(var(--spacing)*1.5)*var(--tw-space-y-reverse)); m=
+argin-block-end: calc(calc(var(--spacing)*1.5)*calc(1 - var(--tw-space-y-re=
+verse))); }
+  :where(.space-y-2 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-=
+block-start: calc(calc(var(--spacing)*2)*var(--tw-space-y-reverse)); margin=
+-block-end: calc(calc(var(--spacing)*2)*calc(1 - var(--tw-space-y-reverse))=
+); }
+  :where(.space-y-2\.5 > :not(:last-child)) { --tw-space-y-reverse: 0; marg=
+in-block-start: calc(calc(var(--spacing)*2.5)*var(--tw-space-y-reverse)); m=
+argin-block-end: calc(calc(var(--spacing)*2.5)*calc(1 - var(--tw-space-y-re=
+verse))); }
+  :where(.space-y-3 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-=
+block-start: calc(calc(var(--spacing)*3)*var(--tw-space-y-reverse)); margin=
+-block-end: calc(calc(var(--spacing)*3)*calc(1 - var(--tw-space-y-reverse))=
+); }
+  :where(.space-y-4 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-=
+block-start: calc(calc(var(--spacing)*4)*var(--tw-space-y-reverse)); margin=
+-block-end: calc(calc(var(--spacing)*4)*calc(1 - var(--tw-space-y-reverse))=
+); }
+  :where(.space-y-6 > :not(:last-child)) { --tw-space-y-reverse: 0; margin-=
+block-start: calc(calc(var(--spacing)*6)*var(--tw-space-y-reverse)); margin=
+-block-end: calc(calc(var(--spacing)*6)*calc(1 - var(--tw-space-y-reverse))=
+); }
+  :where(.space-y-10 > :not(:last-child)) { --tw-space-y-reverse: 0; margin=
+-block-start: calc(calc(var(--spacing)*10)*var(--tw-space-y-reverse)); marg=
+in-block-end: calc(calc(var(--spacing)*10)*calc(1 - var(--tw-space-y-revers=
+e))); }
+  :where(.space-y-16 > :not(:last-child)) { --tw-space-y-reverse: 0; margin=
+-block-start: calc(calc(var(--spacing)*16)*var(--tw-space-y-reverse)); marg=
+in-block-end: calc(calc(var(--spacing)*16)*calc(1 - var(--tw-space-y-revers=
+e))); }
+  :where(.divide-y > :not(:last-child)) { --tw-divide-y-reverse: 0; border-=
+bottom-style: var(--tw-border-style); border-top-style: var(--tw-border-sty=
+le); border-top-width: calc(1px*var(--tw-divide-y-reverse)); border-bottom-=
+width: calc(1px*calc(1 - var(--tw-divide-y-reverse))); }
+  :where(.divide-\[var\(--color-ghost\)\]\/50 > :not(:last-child)) { border=
+-color: rgba(30, 37, 48, 0.5); }
+  @supports (color:color-mix(in lab, red, red)) {
+  :where(.divide-\[var\(--color-ghost\)\]\/50 > :not(:last-child)) { border=
+-color: color-mix(in oklab,var(--color-ghost)50%,transparent); }
+}
+  .truncate { text-overflow: ellipsis; white-space: nowrap; overflow: hidde=
+n; }
+  .overflow-hidden { overflow: hidden; }
+  .overflow-x-auto { overflow-x: auto; }
+  .rounded { border-radius: 0.25rem; }
+  .rounded-2xl { border-radius: var(--radius-2xl); }
+  .rounded-full { border-radius: 3.40282e+38px; }
+  .rounded-lg { border-radius: var(--radius-lg); }
+  .rounded-md { border-radius: var(--radius-md); }
+  .rounded-xl { border-radius: var(--radius-xl); }
+  .border { border-style: var(--tw-border-style); border-width: 1px; }
+  .border-2 { border-style: var(--tw-border-style); border-width: 2px; }
+  .border-y { border-block-style: var(--tw-border-style); border-block-widt=
+h: 1px; }
+  .border-t { border-top-style: var(--tw-border-style); border-top-width: 1=
+px; }
+  .border-b { border-bottom-style: var(--tw-border-style); border-bottom-wi=
+dth: 1px; }
+  .border-l-2 { border-left-style: var(--tw-border-style); border-left-widt=
+h: 2px; }
+  .border-\[\#FF4D6D\]\/20 { border-color: lab(60.3348 69.0197 23.4985 / 0.=
+2); }
+  .border-\[var\(--color-edge-violet\)\]\/40 { border-color: rgba(124, 110,=
+ 255, 0.4); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-\[var\(--color-edge-violet\)\]\/40 { border-color: color-mix(in o=
+klab,var(--color-edge-violet)40%,transparent); }
+}
+  .border-\[var\(--color-ghost\)\] { border-color: var(--color-ghost); }
+  .border-\[var\(--color-ghost\)\]\/20 { border-color: rgba(30, 37, 48, 0.2=
+); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-\[var\(--color-ghost\)\]\/20 { border-color: color-mix(in oklab,v=
+ar(--color-ghost)20%,transparent); }
+}
+  .border-\[var\(--color-ghost\)\]\/50 { border-color: rgba(30, 37, 48, 0.5=
+); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-\[var\(--color-ghost\)\]\/50 { border-color: color-mix(in oklab,v=
+ar(--color-ghost)50%,transparent); }
+}
+  .border-\[var\(--color-graph-blue\)\] { border-color: var(--color-graph-b=
+lue); }
+  .border-\[var\(--color-graph-blue\)\]\/12 { border-color: rgba(74, 158, 2=
+55, 0.12); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-\[var\(--color-graph-blue\)\]\/12 { border-color: color-mix(in ok=
+lab,var(--color-graph-blue)12%,transparent); }
+}
+  .border-\[var\(--color-graph-blue\)\]\/15 { border-color: rgba(74, 158, 2=
+55, 0.15); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-\[var\(--color-graph-blue\)\]\/15 { border-color: color-mix(in ok=
+lab,var(--color-graph-blue)15%,transparent); }
+}
+  .border-\[var\(--color-graph-blue\)\]\/20 { border-color: rgba(74, 158, 2=
+55, 0.2); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-\[var\(--color-graph-blue\)\]\/20 { border-color: color-mix(in ok=
+lab,var(--color-graph-blue)20%,transparent); }
+}
+  .border-\[var\(--color-graph-blue\)\]\/30 { border-color: rgba(74, 158, 2=
+55, 0.3); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-\[var\(--color-graph-blue\)\]\/30 { border-color: color-mix(in ok=
+lab,var(--color-graph-blue)30%,transparent); }
+}
+  .border-\[var\(--color-graph-blue\)\]\/40 { border-color: rgba(74, 158, 2=
+55, 0.4); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-\[var\(--color-graph-blue\)\]\/40 { border-color: color-mix(in ok=
+lab,var(--color-graph-blue)40%,transparent); }
+}
+  .border-\[var\(--color-graph-blue\)\]\/50 { border-color: rgba(74, 158, 2=
+55, 0.5); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-\[var\(--color-graph-blue\)\]\/50 { border-color: color-mix(in ok=
+lab,var(--color-graph-blue)50%,transparent); }
+}
+  .border-\[var\(--color-graph-blue\)\]\/55 { border-color: rgba(74, 158, 2=
+55, 0.55); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-\[var\(--color-graph-blue\)\]\/55 { border-color: color-mix(in ok=
+lab,var(--color-graph-blue)55%,transparent); }
+}
+  .border-\[var\(--color-pulse-green\)\] { border-color: var(--color-pulse-=
+green); }
+  .border-\[var\(--color-pulse-green\)\]\/20 { border-color: rgba(0, 229, 1=
+60, 0.2); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-\[var\(--color-pulse-green\)\]\/20 { border-color: color-mix(in o=
+klab,var(--color-pulse-green)20%,transparent); }
+}
+  .border-\[var\(--color-pulse-green\)\]\/30 { border-color: rgba(0, 229, 1=
+60, 0.3); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-\[var\(--color-pulse-green\)\]\/30 { border-color: color-mix(in o=
+klab,var(--color-pulse-green)30%,transparent); }
+}
+  .border-\[var\(--color-pulse-green\)\]\/50 { border-color: rgba(0, 229, 1=
+60, 0.5); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-\[var\(--color-pulse-green\)\]\/50 { border-color: color-mix(in o=
+klab,var(--color-pulse-green)50%,transparent); }
+}
+  .border-\[var\(--color-token-amber\)\]\/30 { border-color: rgba(255, 179,=
+ 71, 0.3); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-\[var\(--color-token-amber\)\]\/30 { border-color: color-mix(in o=
+klab,var(--color-token-amber)30%,transparent); }
+}
+  .border-\[var\(--color-void\)\]\/30 { border-color: rgba(8, 11, 15, 0.3);=
+ }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-\[var\(--color-void\)\]\/30 { border-color: color-mix(in oklab,va=
+r(--color-void)30%,transparent); }
+}
+  .border-\[var\(--color-wire\)\] { border-color: var(--color-wire); }
+  .border-current { border-color: currentcolor; }
+  .border-red-500\/30 { border-color: rgba(251, 44, 54, 0.3); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .border-red-500\/30 { border-color: color-mix(in oklab,var(--color-red-50=
+0)30%,transparent); }
+}
+  .border-transparent { border-color: rgba(0, 0, 0, 0); }
+  .border-t-\[var\(--color-void\)\] { border-top-color: var(--color-void); =
+}
+  .border-t-transparent { border-top-color: rgba(0, 0, 0, 0); }
+  .bg-\[\#28CA41\] { background-color: rgb(40, 202, 65); }
+  .bg-\[\#FF4D6D\] { background-color: rgb(255, 77, 109); }
+  .bg-\[\#FF5F57\] { background-color: rgb(255, 95, 87); }
+  .bg-\[\#FFBD2E\] { background-color: rgb(255, 189, 46); }
+  .bg-\[var\(--color-edge-violet\)\] { background-color: var(--color-edge-v=
+iolet); }
+  .bg-\[var\(--color-edge-violet\)\]\/50 { background-color: rgba(124, 110,=
+ 255, 0.5); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-edge-violet\)\]\/50 { background-color: color-mix(in o=
+klab,var(--color-edge-violet)50%,transparent); }
+}
+  .bg-\[var\(--color-ghost\)\] { background-color: var(--color-ghost); }
+  .bg-\[var\(--color-graph-blue\)\] { background-color: var(--color-graph-b=
+lue); }
+  .bg-\[var\(--color-graph-blue\)\]\/3 { background-color: rgba(74, 158, 25=
+5, 0.03); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-graph-blue\)\]\/3 { background-color: color-mix(in okl=
+ab,var(--color-graph-blue)3%,transparent); }
+}
+  .bg-\[var\(--color-graph-blue\)\]\/4 { background-color: rgba(74, 158, 25=
+5, 0.04); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-graph-blue\)\]\/4 { background-color: color-mix(in okl=
+ab,var(--color-graph-blue)4%,transparent); }
+}
+  .bg-\[var\(--color-graph-blue\)\]\/5 { background-color: rgba(74, 158, 25=
+5, 0.05); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-graph-blue\)\]\/5 { background-color: color-mix(in okl=
+ab,var(--color-graph-blue)5%,transparent); }
+}
+  .bg-\[var\(--color-graph-blue\)\]\/10 { background-color: rgba(74, 158, 2=
+55, 0.1); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-graph-blue\)\]\/10 { background-color: color-mix(in ok=
+lab,var(--color-graph-blue)10%,transparent); }
+}
+  .bg-\[var\(--color-graph-blue\)\]\/15 { background-color: rgba(74, 158, 2=
+55, 0.15); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-graph-blue\)\]\/15 { background-color: color-mix(in ok=
+lab,var(--color-graph-blue)15%,transparent); }
+}
+  .bg-\[var\(--color-graph-blue\)\]\/50 { background-color: rgba(74, 158, 2=
+55, 0.5); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-graph-blue\)\]\/50 { background-color: color-mix(in ok=
+lab,var(--color-graph-blue)50%,transparent); }
+}
+  .bg-\[var\(--color-graphite\)\] { background-color: var(--color-graphite)=
+; }
+  .bg-\[var\(--color-pulse-green\)\] { background-color: var(--color-pulse-=
+green); }
+  .bg-\[var\(--color-pulse-green\)\]\/5 { background-color: rgba(0, 229, 16=
+0, 0.05); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-pulse-green\)\]\/5 { background-color: color-mix(in ok=
+lab,var(--color-pulse-green)5%,transparent); }
+}
+  .bg-\[var\(--color-pulse-green\)\]\/10 { background-color: rgba(0, 229, 1=
+60, 0.1); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-pulse-green\)\]\/10 { background-color: color-mix(in o=
+klab,var(--color-pulse-green)10%,transparent); }
+}
+  .bg-\[var\(--color-pulse-green\)\]\/15 { background-color: rgba(0, 229, 1=
+60, 0.15); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-pulse-green\)\]\/15 { background-color: color-mix(in o=
+klab,var(--color-pulse-green)15%,transparent); }
+}
+  .bg-\[var\(--color-slate\)\] { background-color: var(--color-slate); }
+  .bg-\[var\(--color-slate\)\]\/30 { background-color: rgba(22, 27, 34, 0.3=
+); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-slate\)\]\/30 { background-color: color-mix(in oklab,v=
+ar(--color-slate)30%,transparent); }
+}
+  .bg-\[var\(--color-slate\)\]\/40 { background-color: rgba(22, 27, 34, 0.4=
+); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-slate\)\]\/40 { background-color: color-mix(in oklab,v=
+ar(--color-slate)40%,transparent); }
+}
+  .bg-\[var\(--color-slate\)\]\/60 { background-color: rgba(22, 27, 34, 0.6=
+); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-slate\)\]\/60 { background-color: color-mix(in oklab,v=
+ar(--color-slate)60%,transparent); }
+}
+  .bg-\[var\(--color-snow\)\] { background-color: var(--color-snow); }
+  .bg-\[var\(--color-token-amber\)\] { background-color: var(--color-token-=
+amber); }
+  .bg-\[var\(--color-token-amber\)\]\/5 { background-color: rgba(255, 179, =
+71, 0.05); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-token-amber\)\]\/5 { background-color: color-mix(in ok=
+lab,var(--color-token-amber)5%,transparent); }
+}
+  .bg-\[var\(--color-void\)\] { background-color: var(--color-void); }
+  .bg-\[var\(--color-void\)\]\/60 { background-color: rgba(8, 11, 15, 0.6);=
+ }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-void\)\]\/60 { background-color: color-mix(in oklab,va=
+r(--color-void)60%,transparent); }
+}
+  .bg-\[var\(--color-void\)\]\/80 { background-color: rgba(8, 11, 15, 0.8);=
+ }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-void\)\]\/80 { background-color: color-mix(in oklab,va=
+r(--color-void)80%,transparent); }
+}
+  .bg-\[var\(--color-void\)\]\/92 { background-color: rgba(8, 11, 15, 0.92)=
+; }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-void\)\]\/92 { background-color: color-mix(in oklab,va=
+r(--color-void)92%,transparent); }
+}
+  .bg-\[var\(--color-void\)\]\/95 { background-color: rgba(8, 11, 15, 0.95)=
+; }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-\[var\(--color-void\)\]\/95 { background-color: color-mix(in oklab,va=
+r(--color-void)95%,transparent); }
+}
+  .bg-black\/60 { background-color: rgba(0, 0, 0, 0.6); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-black\/60 { background-color: color-mix(in oklab,var(--color-black)60=
+%,transparent); }
+}
+  .bg-red-500\/10 { background-color: rgba(251, 44, 54, 0.1); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .bg-red-500\/10 { background-color: color-mix(in oklab,var(--color-red-50=
+0)10%,transparent); }
+}
+  .bg-gradient-to-b { --tw-gradient-position: to bottom in oklab; backgroun=
+d-image: linear-gradient(var(--tw-gradient-stops)); }
+  .bg-gradient-to-r { --tw-gradient-position: to right in oklab; background=
+-image: linear-gradient(var(--tw-gradient-stops)); }
+  .bg-gradient-to-t { --tw-gradient-position: to top in oklab; background-i=
+mage: linear-gradient(var(--tw-gradient-stops)); }
+  .from-\[\#0a1628\] { --tw-gradient-from: #0a1628; --tw-gradient-stops: va=
+r(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-fro=
+m)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-t=
+o-position)); }
+  .from-\[\#FF4D6D\] { --tw-gradient-from: #ff4d6d; --tw-gradient-stops: va=
+r(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-fro=
+m)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-t=
+o-position)); }
+  .from-\[var\(--color-ghost\)\] { --tw-gradient-from: var(--color-ghost); =
+--tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradient-position=
+),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient=
+-to)var(--tw-gradient-to-position)); }
+  .from-\[var\(--color-graph-blue\)\] { --tw-gradient-from: var(--color-gra=
+ph-blue); --tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradien=
+t-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--t=
+w-gradient-to)var(--tw-gradient-to-position)); }
+  .from-\[var\(--color-graphite\)\] { --tw-gradient-from: var(--color-graph=
+ite); --tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradient-po=
+sition),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gr=
+adient-to)var(--tw-gradient-to-position)); }
+  .from-\[var\(--color-void\)\] { --tw-gradient-from: var(--color-void); --=
+tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradient-position),=
+var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-t=
+o)var(--tw-gradient-to-position)); }
+  .from-transparent { --tw-gradient-from: transparent; --tw-gradient-stops:=
+ var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-=
+from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradien=
+t-to-position)); }
+  .via-\[\#0A1628\]\/40 { --tw-gradient-via: #0a162866; --tw-gradient-via-s=
+tops: var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-=
+from-position),var(--tw-gradient-via)var(--tw-gradient-via-position),var(--=
+tw-gradient-to)var(--tw-gradient-to-position); --tw-gradient-stops: var(--t=
+w-gradient-via-stops); }
+  @supports (color:lab(0% 0 0)) {
+  .via-\[\#0A1628\]\/40 { --tw-gradient-via: lab(6.96745% .04749 -14.1035/.=
+4); }
+}
+  .to-\[\#FFB347\] { --tw-gradient-to: #ffb347; --tw-gradient-stops: var(--=
+tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)va=
+r(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-po=
+sition)); }
+  .to-\[var\(--color-pulse-green\)\] { --tw-gradient-to: var(--color-pulse-=
+green); --tw-gradient-stops: var(--tw-gradient-via-stops,var(--tw-gradient-=
+position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-=
+gradient-to)var(--tw-gradient-to-position)); }
+  .to-transparent { --tw-gradient-to: transparent; --tw-gradient-stops: var=
+(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from=
+)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to=
+-position)); }
+  .p-1 { padding: calc(var(--spacing)*1); }
+  .p-3 { padding: calc(var(--spacing)*3); }
+  .p-4 { padding: calc(var(--spacing)*4); }
+  .p-5 { padding: calc(var(--spacing)*5); }
+  .p-6 { padding: calc(var(--spacing)*6); }
+  .p-8 { padding: calc(var(--spacing)*8); }
+  .px-1 { padding-inline: calc(var(--spacing)*1); }
+  .px-1\.5 { padding-inline: calc(var(--spacing)*1.5); }
+  .px-2 { padding-inline: calc(var(--spacing)*2); }
+  .px-2\.5 { padding-inline: calc(var(--spacing)*2.5); }
+  .px-3 { padding-inline: calc(var(--spacing)*3); }
+  .px-4 { padding-inline: calc(var(--spacing)*4); }
+  .px-5 { padding-inline: calc(var(--spacing)*5); }
+  .px-6 { padding-inline: calc(var(--spacing)*6); }
+  .px-8 { padding-inline: calc(var(--spacing)*8); }
+  .py-0\.5 { padding-block: calc(var(--spacing)*.5); }
+  .py-1 { padding-block: calc(var(--spacing)*1); }
+  .py-1\.5 { padding-block: calc(var(--spacing)*1.5); }
+  .py-2 { padding-block: calc(var(--spacing)*2); }
+  .py-2\.5 { padding-block: calc(var(--spacing)*2.5); }
+  .py-3 { padding-block: calc(var(--spacing)*3); }
+  .py-3\.5 { padding-block: calc(var(--spacing)*3.5); }
+  .py-4 { padding-block: calc(var(--spacing)*4); }
+  .py-5 { padding-block: calc(var(--spacing)*5); }
+  .py-8 { padding-block: calc(var(--spacing)*8); }
+  .py-12 { padding-block: calc(var(--spacing)*12); }
+  .py-16 { padding-block: calc(var(--spacing)*16); }
+  .py-24 { padding-block: calc(var(--spacing)*24); }
+  .py-32 { padding-block: calc(var(--spacing)*32); }
+  .pt-0\.5 { padding-top: calc(var(--spacing)*.5); }
+  .pt-3 { padding-top: calc(var(--spacing)*3); }
+  .pt-4 { padding-top: calc(var(--spacing)*4); }
+  .pt-6 { padding-top: calc(var(--spacing)*6); }
+  .pt-8 { padding-top: calc(var(--spacing)*8); }
+  .pt-24 { padding-top: calc(var(--spacing)*24); }
+  .pr-3 { padding-right: calc(var(--spacing)*3); }
+  .pb-1 { padding-bottom: calc(var(--spacing)*1); }
+  .pb-4 { padding-bottom: calc(var(--spacing)*4); }
+  .pb-5 { padding-bottom: calc(var(--spacing)*5); }
+  .pb-8 { padding-bottom: calc(var(--spacing)*8); }
+  .pb-10 { padding-bottom: calc(var(--spacing)*10); }
+  .pb-16 { padding-bottom: calc(var(--spacing)*16); }
+  .pl-2 { padding-left: calc(var(--spacing)*2); }
+  .pl-8 { padding-left: calc(var(--spacing)*8); }
+  .text-center { text-align: center; }
+  .text-left { text-align: left; }
+  .align-top { vertical-align: top; }
+  .font-mono { font-family: var(--font-geist-mono); }
+  .text-2xl { font-size: var(--text-2xl); line-height: var(--tw-leading,var=
+(--text-2xl--line-height)); }
+  .text-3xl { font-size: var(--text-3xl); line-height: var(--tw-leading,var=
+(--text-3xl--line-height)); }
+  .text-4xl { font-size: var(--text-4xl); line-height: var(--tw-leading,var=
+(--text-4xl--line-height)); }
+  .text-5xl { font-size: var(--text-5xl); line-height: var(--tw-leading,var=
+(--text-5xl--line-height)); }
+  .text-base { font-size: var(--text-base); line-height: var(--tw-leading,v=
+ar(--text-base--line-height)); }
+  .text-lg { font-size: var(--text-lg); line-height: var(--tw-leading,var(-=
+-text-lg--line-height)); }
+  .text-sm { font-size: var(--text-sm); line-height: var(--tw-leading,var(-=
+-text-sm--line-height)); }
+  .text-xl { font-size: var(--text-xl); line-height: var(--tw-leading,var(-=
+-text-xl--line-height)); }
+  .text-xs { font-size: var(--text-xs); line-height: var(--tw-leading,var(-=
+-text-xs--line-height)); }
+  .text-\[9px\] { font-size: 9px; }
+  .text-\[10px\] { font-size: 10px; }
+  .text-\[11px\] { font-size: 11px; }
+  .leading-5 { --tw-leading: calc(var(--spacing)*5); line-height: calc(var(=
+--spacing)*5); }
+  .leading-\[1\.05\] { --tw-leading: 1.05; line-height: 1.05; }
+  .leading-relaxed { --tw-leading: var(--leading-relaxed); line-height: var=
+(--leading-relaxed); }
+  .leading-tight { --tw-leading: var(--leading-tight); line-height: var(--l=
+eading-tight); }
+  .font-light { --tw-font-weight: var(--font-weight-light); font-weight: va=
+r(--font-weight-light); }
+  .font-medium { --tw-font-weight: var(--font-weight-medium); font-weight: =
+var(--font-weight-medium); }
+  .tracking-\[0\.2em\] { --tw-tracking: .2em; letter-spacing: 0.2em; }
+  .tracking-\[0\.15em\] { --tw-tracking: .15em; letter-spacing: 0.15em; }
+  .tracking-tight { --tw-tracking: var(--tracking-tight); letter-spacing: v=
+ar(--tracking-tight); }
+  .tracking-wide { --tw-tracking: var(--tracking-wide); letter-spacing: var=
+(--tracking-wide); }
+  .tracking-wider { --tw-tracking: var(--tracking-wider); letter-spacing: v=
+ar(--tracking-wider); }
+  .tracking-widest { --tw-tracking: var(--tracking-widest); letter-spacing:=
+ var(--tracking-widest); }
+  .whitespace-nowrap { white-space: nowrap; }
+  .whitespace-pre { white-space: pre; }
+  .text-\[\#FF4D6D\] { color: rgb(255, 77, 109); }
+  .text-\[var\(--color-ash\)\] { color: var(--color-ash); }
+  .text-\[var\(--color-edge-violet\)\] { color: var(--color-edge-violet); }
+  .text-\[var\(--color-edge-violet\)\]\/40 { color: rgba(124, 110, 255, 0.4=
+); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .text-\[var\(--color-edge-violet\)\]\/40 { color: color-mix(in oklab,var(=
+--color-edge-violet)40%,transparent); }
+}
+  .text-\[var\(--color-fog\)\] { color: var(--color-fog); }
+  .text-\[var\(--color-fog\)\]\/50 { color: rgba(74, 85, 104, 0.5); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .text-\[var\(--color-fog\)\]\/50 { color: color-mix(in oklab,var(--color-=
+fog)50%,transparent); }
+}
+  .text-\[var\(--color-ghost\)\] { color: var(--color-ghost); }
+  .text-\[var\(--color-graph-blue\)\] { color: var(--color-graph-blue); }
+  .text-\[var\(--color-graph-blue\)\]\/40 { color: rgba(74, 158, 255, 0.4);=
+ }
+  @supports (color:color-mix(in lab, red, red)) {
+  .text-\[var\(--color-graph-blue\)\]\/40 { color: color-mix(in oklab,var(-=
+-color-graph-blue)40%,transparent); }
+}
+  .text-\[var\(--color-pulse-green\)\] { color: var(--color-pulse-green); }
+  .text-\[var\(--color-snow\)\] { color: var(--color-snow); }
+  .text-\[var\(--color-snow\)\]\/20 { color: rgba(240, 244, 248, 0.2); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .text-\[var\(--color-snow\)\]\/20 { color: color-mix(in oklab,var(--color=
+-snow)20%,transparent); }
+}
+  .text-\[var\(--color-token-amber\)\] { color: var(--color-token-amber); }
+  .text-\[var\(--color-void\)\] { color: var(--color-void); }
+  .text-red-400 { color: var(--color-red-400); }
+  .text-white { color: var(--color-white); }
+  .uppercase { text-transform: uppercase; }
+  .italic { font-style: italic; }
+  .underline { text-decoration-line: underline; }
+  .decoration-\[var\(--color-ghost\)\] { text-decoration-color: var(--color=
+-ghost); }
+  .underline-offset-2 { text-underline-offset: 2px; }
+  .antialiased { -webkit-font-smoothing: antialiased; }
+  .opacity-10 { opacity: 0.1; }
+  .opacity-20 { opacity: 0.2; }
+  .opacity-60 { opacity: 0.6; }
+  .opacity-70 { opacity: 0.7; }
+  .shadow-2xl { --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color,#00000=
+040); box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--=
+tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow); }
+  .shadow-\[0_0_30px_color-mix\(in_srgb\,var\(--color-graph-blue\)_10\%\,tr=
+ansparent\)\] { --tw-shadow: 0 0 30px var(--tw-shadow-color,#4a9eff1a); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .shadow-\[0_0_30px_color-mix\(in_srgb\,var\(--color-graph-blue\)_10\%\,tr=
+ansparent\)\] { --tw-shadow: 0 0 30px var(--tw-shadow-color,color-mix(in sr=
+gb,var(--color-graph-blue)10%,transparent)); }
+}
+  .shadow-\[0_0_30px_color-mix\(in_srgb\,var\(--color-graph-blue\)_10\%\,tr=
+ansparent\)\] { box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shad=
+ow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow); }
+  .shadow-\[0_0_30px_rgba\(74\,158\,255\,0\.08\)\] { --tw-shadow: 0 0 30px =
+var(--tw-shadow-color,#4a9eff14); box-shadow: var(--tw-inset-shadow),var(--=
+tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),va=
+r(--tw-shadow); }
+  .shadow-\[0_0_32px_rgba\(74\,158\,255\,0\.12\)\] { --tw-shadow: 0 0 32px =
+var(--tw-shadow-color,#4a9eff1f); box-shadow: var(--tw-inset-shadow),var(--=
+tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),va=
+r(--tw-shadow); }
+  .shadow-lg { --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color,#0000001=
+a),0 4px 6px -4px var(--tw-shadow-color,#0000001a); box-shadow: var(--tw-in=
+set-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--=
+tw-ring-shadow),var(--tw-shadow); }
+  .ring { --tw-ring-shadow: var(--tw-ring-inset,)0 0 0 calc(1px + var(--tw-=
+ring-offset-width))var(--tw-ring-color,currentcolor); box-shadow: var(--tw-=
+inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(=
+--tw-ring-shadow),var(--tw-shadow); }
+  .shadow-black\/20 { --tw-shadow-color: #0003; }
+  @supports (color:color-mix(in lab, red, red)) {
+  .shadow-black\/20 { --tw-shadow-color: color-mix(in oklab,color-mix(in ok=
+lab,var(--color-black)20%,transparent)var(--tw-shadow-alpha),transparent); =
+}
+}
+  .shadow-black\/40 { --tw-shadow-color: #0006; }
+  @supports (color:color-mix(in lab, red, red)) {
+  .shadow-black\/40 { --tw-shadow-color: color-mix(in oklab,color-mix(in ok=
+lab,var(--color-black)40%,transparent)var(--tw-shadow-alpha),transparent); =
+}
+}
+  .blur-3xl { --tw-blur: blur(var(--blur-3xl)); filter: var(--tw-blur,)var(=
+--tw-brightness,)var(--tw-contrast,)var(--tw-grayscale,)var(--tw-hue-rotate=
+,)var(--tw-invert,)var(--tw-saturate,)var(--tw-sepia,)var(--tw-drop-shadow,=
+); }
+  .filter { filter: var(--tw-blur,)var(--tw-brightness,)var(--tw-contrast,)=
+var(--tw-grayscale,)var(--tw-hue-rotate,)var(--tw-invert,)var(--tw-saturate=
+,)var(--tw-sepia,)var(--tw-drop-shadow,); }
+  .backdrop-blur-md { --tw-backdrop-blur: blur(var(--blur-md)); backdrop-fi=
+lter: var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdr=
+op-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var=
+(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturat=
+e,)var(--tw-backdrop-sepia,); }
+  .backdrop-blur-sm { --tw-backdrop-blur: blur(var(--blur-sm)); backdrop-fi=
+lter: var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdr=
+op-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var=
+(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturat=
+e,)var(--tw-backdrop-sepia,); }
+  .backdrop-blur-xl { --tw-backdrop-blur: blur(var(--blur-xl)); backdrop-fi=
+lter: var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdr=
+op-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var=
+(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturat=
+e,)var(--tw-backdrop-sepia,); }
+  .transition { transition-property: color, background-color, border-color,=
+ outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --=
+tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translat=
+e, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display=
+, content-visibility, overlay, pointer-events; transition-timing-function: =
+var(--tw-ease,var(--default-transition-timing-function)); transition-durati=
+on: var(--tw-duration,var(--default-transition-duration)); }
+  .transition-all { transition-property: all; transition-timing-function: v=
+ar(--tw-ease,var(--default-transition-timing-function)); transition-duratio=
+n: var(--tw-duration,var(--default-transition-duration)); }
+  .transition-colors { transition-property: color, background-color, border=
+-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-f=
+rom, --tw-gradient-via, --tw-gradient-to; transition-timing-function: var(-=
+-tw-ease,var(--default-transition-timing-function)); transition-duration: v=
+ar(--tw-duration,var(--default-transition-duration)); }
+  .duration-300 { --tw-duration: .3s; transition-duration: 0.3s; }
+  .select-none { user-select: none; }
+  .placeholder\:text-\[var\(--color-fog\)\]::placeholder { color: var(--col=
+or-fog); }
+  .last\:border-0:last-child { border-style: var(--tw-border-style); border=
+-width: 0px; }
+  @media (hover: hover) {
+  .hover\:border-\[var\(--color-wire\)\]:hover { border-color: var(--color-=
+wire); }
+  .hover\:bg-\[\#6AB2FF\]:hover { background-color: rgb(106, 178, 255); }
+  .hover\:bg-\[var\(--color-ghost\)\]:hover { background-color: var(--color=
+-ghost); }
+  .hover\:bg-\[var\(--color-graph-blue\)\]\/90:hover { background-color: rg=
+ba(74, 158, 255, 0.9); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .hover\:bg-\[var\(--color-graph-blue\)\]\/90:hover { background-color: co=
+lor-mix(in oklab,var(--color-graph-blue)90%,transparent); }
+}
+  .hover\:bg-\[var\(--color-slate\)\]\/40:hover { background-color: rgba(22=
+, 27, 34, 0.4); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .hover\:bg-\[var\(--color-slate\)\]\/40:hover { background-color: color-m=
+ix(in oklab,var(--color-slate)40%,transparent); }
+}
+  .hover\:bg-\[var\(--color-slate\)\]\/50:hover { background-color: rgba(22=
+, 27, 34, 0.5); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .hover\:bg-\[var\(--color-slate\)\]\/50:hover { background-color: color-m=
+ix(in oklab,var(--color-slate)50%,transparent); }
+}
+  .hover\:bg-\[var\(--color-wire\)\]:hover { background-color: var(--color-=
+wire); }
+  .hover\:bg-red-400\/10:hover { background-color: rgba(255, 101, 104, 0.1)=
+; }
+  @supports (color:color-mix(in lab, red, red)) {
+  .hover\:bg-red-400\/10:hover { background-color: color-mix(in oklab,var(-=
+-color-red-400)10%,transparent); }
+}
+  .hover\:bg-white\/5:hover { background-color: rgba(255, 255, 255, 0.05); =
+}
+  @supports (color:color-mix(in lab, red, red)) {
+  .hover\:bg-white\/5:hover { background-color: color-mix(in oklab,var(--co=
+lor-white)5%,transparent); }
+}
+  .hover\:text-\[\#6AB2FF\]:hover { color: rgb(106, 178, 255); }
+  .hover\:text-\[var\(--color-ash\)\]:hover { color: var(--color-ash); }
+  .hover\:text-\[var\(--color-snow\)\]:hover { color: var(--color-snow); }
+  .hover\:text-red-400:hover { color: var(--color-red-400); }
+  .hover\:text-white:hover { color: var(--color-white); }
+  .hover\:underline:hover { text-decoration-line: underline; }
+}
+  .focus\:border-\[var\(--color-graph-blue\)\]:focus { border-color: var(--=
+color-graph-blue); }
+  .focus\:border-\[var\(--color-graph-blue\)\]\/50:focus { border-color: rg=
+ba(74, 158, 255, 0.5); }
+  @supports (color:color-mix(in lab, red, red)) {
+  .focus\:border-\[var\(--color-graph-blue\)\]\/50:focus { border-color: co=
+lor-mix(in oklab,var(--color-graph-blue)50%,transparent); }
+}
+  .focus\:outline-none:focus { --tw-outline-style: none; outline-style: non=
+e; }
+  .disabled\:opacity-50:disabled { opacity: 0.5; }
+  @media (min-width: 40rem) {
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+}
+  @media (min-width: 48rem) {
+  .md\:absolute { position: absolute; }
+  .md\:inset-0 { inset: calc(var(--spacing)*0); }
+  .md\:left-1\/2 { left: 50%; }
+  .md\:m-0 { margin: calc(var(--spacing)*0); }
+  .md\:block { display: block; }
+  .md\:flex { display: flex; }
+  .md\:hidden { display: none; }
+  .md\:inline { display: inline; }
+  .md\:inline-flex { display: inline-flex; }
+  .md\:h-5 { height: calc(var(--spacing)*5); }
+  .md\:h-auto { height: auto; }
+  .md\:min-h-screen { min-height: 100vh; }
+  .md\:max-w-3xl { max-width: var(--container-3xl); }
+  .md\:max-w-md { max-width: var(--container-md); }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+  .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0px, 1fr)); }
+  .md\:grid-cols-\[280px_1fr_200px\] { grid-template-columns: 280px 1fr 200=
+px; }
+  .md\:flex-row { flex-direction: row; }
+  .md\:items-center { align-items: center; }
+  .md\:items-end { align-items: flex-end; }
+  .md\:justify-start { justify-content: flex-start; }
+  .md\:rounded-none { border-radius: 0px; }
+  .md\:border-0 { border-style: var(--tw-border-style); border-width: 0px; =
+}
+  .md\:pb-24 { padding-bottom: calc(var(--spacing)*24); }
+  .md\:text-4xl { font-size: var(--text-4xl); line-height: var(--tw-leading=
+,var(--text-4xl--line-height)); }
+  .md\:text-5xl { font-size: var(--text-5xl); line-height: var(--tw-leading=
+,var(--text-5xl--line-height)); }
+  .md\:text-6xl { font-size: var(--text-6xl); line-height: var(--tw-leading=
+,var(--text-6xl--line-height)); }
+  .md\:text-lg { font-size: var(--text-lg); line-height: var(--tw-leading,v=
+ar(--text-lg--line-height)); }
+  .md\:text-xl { font-size: var(--text-xl); line-height: var(--tw-leading,v=
+ar(--text-xl--line-height)); }
+}
+  @media (min-width: 64rem) {
+  .lg\:block { display: block; }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0px, 1fr)); }
+  .lg\:text-7xl { font-size: var(--text-7xl); line-height: var(--tw-leading=
+,var(--text-7xl--line-height)); }
+}
+  @media (min-width: 80rem) {
+  .xl\:w-64 { width: calc(var(--spacing)*64); }
+  .xl\:gap-16 { gap: calc(var(--spacing)*16); }
+}
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body { background: var(--color-void); color: var(--color-snow); font-family=
+: var(--font-sans),sans-serif; -webkit-font-smoothing: antialiased; overflo=
+w-x: hidden; }
+
+::selection { background: rgba(74, 158, 255, 0.3); }
+
+@supports (color:color-mix(in lab, red, red)) {
+  ::selection { background: color-mix(in srgb,var(--color-graph-blue)30%,tr=
+ansparent); }
+}
+
+::selection { color: var(--color-snow); }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+
+::-webkit-scrollbar-track { background: var(--color-graphite); }
+
+::-webkit-scrollbar-thumb { background: var(--color-wire); border-radius: 3=
+px; }
+
+::-webkit-scrollbar-thumb:hover { background: var(--color-ash); }
+
+.gradient-text { -webkit-text-fill-color: transparent; background: linear-g=
+radient(135deg, rgb(74, 158, 255) 0%, rgb(124, 110, 255) 100%) text; }
+
+.glow-blue { box-shadow: rgba(74, 158, 255, 0.3) 0px 0px 20px; }
+
+@supports (color:color-mix(in lab, red, red)) {
+  .glow-blue { box-shadow: 0 0 20px color-mix(in srgb,var(--color-graph-blu=
+e)30%,transparent); }
+}
+
+.glow-violet { box-shadow: rgba(124, 110, 255, 0.3) 0px 0px 20px; }
+
+@supports (color:color-mix(in lab, red, red)) {
+  .glow-violet { box-shadow: 0 0 20px color-mix(in srgb,var(--color-edge-vi=
+olet)30%,transparent); }
+}
+
+@keyframes border-pulse {=20
+  0%, 100% { border-color: color-mix(in srgb,var(--color-graph-blue)20%,tra=
+nsparent); }
+  50% { border-color: color-mix(in srgb,var(--color-graph-blue)60%,transpar=
+ent); }
+}
+
+.pulse-border { animation: 4s ease-in-out 0s infinite normal none running b=
+order-pulse; }
+
+.grid-bg { background-image: linear-gradient(var(--color-ghost)1px,transpar=
+ent 1px),linear-gradient(90deg,var(--color-ghost)1px,transparent 1px); back=
+ground-size: 40px 40px; }
+
+.noise::after { content: ""; pointer-events: none; z-index: 1; background-i=
+mage: url("data:image/svg+xml,%3Csvg viewBox=3D'0 0 256 256' xmlns=3D'http:=
+//www.w3.org/2000/svg'%3E%3Cfilter id=3D'noise'%3E%3CfeTurbulence type=3D'f=
+ractalNoise' baseFrequency=3D'0.9' numOctaves=3D'4' stitchTiles=3D'stitch'/=
+%3E%3C/filter%3E%3Crect width=3D'100%25' height=3D'100%25' filter=3D'url(%2=
+3noise)' opacity=3D'0.03'/%3E%3C/svg%3E"); position: absolute; inset: 0px; =
+}
+
+@property --tw-translate-x { syntax: "*"; inherits: false; initial-value: 0=
+; }
+
+@property --tw-translate-y { syntax: "*"; inherits: false; initial-value: 0=
+; }
+
+@property --tw-translate-z { syntax: "*"; inherits: false; initial-value: 0=
+; }
+
+@property --tw-scale-x { syntax: "*"; inherits: false; initial-value: 1; }
+
+@property --tw-scale-y { syntax: "*"; inherits: false; initial-value: 1; }
+
+@property --tw-scale-z { syntax: "*"; inherits: false; initial-value: 1; }
+
+@property --tw-rotate-x { syntax: "*"; inherits: false; }
+
+@property --tw-rotate-y { syntax: "*"; inherits: false; }
+
+@property --tw-rotate-z { syntax: "*"; inherits: false; }
+
+@property --tw-skew-x { syntax: "*"; inherits: false; }
+
+@property --tw-skew-y { syntax: "*"; inherits: false; }
+
+@property --tw-space-y-reverse { syntax: "*"; inherits: false; initial-valu=
+e: 0; }
+
+@property --tw-divide-y-reverse { syntax: "*"; inherits: false; initial-val=
+ue: 0; }
+
+@property --tw-border-style { syntax: "*"; inherits: false; initial-value: =
+solid; }
+
+@property --tw-gradient-position { syntax: "*"; inherits: false; }
+
+@property --tw-gradient-from { syntax: "<color>"; inherits: false; initial-=
+value: #0000; }
+
+@property --tw-gradient-via { syntax: "<color>"; inherits: false; initial-v=
+alue: #0000; }
+
+@property --tw-gradient-to { syntax: "<color>"; inherits: false; initial-va=
+lue: #0000; }
+
+@property --tw-gradient-stops { syntax: "*"; inherits: false; }
+
+@property --tw-gradient-via-stops { syntax: "*"; inherits: false; }
+
+@property --tw-gradient-from-position { syntax: "<length-percentage>"; inhe=
+rits: false; initial-value: 0%; }
+
+@property --tw-gradient-via-position { syntax: "<length-percentage>"; inher=
+its: false; initial-value: 50%; }
+
+@property --tw-gradient-to-position { syntax: "<length-percentage>"; inheri=
+ts: false; initial-value: 100%; }
+
+@property --tw-leading { syntax: "*"; inherits: false; }
+
+@property --tw-font-weight { syntax: "*"; inherits: false; }
+
+@property --tw-tracking { syntax: "*"; inherits: false; }
+
+@property --tw-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0=
+000; }
+
+@property --tw-shadow-color { syntax: "*"; inherits: false; }
+
+@property --tw-shadow-alpha { syntax: "<percentage>"; inherits: false; init=
+ial-value: 100%; }
+
+@property --tw-inset-shadow { syntax: "*"; inherits: false; initial-value: =
+0 0 #0000; }
+
+@property --tw-inset-shadow-color { syntax: "*"; inherits: false; }
+
+@property --tw-inset-shadow-alpha { syntax: "<percentage>"; inherits: false=
+; initial-value: 100%; }
+
+@property --tw-ring-color { syntax: "*"; inherits: false; }
+
+@property --tw-ring-shadow { syntax: "*"; inherits: false; initial-value: 0=
+ 0 #0000; }
+
+@property --tw-inset-ring-color { syntax: "*"; inherits: false; }
+
+@property --tw-inset-ring-shadow { syntax: "*"; inherits: false; initial-va=
+lue: 0 0 #0000; }
+
+@property --tw-ring-inset { syntax: "*"; inherits: false; }
+
+@property --tw-ring-offset-width { syntax: "<length>"; inherits: false; ini=
+tial-value: 0; }
+
+@property --tw-ring-offset-color { syntax: "*"; inherits: false; initial-va=
+lue: #fff; }
+
+@property --tw-ring-offset-shadow { syntax: "*"; inherits: false; initial-v=
+alue: 0 0 #0000; }
+
+@property --tw-blur { syntax: "*"; inherits: false; }
+
+@property --tw-brightness { syntax: "*"; inherits: false; }
+
+@property --tw-contrast { syntax: "*"; inherits: false; }
+
+@property --tw-grayscale { syntax: "*"; inherits: false; }
+
+@property --tw-hue-rotate { syntax: "*"; inherits: false; }
+
+@property --tw-invert { syntax: "*"; inherits: false; }
+
+@property --tw-opacity { syntax: "*"; inherits: false; }
+
+@property --tw-saturate { syntax: "*"; inherits: false; }
+
+@property --tw-sepia { syntax: "*"; inherits: false; }
+
+@property --tw-drop-shadow { syntax: "*"; inherits: false; }
+
+@property --tw-drop-shadow-color { syntax: "*"; inherits: false; }
+
+@property --tw-drop-shadow-alpha { syntax: "<percentage>"; inherits: false;=
+ initial-value: 100%; }
+
+@property --tw-drop-shadow-size { syntax: "*"; inherits: false; }
+
+@property --tw-backdrop-blur { syntax: "*"; inherits: false; }
+
+@property --tw-backdrop-brightness { syntax: "*"; inherits: false; }
+
+@property --tw-backdrop-contrast { syntax: "*"; inherits: false; }
+
+@property --tw-backdrop-grayscale { syntax: "*"; inherits: false; }
+
+@property --tw-backdrop-hue-rotate { syntax: "*"; inherits: false; }
+
+@property --tw-backdrop-invert { syntax: "*"; inherits: false; }
+
+@property --tw-backdrop-opacity { syntax: "*"; inherits: false; }
+
+@property --tw-backdrop-saturate { syntax: "*"; inherits: false; }
+
+@property --tw-backdrop-sepia { syntax: "*"; inherits: false; }
+
+@property --tw-duration { syntax: "*"; inherits: false; }
+
+@keyframes spin {=20
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {=20
+  50% { opacity: 0.5; }
+}
+------MultipartBoundary--d31sc62MBw8hSbngBCajFzu0ntDiynsr61a5m1RTPL----
+Content-Type: text/css
+Content-Transfer-Encoding: quoted-printable
+Content-Location: cid:css-25f47b9e-d80a-427f-8baf-0a0fb7f511e3@mhtml.blink
+
+@charset "utf-8";
+
+@keyframes scroll-up {=20
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-50%); }
+}
+
+.capsule-scroll { animation: 8s linear 0s infinite normal none running scro=
+ll-up; }
+------MultipartBoundary--d31sc62MBw8hSbngBCajFzu0ntDiynsr61a5m1RTPL----
+Content-Type: text/css
+Content-Transfer-Encoding: quoted-printable
+Content-Location: cid:css-0bd8908a-3e78-4b7d-86e4-3c567cbad617@mhtml.blink
+
+@charset "utf-8";
+
+@font-face { font-family: FigtreeVF; src: url("chrome-extension://majdfhpai=
+honcoakbjgbdhglocklcgno/fonts/FigtreeVF.woff2") format("woff2-variations");=
+ font-weight: 100 1000; font-display: swap; }
+------MultipartBoundary--d31sc62MBw8hSbngBCajFzu0ntDiynsr61a5m1RTPL----
+Content-Type: text/css
+Content-Transfer-Encoding: quoted-printable
+Content-Location: cid:css-75882e48-6bb5-4775-a5ad-c4e4c31101cb@mhtml.blink
+
+@charset "utf-8";
+
+body { transition: opacity 0.2s ease-in; }
+
+body[unresolved] { opacity: 0; display: block; overflow: hidden; position: =
+relative; }
+------MultipartBoundary--d31sc62MBw8hSbngBCajFzu0ntDiynsr61a5m1RTPL------
