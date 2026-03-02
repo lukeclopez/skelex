@@ -9,20 +9,22 @@ A high-performance Elixir dependency graph analyzer built in Rust. Uses tree-sit
 - **Full-Text Search**: FTS5-powered search with centrality ranking
 - **Visualization**: Graphviz SVG export with module clustering
 - **Dependency Tracking**: Find callers and callees at any depth
+- **MCP Server**: AI agent integration via Model Context Protocol
 
 ## Installation
 
 ### Prerequisites
 
 - **Rust** (1.70+): Install via [rustup](https://rustup.rs/)
-- **Graphviz** (optional, for SVG output): 
+- **Graphviz** (optional, for SVG output):
+
   ```bash
   # macOS
   brew install graphviz
-  
+
   # Ubuntu/Debian
   sudo apt install graphviz
-  
+
   # Arch Linux
   sudo pacman -S graphviz
   ```
@@ -124,6 +126,7 @@ skelex stats skelex.db
 ```
 
 Output:
+
 ```
 === Skelex Statistics ===
 
@@ -142,27 +145,27 @@ Top modules by connections:
 
 ### Nodes
 
-| Field      | Description                           |
-|------------|---------------------------------------|
-| id         | Unique identifier                     |
-| node_type  | module, function, struct, protocol    |
-| module     | Module name (e.g., MyApp.Accounts)    |
-| function   | Function name (for function nodes)    |
-| arity      | Function arity                        |
-| file_path  | Source file path                      |
-| line       | Line number in source                 |
-| is_private | Whether function is private (defp)    |
+| Field      | Description                        |
+| ---------- | ---------------------------------- |
+| id         | Unique identifier                  |
+| node_type  | module, function, struct, protocol |
+| module     | Module name (e.g., MyApp.Accounts) |
+| function   | Function name (for function nodes) |
+| arity      | Function arity                     |
+| file_path  | Source file path                   |
+| line       | Line number in source              |
+| is_private | Whether function is private (defp) |
 
 ### Edges
 
-| Type      | Description                                |
-|-----------|--------------------------------------------|
-| call      | Function calls another function            |
-| use       | Module uses another module                 |
-| import    | Module imports another module              |
-| alias     | Module aliases another module              |
-| implement | Protocol implementation                    |
-| contains  | Module contains a function                 |
+| Type      | Description                     |
+| --------- | ------------------------------- |
+| call      | Function calls another function |
+| use       | Module uses another module      |
+| import    | Module imports another module   |
+| alias     | Module aliases another module   |
+| implement | Protocol implementation         |
+| contains  | Module contains a function      |
 
 ## Search Syntax
 
@@ -193,6 +196,7 @@ skelex query "function:handle_*"
 ### SVG (Default)
 
 Colored graph with:
+
 - **Blue boxes**: Modules
 - **Green ellipses**: Public functions
 - **Gray ellipses**: Private functions
@@ -239,12 +243,103 @@ Machine-readable format for custom visualization tools:
 
 ## Performance
 
-| Component   | Target         | Notes                      |
-|-------------|----------------|----------------------------|
-| Parsing     | 5k files/sec   | Parallel with Rayon        |
-| Graph build | 100k edges/sec | Bulk SQLite inserts        |
-| Query       | <100ms P95     | FTS5 + centrality index    |
-| Viz export  | 10k nodes <5s  | Graphviz hierarchical      |
+| Component   | Target         | Notes                   |
+| ----------- | -------------- | ----------------------- |
+| Parsing     | 5k files/sec   | Parallel with Rayon     |
+| Graph build | 100k edges/sec | Bulk SQLite inserts     |
+| Query       | <100ms P95     | FTS5 + centrality index |
+| Viz export  | 10k nodes <5s  | Graphviz hierarchical   |
+
+## MCP Server (AI Agent Integration)
+
+Skelex includes an MCP (Model Context Protocol) server that allows AI coding agents like Claude Code, Cursor, Windsurf, and others to efficiently explore your Elixir codebase.
+
+### Starting the MCP Server
+
+```bash
+# Start in stdio mode (for direct agent integration)
+skelex mcp --stdio
+
+# With custom database
+skelex mcp --database myproject.db --stdio
+```
+
+### Agent Configuration
+
+Add to your agent's MCP configuration:
+
+**Windsurf** (`.windsurf/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "skelex": {
+      "command": "skelex",
+      "args": ["mcp", "--stdio"],
+      "alwaysAllow": [
+        "search_code",
+        "index_status",
+        "find_callers",
+        "find_callees",
+        "get_impact_graph",
+        "get_skeleton"
+      ]
+    }
+  }
+}
+```
+
+**Cursor** (`.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "skelex": {
+      "command": "skelex",
+      "args": ["mcp", "--stdio"]
+    }
+  }
+}
+```
+
+### Available MCP Tools
+
+| Tool               | Description                                                                       |
+| ------------------ | --------------------------------------------------------------------------------- |
+| `search_code`      | Full-text search with FTS5 syntax, centrality ranking, dependency/dependent modes |
+| `index_status`     | Get codebase statistics: modules, functions, edges, files, top connected modules  |
+| `find_callers`     | Find all functions that call a given function (multi-level)                       |
+| `find_callees`     | Find all functions a given function calls (multi-level)                           |
+| `get_impact_graph` | Show blast radius of changes with tree/list/mermaid output                        |
+| `get_skeleton`     | Token-efficient file skeletons (70-96% reduction)                                 |
+
+### Example Tool Usage
+
+**Impact Analysis** (before refactoring):
+
+```
+get_impact_graph(symbol: "MyApp.Repo.get/2", depth: 3, format: "tree")
+```
+
+**Token-Efficient Skeletons**:
+
+```
+get_skeleton(files: ["lib/my_app/accounts.ex"], detail: "standard")
+```
+
+Output includes token reduction stats:
+
+```
+// Token reduction: ~85% (500 -> 75 tokens)
+
+defmodule MyApp.Accounts do
+  @doc "Gets a user by ID"
+  @spec get_user(integer()) :: User.t() | nil
+  def get_user(arg1)
+
+  defp validate_email(arg1)
+end
+```
 
 ## Architecture
 
@@ -254,7 +349,13 @@ src/
 ├── parser.rs    # tree-sitter Elixir parsing
 ├── graph.rs     # petgraph operations
 ├── storage.rs   # SQLite schema + FTS5
-└── viz.rs       # Graphviz + JSON export
+├── skeleton.rs  # Token-efficient skeleton generation
+├── viz.rs       # Graphviz + JSON export
+└── mcp/
+    ├── mod.rs       # MCP module root
+    ├── protocol.rs  # JSON-RPC 2.0 types
+    ├── server.rs    # stdio transport
+    └── tools.rs     # Tool implementations
 ```
 
 ## Extensibility
@@ -274,6 +375,7 @@ Install Graphviz or use `--format dot` / `--format json` to skip SVG generation.
 ### "No Elixir files found"
 
 Check your path patterns. Use quotes around globs:
+
 ```bash
 skelex index "lib/**/*.ex"  # Correct
 skelex index lib/**/*.ex    # Shell may expand incorrectly
@@ -282,6 +384,7 @@ skelex index lib/**/*.ex    # Shell may expand incorrectly
 ### Slow indexing
 
 Reduce parallelism if memory is constrained:
+
 ```bash
 skelex index /path -j 2
 ```
