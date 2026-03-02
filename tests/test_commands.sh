@@ -86,6 +86,7 @@ run_test "help viz" "$SKELEX viz --help"
 run_test "help stats" "$SKELEX stats --help"
 run_test "help callers" "$SKELEX callers --help"
 run_test "help callees" "$SKELEX callees --help"
+run_test "help mcp" "$SKELEX mcp --help"
 
 echo ""
 echo -e "${YELLOW}=== Stats Command ===${NC}"
