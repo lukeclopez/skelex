@@ -104,6 +104,10 @@ run_mcp_test "tools/list has get_skeleton" \
     '{"jsonrpc":"2.0","id":6,"method":"tools/list"}' \
     '"name":"get_skeleton"'
 
+run_mcp_test "tools/list has get_context_capsule" \
+    '{"jsonrpc":"2.0","id":7,"method":"tools/list"}' \
+    '"name":"get_context_capsule"'
+
 echo ""
 echo -e "${YELLOW}=== Tool: search_code ===${NC}"
 
@@ -179,6 +183,25 @@ if [ -n "$TEST_FILE" ]; then
 else
     echo -e "${YELLOW}Skipping get_skeleton tests (no .ex files found)${NC}"
 fi
+
+echo ""
+echo -e "${YELLOW}=== Tool: get_context_capsule ===${NC}"
+
+run_mcp_test "get_context_capsule basic" \
+    '{"jsonrpc":"2.0","id":70,"method":"tools/call","params":{"name":"get_context_capsule","arguments":{"query":"Repo"}}}' \
+    'Context Capsule'
+
+run_mcp_test "get_context_capsule with token budget" \
+    '{"jsonrpc":"2.0","id":71,"method":"tools/call","params":{"name":"get_context_capsule","arguments":{"query":"Repo","max_tokens":2000}}}' \
+    'Tokens:'
+
+run_mcp_test "get_context_capsule shows reduction" \
+    '{"jsonrpc":"2.0","id":72,"method":"tools/call","params":{"name":"get_context_capsule","arguments":{"query":"Repo","max_tokens":3000}}}' \
+    'saved'
+
+run_mcp_test "get_context_capsule json format" \
+    '{"jsonrpc":"2.0","id":73,"method":"tools/call","params":{"name":"get_context_capsule","arguments":{"query":"Repo","format":"json"}}}' \
+    'reduction_percent'
 
 echo ""
 echo -e "${YELLOW}=== Error Handling ===${NC}"

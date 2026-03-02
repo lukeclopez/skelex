@@ -304,14 +304,15 @@ Add to your agent's MCP configuration:
 
 ### Available MCP Tools
 
-| Tool               | Description                                                                       |
-| ------------------ | --------------------------------------------------------------------------------- |
-| `search_code`      | Full-text search with FTS5 syntax, centrality ranking, dependency/dependent modes |
-| `index_status`     | Get codebase statistics: modules, functions, edges, files, top connected modules  |
-| `find_callers`     | Find all functions that call a given function (multi-level)                       |
-| `find_callees`     | Find all functions a given function calls (multi-level)                           |
-| `get_impact_graph` | Show blast radius of changes with tree/list/mermaid output                        |
-| `get_skeleton`     | Token-efficient file skeletons (70-96% reduction)                                 |
+| Tool                  | Description                                                                               |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| `search_code`         | Full-text search with FTS5 syntax, centrality ranking, dependency/dependent modes         |
+| `index_status`        | Get codebase statistics: modules, functions, edges, files, top connected modules          |
+| `find_callers`        | Find all functions that call a given function (multi-level)                               |
+| `find_callees`        | Find all functions a given function calls (multi-level)                                   |
+| `get_impact_graph`    | Show blast radius of changes with tree/list/mermaid output                                |
+| `get_skeleton`        | Token-efficient file skeletons (70-96% reduction)                                         |
+| `get_context_capsule` | **Smart context** - pivot files in full, supporting files as skeletons (65-90% reduction) |
 
 ### Example Tool Usage
 
@@ -341,6 +342,33 @@ defmodule MyApp.Accounts do
 end
 ```
 
+**Context Capsules** (smart context for tasks):
+
+```
+get_context_capsule(query: "add rate limiting to auth", max_tokens: 8000)
+```
+
+Returns pivot files (most relevant) in full and supporting files as skeletons:
+
+```
+=== Context Capsule for 'add rate limiting to auth' ===
+Tokens: 2100 used, 6100 saved (74% reduction)
+
+## Pivot Files (full content)
+### lib/my_app/auth.ex (800 tokens)
+// Reason: Direct match for 'auth' (3 functions)
+defmodule MyApp.Auth do
+  # Full file content...
+end
+
+## Supporting Files (skeletons)
+### lib/my_app/rate_limiter.ex (120 tokens, standard detail)
+defmodule MyApp.RateLimiter do
+  def check_rate(arg1, arg2)
+  def reset_bucket(arg1)
+end
+```
+
 ## Architecture
 
 ```
@@ -355,7 +383,8 @@ src/
     ├── mod.rs       # MCP module root
     ├── protocol.rs  # JSON-RPC 2.0 types
     ├── server.rs    # stdio transport
-    └── tools.rs     # Tool implementations
+    ├── tools.rs     # Tool implementations
+    └── capsule.rs   # Context capsule generation
 ```
 
 ## Extensibility

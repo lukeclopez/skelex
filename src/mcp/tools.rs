@@ -1,4 +1,6 @@
+use crate::mcp::capsule::{CapsuleConfig, CapsuleGenerator};
 use crate::mcp::protocol::{Tool, ToolCallResult, ToolInputSchema};
+use crate::skeleton::DetailLevel;
 use crate::storage::Storage;
 use serde_json::{json, Value};
 use std::sync::Arc;
@@ -132,6 +134,47 @@ impl ToolRegistry {
                     required: Some(vec!["files".to_string()]),
                 },
             },
+            Tool {
+                name: "get_context_capsule".to_string(),
+                description: "Return the most relevant code for a task. Pivot files are returned in full, supporting files as token-efficient skeletons. Use this to get focused context for a coding task.".to_string(),
+                input_schema: ToolInputSchema {
+                    schema_type: "object".to_string(),
+                    properties: Some(json!({
+                        "query": {
+                            "type": "string",
+                            "description": "Natural-language task description (e.g., 'add rate limiting to authentication')"
+                        },
+                        "max_tokens": {
+                            "type": "integer",
+                            "default": 8000,
+                            "description": "Token budget for the capsule"
+                        },
+                        "pivot_depth": {
+                            "type": "integer",
+                            "default": 2,
+                            "description": "Graph traversal depth from pivot nodes"
+                        },
+                        "include_tests": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Include test files in results"
+                        },
+                        "skeleton_detail": {
+                            "type": "string",
+                            "enum": ["minimal", "standard", "detailed"],
+                            "default": "standard",
+                            "description": "Detail level for skeleton files"
+                        },
+                        "format": {
+                            "type": "string",
+                            "enum": ["text", "json"],
+                            "default": "text",
+                            "description": "Output format"
+                        }
+                    })),
+                    required: Some(vec!["query".to_string()]),
+                },
+            },
         ]
     }
 
@@ -145,6 +188,7 @@ impl ToolRegistry {
             "find_callees" => self.tool_find_callees(&args),
             "get_impact_graph" => self.tool_get_impact_graph(&args),
             "get_skeleton" => self.tool_get_skeleton(&args),
+            "get_context_capsule" => self.tool_get_context_capsule(&args),
             _ => ToolCallResult::error(format!("Unknown tool: {}", name)),
         }
     }
@@ -456,5 +500,70 @@ impl ToolRegistry {
         }
 
         ToolCallResult::text(output)
+    }
+
+    fn tool_get_context_capsule(&self, args: &Value) -> ToolCallResult {
+        let query = match args.get("query").and_then(|v| v.as_str()) {
+            Some(q) => q,
+            None => return ToolCallResult::error("Missing required parameter: query"),
+        };
+
+        let max_tokens = args
+            .get("max_tokens")
+            .and_then(|v| v.as_u64())
+            .unwrap_or(8000) as usize;
+
+        let pivot_depth = args
+            .get("pivot_depth")
+            .and_then(|v| v.as_u64())
+            .unwrap_or(2) as usize;
+
+        let include_tests = args
+            .get("include_tests")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false);
+
+        let skeleton_detail = match args
+            .get("skeleton_detail")
+            .and_then(|v| v.as_str())
+            .unwrap_or("standard")
+        {
+            "minimal" => DetailLevel::Minimal,
+            "detailed" => DetailLevel::Detailed,
+            _ => DetailLevel::Standard,
+        };
+
+        let format = args
+            .get("format")
+            .and_then(|v| v.as_str())
+            .unwrap_or("text");
+
+        let config = CapsuleConfig {
+            max_tokens,
+            pivot_depth,
+            include_tests,
+            skeleton_detail,
+        };
+
+        let generator = CapsuleGenerator::new(Arc::clone(&self.storage));
+
+        match generator.generate(query, &config) {
+            Ok(capsule) => {
+                if capsule.pivots.is_empty() && capsule.supporting.is_empty() {
+                    return ToolCallResult::text(format!(
+                        "No relevant code found for '{}'. Try a different query or ensure the codebase is indexed.",
+                        query
+                    ));
+                }
+
+                let output = match format {
+                    "json" => capsule.to_json().to_string(),
+                    _ => capsule.to_text(),
+                };
+
+                ToolCallResult::text(output)
+            }
+            Err(e) => ToolCallResult::error(format!("Failed to generate context capsule: {}", e)),
+        }
     }
 }
