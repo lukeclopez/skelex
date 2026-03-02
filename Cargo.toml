@@ -1,0 +1,53 @@
+[package]
+name = "skelex"
+version = "0.1.0"
+edition = "2021"
+description = "Elixir dependency graph analyzer with tree-sitter parsing and SQLite storage"
+authors = ["skelex contributors"]
+license = "MIT"
+readme = "README.md"
+keywords = ["elixir", "dependency-graph", "tree-sitter", "static-analysis"]
+categories = ["development-tools", "command-line-utilities"]
+
+[[bin]]
+name = "skelex"
+path = "src/main.rs"
+
+[dependencies]
+# CLI
+clap = { version = "4.4", features = ["derive"] }
+
+# Parsing
+tree-sitter = "0.22"
+tree-sitter-elixir = "0.2"
+
+# Graph
+petgraph = "0.6"
+
+# Storage
+rusqlite = { version = "0.31", features = ["bundled", "vtab"] }
+
+# Parallelism
+rayon = "1.8"
+
+# File walking
+walkdir = "2.4"
+glob = "0.3"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Utilities
+open = "5.0"
+
+[dev-dependencies]
+tempfile = "3.10"
