@@ -2,7 +2,7 @@ use rayon::prelude::*;
 use skelex_core::{collect_files, parse_file, AppError, DependencyGraph, Storage};
 use std::path::PathBuf;
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::Instant;
 use tracing::info;
 
 pub struct IndexInput {
