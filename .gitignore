@@ -11,3 +11,5 @@
 
 # MSVC Windows builds of rustc generate these, which are often large
 *.pdb
+
+/output/
