@@ -1,6 +1,6 @@
 use skelex_core::{generate_skeleton, DetailLevel, GraphNode, Result, Storage};
 use std::collections::{HashMap, HashSet};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 #[derive(Debug, Clone)]
 pub struct CapsuleConfig {
@@ -50,11 +50,11 @@ pub struct ContextCapsule {
 }
 
 pub struct CapsuleGenerator {
-    storage: Arc<Storage>,
+    storage: Arc<Mutex<Storage>>,
 }
 
 impl CapsuleGenerator {
-    pub fn new(storage: Arc<Storage>) -> Self {
+    pub fn new(storage: Arc<Mutex<Storage>>) -> Self {
         Self { storage }
     }
 
@@ -99,10 +99,14 @@ impl CapsuleGenerator {
 
     fn select_pivot_nodes(&self, query: &str, config: &CapsuleConfig) -> Result<Vec<GraphNode>> {
         // Get FTS5 search results
-        let search_results = self.storage.search(query, 50)?;
+        let search_results = self.storage.lock().unwrap().search(query, 50)?;
 
         // Get centrality-ranked results
-        let centrality_results = self.storage.query_by_centrality(query, 50)?;
+        let centrality_results = self
+            .storage
+            .lock()
+            .unwrap()
+            .query_by_centrality(query, 50)?;
 
         // Combine and score: 0.6 * relevance + 0.4 * centrality
         let mut scored: HashMap<String, (GraphNode, f64)> = HashMap::new();
@@ -159,7 +163,12 @@ impl CapsuleGenerator {
             // Get both callers and callees
             let function_sig = pivot.signature();
 
-            if let Ok(callers) = self.storage.find_callers(&function_sig, config.pivot_depth) {
+            if let Ok(callers) = self
+                .storage
+                .lock()
+                .unwrap()
+                .find_callers(&function_sig, config.pivot_depth)
+            {
                 for level in callers {
                     for node in level {
                         if seen.insert(node.id.to_string()) {
@@ -177,7 +186,12 @@ impl CapsuleGenerator {
                 }
             }
 
-            if let Ok(callees) = self.storage.find_callees(&function_sig, config.pivot_depth) {
+            if let Ok(callees) = self
+                .storage
+                .lock()
+                .unwrap()
+                .find_callees(&function_sig, config.pivot_depth)
+            {
                 for level in callees {
                     for node in level {
                         if seen.insert(node.id.to_string()) {

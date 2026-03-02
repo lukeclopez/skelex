@@ -346,7 +346,9 @@ impl Storage {
         let mut current_ids: Vec<String> = Vec::new();
 
         // 1. Try to find nodes where function name matches exactly
-        let mut stmt = self.conn.prepare("SELECT id FROM nodes WHERE function = ?1 OR id = ?1")?;
+        let mut stmt = self
+            .conn
+            .prepare("SELECT id FROM nodes WHERE function = ?1 OR id = ?1")?;
         let nodes_by_func: Vec<String> = stmt
             .query_map(params![function], |row| row.get(0))?
             .filter_map(|r| r.ok())
@@ -382,12 +384,12 @@ impl Storage {
                 .map(|_| "?")
                 .collect::<Vec<_>>()
                 .join(",");
-                
+
             let edge_filter = match edge_type {
                 Some(t) => format!(" AND e.edge_type = '{}'", t),
                 None => String::new(),
             };
-                
+
             let sql = format!(
                 r#"SELECT DISTINCT n.id, n.node_type, n.module, n.function, n.arity, n.file_path, n.line, n.is_private
                    FROM edges e JOIN nodes n ON e.{} = n.id WHERE e.{} IN ({}){}"#,

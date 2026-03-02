@@ -369,8 +369,7 @@ impl DependencyGraph {
                 None => call.module.clone(), // Intra-module call
             };
 
-            let callee_id =
-                NodeId::function(&resolved_module, &call.callee_function, call.arity);
+            let callee_id = NodeId::function(&resolved_module, &call.callee_function, call.arity);
 
             if !self.contains_node(&callee_id) {
                 let node = GraphNode::function_node(

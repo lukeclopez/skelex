@@ -16,6 +16,10 @@ pub fn execute(input: SetupInput) -> Result<SetupResult, AppError> {
 
     let mut files_created = Vec::new();
 
+    let abs_path = fs::canonicalize(&input.output)
+        .map(|p| p.to_string_lossy().into_owned())
+        .unwrap_or_else(|_| input.output.to_string_lossy().into_owned());
+
     // Windsurf config
     let windsurf_dir = input.output.join(".windsurf");
     fs::create_dir_all(&windsurf_dir)?;
@@ -23,7 +27,7 @@ pub fn execute(input: SetupInput) -> Result<SetupResult, AppError> {
         "mcpServers": {
             "skelex": {
                 "command": "skelex",
-                "args": ["mcp", "--stdio"],
+                "args": ["mcp", "--stdio", "-C", &abs_path],
                 "alwaysAllow": [
                     "get_context_capsule",
                     "get_impact_graph",
@@ -50,7 +54,7 @@ pub fn execute(input: SetupInput) -> Result<SetupResult, AppError> {
         "mcpServers": {
             "skelex": {
                 "command": "skelex",
-                "args": ["mcp", "--stdio"]
+                "args": ["mcp", "--stdio", "-C", &abs_path]
             }
         }
     });

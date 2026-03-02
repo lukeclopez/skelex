@@ -11,7 +11,7 @@ use skelex_core::{Storage, Workspace};
 use std::io::{BufRead, BufReader, Write};
 use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use tower_http::cors::{Any, CorsLayer};
 use tracing::{debug, error, info};
 
@@ -26,7 +26,7 @@ struct HttpState {
 }
 
 impl McpServer {
-    pub fn new(storage: Arc<Storage>) -> Self {
+    pub fn new(storage: Arc<Mutex<Storage>>) -> Self {
         Self {
             tools: ToolRegistry::new(storage),
             initialized: false,
@@ -56,7 +56,9 @@ impl McpServer {
 
         // Use the first language's storage for now
         // TODO: Support multi-language queries in MCP
-        let storage = Arc::new(workspace.open_language_storage_owned(languages[0])?);
+        let storage = Arc::new(Mutex::new(
+            workspace.open_language_storage_owned(languages[0])?,
+        ));
 
         Ok(Self {
             tools: ToolRegistry::new(storage),

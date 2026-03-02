@@ -538,13 +538,18 @@ fn extract_calls(
     Ok(())
 }
 
-fn find_enclosing_module(line: usize, source: &str, tree: &tree_sitter::Tree, implicit_module: &str) -> String {
+fn find_enclosing_module(
+    line: usize,
+    source: &str,
+    tree: &tree_sitter::Tree,
+    implicit_module: &str,
+) -> String {
     let row = line.saturating_sub(1);
     let point = tree_sitter::Point::new(row, 0);
-    
+
     let mut current = tree.root_node().descendant_for_point_range(point, point);
     let mut parts = Vec::new();
-    
+
     while let Some(node) = current {
         let kind = node.kind();
         if kind == "mod_item" {
@@ -555,15 +560,11 @@ fn find_enclosing_module(line: usize, source: &str, tree: &tree_sitter::Tree, im
                     break;
                 }
             }
-        } else if kind == "impl_item" {
-            let mut cursor = node.walk();
-            for child in node.children(&mut cursor) {
-                if child.kind() == "type_identifier" {
-                    parts.push(node_text(source, &child));
-                    break;
-                }
-            }
-        } else if kind == "struct_item" || kind == "enum_item" || kind == "trait_item" {
+        } else if kind == "impl_item"
+            || kind == "struct_item"
+            || kind == "enum_item"
+            || kind == "trait_item"
+        {
             let mut cursor = node.walk();
             for child in node.children(&mut cursor) {
                 if child.kind() == "type_identifier" {
@@ -574,9 +575,9 @@ fn find_enclosing_module(line: usize, source: &str, tree: &tree_sitter::Tree, im
         }
         current = node.parent();
     }
-    
+
     parts.reverse();
-    
+
     let mut result = implicit_module.to_string();
     for part in parts {
         if result.is_empty() {

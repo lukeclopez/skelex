@@ -2,14 +2,14 @@ use crate::capsule::{CapsuleConfig, CapsuleGenerator};
 use crate::protocol::{Tool, ToolCallResult, ToolInputSchema};
 use serde_json::{json, Value};
 use skelex_core::{generate_skeleton, DetailLevel, GraphNode, Storage};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 pub struct ToolRegistry {
-    storage: Arc<Storage>,
+    storage: Arc<Mutex<Storage>>,
 }
 
 impl ToolRegistry {
-    pub fn new(storage: Arc<Storage>) -> Self {
+    pub fn new(storage: Arc<Mutex<Storage>>) -> Self {
         Self { storage }
     }
 
@@ -206,10 +206,18 @@ impl ToolRegistry {
         let limit = args.get("limit").and_then(|v| v.as_u64()).unwrap_or(20) as usize;
 
         let results = match mode {
-            "search" => self.storage.search(query, limit),
-            "centrality" => self.storage.query_by_centrality(query, limit),
-            "dependencies" => self.storage.query_dependencies(query, limit),
-            "dependents" => self.storage.query_dependents(query, limit),
+            "search" => self.storage.lock().unwrap().search(query, limit),
+            "centrality" => self
+                .storage
+                .lock()
+                .unwrap()
+                .query_by_centrality(query, limit),
+            "dependencies" => self
+                .storage
+                .lock()
+                .unwrap()
+                .query_dependencies(query, limit),
+            "dependents" => self.storage.lock().unwrap().query_dependents(query, limit),
             _ => return ToolCallResult::error(format!("Invalid mode: {}", mode)),
         };
 
@@ -236,7 +244,7 @@ impl ToolRegistry {
     }
 
     fn tool_index_status(&self) -> ToolCallResult {
-        match self.storage.get_stats() {
+        match self.storage.lock().unwrap().get_stats() {
             Ok(stats) => {
                 let mut output = String::from("=== Skelex Index Status ===\n\n");
                 output.push_str(&format!("Modules:   {}\n", stats.module_count));
@@ -270,7 +278,7 @@ impl ToolRegistry {
 
         let depth = args.get("depth").and_then(|v| v.as_u64()).unwrap_or(3) as usize;
 
-        match self.storage.find_callers(function, depth) {
+        match self.storage.lock().unwrap().find_callers(function, depth) {
             Ok(callers) => {
                 if callers.iter().all(|level| level.is_empty()) {
                     return ToolCallResult::text(format!("No callers found for '{}'", function));
@@ -304,7 +312,7 @@ impl ToolRegistry {
 
         let depth = args.get("depth").and_then(|v| v.as_u64()).unwrap_or(3) as usize;
 
-        match self.storage.find_callees(function, depth) {
+        match self.storage.lock().unwrap().find_callees(function, depth) {
             Ok(callees) => {
                 if callees.iter().all(|level| level.is_empty()) {
                     return ToolCallResult::text(format!("No callees found for '{}'", function));
@@ -343,7 +351,7 @@ impl ToolRegistry {
             .and_then(|v| v.as_str())
             .unwrap_or("tree");
 
-        match self.storage.find_callers(symbol, depth) {
+        match self.storage.lock().unwrap().find_callers(symbol, depth) {
             Ok(callers) => {
                 if callers.iter().all(|level| level.is_empty()) {
                     return ToolCallResult::text(format!(
