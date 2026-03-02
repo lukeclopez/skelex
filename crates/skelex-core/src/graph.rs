@@ -362,34 +362,38 @@ impl DependencyGraph {
         }
 
         for call in &result.calls {
-            if let Some(callee_module) = &call.callee_module {
-                let resolved_module = self.resolve_alias(&call.module, callee_module);
-                let callee_id =
-                    NodeId::function(&resolved_module, &call.callee_function, call.arity);
+            // Determine the callee module: use explicit module if provided,
+            // otherwise assume same module as caller (intra-module call)
+            let resolved_module = match &call.callee_module {
+                Some(callee_module) => self.resolve_alias(&call.module, callee_module),
+                None => call.module.clone(), // Intra-module call
+            };
 
-                if !self.contains_node(&callee_id) {
-                    let node = GraphNode::function_node(
-                        &resolved_module,
-                        &call.callee_function,
-                        call.arity,
-                        None,
-                        None,
-                        false,
-                    );
-                    self.add_node(node);
-                }
+            let callee_id =
+                NodeId::function(&resolved_module, &call.callee_function, call.arity);
 
-                let caller_id = self.find_caller_function_id(&call.module, &call.function);
-                if let Some(caller_id) = caller_id {
-                    self.add_edge(
-                        &caller_id,
-                        &callee_id,
-                        GraphEdge {
-                            edge_type: EdgeType::Call,
-                            line: Some(call.line),
-                        },
-                    );
-                }
+            if !self.contains_node(&callee_id) {
+                let node = GraphNode::function_node(
+                    &resolved_module,
+                    &call.callee_function,
+                    call.arity,
+                    None,
+                    None,
+                    false,
+                );
+                self.add_node(node);
+            }
+
+            let caller_id = self.find_caller_function_id(&call.module, &call.function);
+            if let Some(caller_id) = caller_id {
+                self.add_edge(
+                    &caller_id,
+                    &callee_id,
+                    GraphEdge {
+                        edge_type: EdgeType::Call,
+                        line: Some(call.line),
+                    },
+                );
             }
         }
     }
@@ -571,5 +575,74 @@ mod tests {
         assert!(!graph.contains_node(&id));
         graph.add_node(node);
         assert!(graph.contains_node(&id));
+    }
+
+    #[test]
+    fn test_intra_module_call_tracking() {
+        use crate::parser::{CallSite, FunctionDecl, ModuleDecl, ParseResult};
+        use std::path::PathBuf;
+
+        let mut graph = DependencyGraph::new();
+
+        // Simulate a file with two functions where one calls the other
+        let parse_result = ParseResult {
+            file_path: PathBuf::from("src/parser.rs"),
+            modules: vec![ModuleDecl {
+                name: "parser".to_string(),
+                line: 1,
+            }],
+            functions: vec![
+                FunctionDecl {
+                    module: "parser".to_string(),
+                    name: "parse_source".to_string(),
+                    arity: 2,
+                    line: 10,
+                    is_private: false,
+                },
+                FunctionDecl {
+                    module: "parser".to_string(),
+                    name: "parse_source_with_registry".to_string(),
+                    arity: 3,
+                    line: 20,
+                    is_private: false,
+                },
+            ],
+            imports: vec![],
+            aliases: vec![],
+            uses: vec![],
+            calls: vec![
+                // Intra-module call: parse_source calls parse_source_with_registry
+                CallSite {
+                    module: "parser".to_string(),
+                    function: "parse_source".to_string(),
+                    callee_module: None, // None = intra-module call
+                    callee_function: "parse_source_with_registry".to_string(),
+                    arity: 3,
+                    line: 15,
+                },
+            ],
+        };
+
+        graph.add_parse_result(&parse_result);
+
+        // Verify the call edge was created
+        let caller_id = NodeId::function("parser", "parse_source", 2);
+        let callee_id = NodeId::function("parser", "parse_source_with_registry", 3);
+
+        assert!(graph.contains_node(&caller_id), "Caller node should exist");
+        assert!(graph.contains_node(&callee_id), "Callee node should exist");
+
+        // Count call edges
+        let call_edges: Vec<_> = graph
+            .edges()
+            .filter(|(_, _, e)| e.edge_type == EdgeType::Call)
+            .collect();
+
+        assert_eq!(call_edges.len(), 1, "Should have exactly one call edge");
+
+        let (from, to, edge) = &call_edges[0];
+        assert_eq!(from.function.as_deref(), Some("parse_source"));
+        assert_eq!(to.function.as_deref(), Some("parse_source_with_registry"));
+        assert_eq!(edge.edge_type, EdgeType::Call);
     }
 }

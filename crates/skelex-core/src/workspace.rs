@@ -1,6 +1,7 @@
 use crate::error::{AppError, Result};
 use crate::graph::DependencyGraph;
 use crate::languages::LanguageRegistry;
+use crate::parser::{collect_files_for_language, parse_file};
 use crate::storage::{Stats, Storage};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -390,6 +391,151 @@ impl Workspace {
         self.manifest.save(&self.manifest_path())?;
 
         Ok(())
+    }
+
+    /// Get the latest modification time of source files for a language
+    pub fn get_latest_source_time(
+        &self,
+        language: &str,
+        patterns: &[String],
+    ) -> Result<SystemTime> {
+        let lang = self
+            .registry()
+            .get_by_name(language)
+            .ok_or_else(|| AppError::Validation {
+                message: format!("Unknown language '{}'", language),
+            })?;
+
+        let files = collect_files_for_language(patterns, lang)?;
+
+        let mut latest_time = SystemTime::UNIX_EPOCH;
+
+        for file_path in &files {
+            if let Ok(metadata) = fs::metadata(file_path) {
+                if let Ok(modified) = metadata.modified() {
+                    if modified > latest_time {
+                        latest_time = modified;
+                    }
+                }
+            }
+        }
+
+        Ok(latest_time)
+    }
+
+    /// Get the modification time of the index for a language
+    pub fn get_index_time(&self, language: &str) -> Result<SystemTime> {
+        let db_path = self.database_path(language);
+        if db_path.exists() {
+            let metadata = fs::metadata(&db_path)?;
+            metadata.modified().map_err(AppError::Io)
+        } else {
+            Ok(SystemTime::UNIX_EPOCH)
+        }
+    }
+
+    /// Check if re-indexing is needed for a language
+    pub fn needs_reindex(&self, language: &str, patterns: &[String]) -> Result<bool> {
+        if !self.is_indexed(language) {
+            return Ok(true);
+        }
+
+        let latest_source_time = self.get_latest_source_time(language, patterns)?;
+        let index_time = self.get_index_time(language)?;
+
+        Ok(latest_source_time > index_time)
+    }
+
+    /// Auto-index a language if needed
+    pub fn auto_index_language(&mut self, language: &str, patterns: &[String]) -> Result<bool> {
+        if !self.needs_reindex(language, patterns)? {
+            return Ok(false); // No indexing needed
+        }
+
+        tracing::info!("Auto-indexing {} language...", language);
+
+        let lang = self
+            .registry()
+            .get_by_name(language)
+            .ok_or_else(|| AppError::Validation {
+                message: format!("Unknown language '{}'", language),
+            })?;
+
+        let files = collect_files_for_language(patterns, lang)?;
+
+        if files.is_empty() {
+            tracing::info!("No {} files found, skipping", language);
+            return Ok(false);
+        }
+
+        tracing::info!("Found {} {} files", files.len(), language);
+
+        // Parse files in parallel using rayon
+        use rayon::prelude::*;
+        let results: Vec<_> = files
+            .par_iter()
+            .filter_map(|path| match parse_file(path) {
+                Ok(result) => Some(result),
+                Err(e) => {
+                    tracing::warn!("Failed to parse {}: {}", path.display(), e);
+                    None
+                }
+            })
+            .collect();
+
+        tracing::info!("Parsed {} {} files successfully", results.len(), language);
+
+        let mut dep_graph = DependencyGraph::new();
+        for result in &results {
+            dep_graph.add_parse_result(result);
+        }
+        dep_graph.resolve_aliases();
+
+        tracing::info!(
+            "{}: {} nodes, {} edges",
+            language,
+            dep_graph.node_count(),
+            dep_graph.edge_count()
+        );
+
+        self.save_language_graph(language, &dep_graph, patterns.to_vec(), files.len())?;
+
+        tracing::info!("Auto-indexing complete for {}", language);
+        Ok(true) // Indexing was performed
+    }
+
+    /// Auto-index all available languages if needed
+    pub fn auto_index(&mut self) -> Result<usize> {
+        let mut indexed_count = 0;
+
+        // Common patterns for different languages
+        let language_patterns: Vec<(String, Vec<String>)> = self
+            .registry()
+            .language_names()
+            .iter()
+            .map(|lang_name| {
+                let patterns = match *lang_name {
+                    "rust" => vec!["crates/**/*.rs".to_string(), "src/**/*.rs".to_string()],
+                    "elixir" => vec!["lib/**/*.ex".to_string(), "test/**/*.exs".to_string()],
+                    _ => vec![format!("**/*.{}", lang_name)],
+                };
+                ((*lang_name).to_string(), patterns)
+            })
+            .collect();
+
+        for (language, patterns) in language_patterns {
+            if self.auto_index_language(&language, &patterns)? {
+                indexed_count += 1;
+            }
+        }
+
+        if indexed_count > 0 {
+            tracing::info!("Auto-indexed {} language(s)", indexed_count);
+        } else {
+            tracing::info!("All indexes are up to date");
+        }
+
+        Ok(indexed_count)
     }
 }
 

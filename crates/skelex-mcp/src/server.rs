@@ -11,7 +11,7 @@ use skelex_core::{Storage, Workspace};
 use std::io::{BufRead, BufReader, Write};
 use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
-use std::rc::Rc;
+use std::sync::Arc;
 use tower_http::cors::{Any, CorsLayer};
 use tracing::{debug, error, info};
 
@@ -26,29 +26,38 @@ struct HttpState {
 }
 
 impl McpServer {
-    pub fn new(storage: Rc<Storage>) -> Self {
+    pub fn new(storage: Arc<Storage>) -> Self {
         Self {
             tools: ToolRegistry::new(storage),
             initialized: false,
         }
     }
 
-    /// Create a new MCP server from a workspace directory
+    /// Create a new MCP server from a workspace directory with auto-indexing
     pub fn new_workspace(workspace_dir: &Path) -> Result<Self, skelex_core::AppError> {
-        let workspace = Workspace::open(workspace_dir)?;
-        
+        let mut workspace = Workspace::open(workspace_dir)?;
+
+        // Auto-index if needed
+        let indexed_count = workspace.auto_index()?;
+        if indexed_count > 0 {
+            tracing::info!(
+                "Auto-indexed {} language(s) before starting MCP server",
+                indexed_count
+            );
+        }
+
         // Get the first indexed language's storage, or return error if none indexed
         let languages = workspace.indexed_languages();
         if languages.is_empty() {
             return Err(skelex_core::AppError::Validation {
-                message: "No languages indexed. Run 'skelex index' first.".to_string(),
+                message: "No languages indexed and no supported source files found. Ensure your project contains supported source files (e.g., *.rs, *.ex).".to_string(),
             });
         }
-        
+
         // Use the first language's storage for now
         // TODO: Support multi-language queries in MCP
-        let storage = Rc::new(workspace.open_language_storage_owned(&languages[0])?);
-        
+        let storage = Arc::new(workspace.open_language_storage_owned(languages[0])?);
+
         Ok(Self {
             tools: ToolRegistry::new(storage),
             initialized: false,

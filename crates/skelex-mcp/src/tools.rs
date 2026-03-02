@@ -2,14 +2,14 @@ use crate::capsule::{CapsuleConfig, CapsuleGenerator};
 use crate::protocol::{Tool, ToolCallResult, ToolInputSchema};
 use serde_json::{json, Value};
 use skelex_core::{generate_skeleton, DetailLevel, GraphNode, Storage};
-use std::rc::Rc;
+use std::sync::Arc;
 
 pub struct ToolRegistry {
-    storage: Rc<Storage>,
+    storage: Arc<Storage>,
 }
 
 impl ToolRegistry {
-    pub fn new(storage: Rc<Storage>) -> Self {
+    pub fn new(storage: Arc<Storage>) -> Self {
         Self { storage }
     }
 
@@ -543,7 +543,7 @@ impl ToolRegistry {
             skeleton_detail,
         };
 
-        let generator = CapsuleGenerator::new(Rc::clone(&self.storage));
+        let generator = CapsuleGenerator::new(Arc::clone(&self.storage));
 
         match generator.generate(query, &config) {
             Ok(capsule) => {
