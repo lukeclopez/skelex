@@ -2,14 +2,28 @@ use crate::mcp::protocol::*;
 use crate::mcp::tools::ToolRegistry;
 use crate::storage::Storage;
 use anyhow::Result;
+use axum::{
+    extract::State,
+    http::StatusCode,
+    routing::{get, post},
+    Json, Router,
+};
 use serde_json::{json, Value};
 use std::io::{BufRead, BufReader, Write};
+use std::net::SocketAddr;
+use std::path::PathBuf;
 use std::sync::Arc;
+use tower_http::cors::{Any, CorsLayer};
 use tracing::{debug, error, info};
 
 pub struct McpServer {
     tools: ToolRegistry,
     initialized: bool,
+}
+
+#[derive(Clone)]
+struct HttpState {
+    db_path: PathBuf,
 }
 
 impl McpServer {
@@ -18,6 +32,30 @@ impl McpServer {
             tools: ToolRegistry::new(storage),
             initialized: false,
         }
+    }
+
+    pub async fn run_http(db_path: PathBuf, port: u16) -> Result<()> {
+        let addr = SocketAddr::from(([127, 0, 0, 1], port));
+        info!("Starting MCP server on http://{}", addr);
+
+        let state = HttpState { db_path };
+
+        let cors = CorsLayer::new()
+            .allow_origin(Any)
+            .allow_methods(Any)
+            .allow_headers(Any);
+
+        let app = Router::new()
+            .route("/mcp", post(handle_mcp_request))
+            .route("/health", get(handle_health))
+            .layer(cors)
+            .with_state(state);
+
+        let listener = tokio::net::TcpListener::bind(addr).await?;
+        info!("MCP server listening on http://{}", addr);
+        
+        axum::serve(listener, app).await?;
+        Ok(())
     }
 
     pub fn run_stdio(&mut self) -> Result<()> {
@@ -176,4 +214,49 @@ impl McpServer {
             serde_json::to_value(result).unwrap(),
         ))
     }
+}
+
+async fn handle_mcp_request(
+    State(state): State<HttpState>,
+    Json(request): Json<JsonRpcRequest>,
+) -> (StatusCode, Json<JsonRpcResponse>) {
+    let db_path = state.db_path.clone();
+    
+    // Use spawn_blocking to handle database operations
+    let result = tokio::task::spawn_blocking(move || {
+        let storage = match Storage::open(&db_path) {
+            Ok(s) => Arc::new(s),
+            Err(e) => {
+                return JsonRpcResponse::error(
+                    request.id.clone(),
+                    error_codes::INTERNAL_ERROR,
+                    format!("Database error: {}", e),
+                );
+            }
+        };
+        
+        let mut server = McpServer::new(storage);
+        let message = serde_json::to_string(&request).unwrap_or_default();
+        
+        server.handle_message(&message).unwrap_or_else(|| {
+            JsonRpcResponse::success(None, json!({}))
+        })
+    })
+    .await;
+
+    match result {
+        Ok(response) => (StatusCode::OK, Json(response)),
+        Err(e) => (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(JsonRpcResponse::error(
+                None,
+                error_codes::INTERNAL_ERROR,
+                format!("Server error: {}", e),
+            )),
+        ),
+    }
+}
+
+async fn handle_health() -> (StatusCode, &'static str) {
+    (StatusCode::OK, "OK")
 }

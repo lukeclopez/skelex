@@ -260,13 +260,30 @@ Skelex includes an MCP (Model Context Protocol) server that allows AI coding age
 # Start in stdio mode (for direct agent integration)
 skelex mcp --stdio
 
+# Start HTTP server on port 7821
+skelex mcp --port 7821
+
 # With custom database
 skelex mcp --database myproject.db --stdio
 ```
 
+### Quick Setup
+
+Generate agent configuration files automatically:
+
+```bash
+skelex setup
+```
+
+This creates:
+
+- `.windsurf/mcp.json` - Windsurf configuration
+- `.cursor/mcp.json` - Cursor configuration
+- `.claude/CLAUDE.md` - Claude instructions
+
 ### Agent Configuration
 
-Add to your agent's MCP configuration:
+Or add manually to your agent's MCP configuration:
 
 **Windsurf** (`.windsurf/mcp.json`):
 

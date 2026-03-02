@@ -87,6 +87,7 @@ run_test "help stats" "$SKELEX stats --help"
 run_test "help callers" "$SKELEX callers --help"
 run_test "help callees" "$SKELEX callees --help"
 run_test "help mcp" "$SKELEX mcp --help"
+run_test "help setup" "$SKELEX setup --help"
 
 echo ""
 echo -e "${YELLOW}=== Stats Command ===${NC}"
@@ -140,6 +141,15 @@ else
 fi
 
 rm -f test.dot test.json test.svg test_filter.dot
+
+echo ""
+echo -e "${YELLOW}=== Setup Command ===${NC}"
+SETUP_DIR=$(mktemp -d)
+run_test "setup generates configs" "$SKELEX setup --output $SETUP_DIR"
+run_test_pattern "windsurf config exists" "cat $SETUP_DIR/.windsurf/mcp.json" '"mcpServers"'
+run_test_pattern "cursor config exists" "cat $SETUP_DIR/.cursor/mcp.json" '"mcpServers"'
+run_test_pattern "claude config exists" "cat $SETUP_DIR/.claude/CLAUDE.md" 'Skelex MCP'
+rm -rf $SETUP_DIR
 
 echo ""
 echo -e "${YELLOW}=== Error Handling ===${NC}"
