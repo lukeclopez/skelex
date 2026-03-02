@@ -83,7 +83,11 @@ pub fn execute(input: IndexInput) -> Result<(), AppError> {
             })
             .collect();
 
-        info!("Parsed {} {} files successfully", results.len(), display_name);
+        info!(
+            "Parsed {} {} files successfully",
+            results.len(),
+            display_name
+        );
 
         let mut dep_graph = DependencyGraph::new();
         for result in &results {
@@ -98,7 +102,12 @@ pub fn execute(input: IndexInput) -> Result<(), AppError> {
             dep_graph.edge_count()
         );
 
-        workspace.save_language_graph(lang_name, &dep_graph, input.patterns.clone(), files.len())?;
+        workspace.save_language_graph(
+            lang_name,
+            &dep_graph,
+            input.patterns.clone(),
+            files.len(),
+        )?;
     }
 
     let duration = start.elapsed();

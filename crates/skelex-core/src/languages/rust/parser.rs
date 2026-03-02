@@ -61,14 +61,14 @@ pub fn parse_source(source: &str, path: &Path) -> Result<ParseResult> {
 /// Convert a file path to a Rust module path
 fn path_to_module(path: &Path) -> String {
     let path_str = path.to_string_lossy();
-    
+
     // Remove common prefixes
     let stripped = path_str
         .trim_start_matches("src/")
         .trim_start_matches("lib/")
         .trim_start_matches("tests/")
         .trim_end_matches(".rs");
-    
+
     // Handle mod.rs and lib.rs specially
     let stripped = if stripped.ends_with("/mod") {
         stripped.trim_end_matches("/mod")
@@ -77,7 +77,7 @@ fn path_to_module(path: &Path) -> String {
     } else {
         stripped
     };
-    
+
     // Convert path separators to ::
     stripped.replace('/', "::")
 }
@@ -89,7 +89,7 @@ fn extract_modules(
     parent_module: &str,
 ) -> Result<()> {
     let language = get_language();
-    
+
     // Match mod declarations: `mod foo;` or `mod foo { ... }`
     let query_str = r#"
         (mod_item
@@ -105,7 +105,7 @@ fn extract_modules(
             if capture.index == mod_name_idx {
                 let name = node_text(source, &capture.node);
                 let line = capture.node.start_position().row + 1;
-                
+
                 let full_name = if parent_module.is_empty() {
                     name
                 } else {
@@ -129,7 +129,7 @@ fn extract_structs(
     modules: &mut Vec<ModuleDecl>,
 ) -> Result<()> {
     let language = get_language();
-    
+
     // Match struct definitions
     let query_str = r#"
         (struct_item
@@ -146,7 +146,7 @@ fn extract_structs(
                 let name = node_text(source, &capture.node);
                 let line = capture.node.start_position().row + 1;
                 let parent = find_enclosing_module(line, modules);
-                
+
                 let full_name = if parent.is_empty() {
                     name
                 } else {
@@ -176,7 +176,7 @@ fn extract_structs(
                 let name = node_text(source, &capture.node);
                 let line = capture.node.start_position().row + 1;
                 let parent = find_enclosing_module(line, modules);
-                
+
                 let full_name = if parent.is_empty() {
                     name
                 } else {
@@ -206,7 +206,7 @@ fn extract_structs(
                 let name = node_text(source, &capture.node);
                 let line = capture.node.start_position().row + 1;
                 let parent = find_enclosing_module(line, modules);
-                
+
                 let full_name = if parent.is_empty() {
                     name
                 } else {
@@ -337,7 +337,7 @@ fn extract_impl_functions(
             } else {
                 format!("{}::{}", base_module, impl_type)
             };
-            
+
             functions.push(FunctionDecl {
                 module,
                 name: func_name,
@@ -637,8 +637,14 @@ fn private_func() -> i32 {
         let result = parse_source(source, &path).unwrap();
 
         assert!(!result.functions.is_empty());
-        assert!(result.functions.iter().any(|f| f.name == "hello" && !f.is_private));
-        assert!(result.functions.iter().any(|f| f.name == "private_func" && f.is_private));
+        assert!(result
+            .functions
+            .iter()
+            .any(|f| f.name == "hello" && !f.is_private));
+        assert!(result
+            .functions
+            .iter()
+            .any(|f| f.name == "private_func" && f.is_private));
     }
 
     #[test]

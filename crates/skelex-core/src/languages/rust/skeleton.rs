@@ -250,7 +250,8 @@ impl<'a> SkeletonBuilder<'a> {
                         "field_identifier" => {
                             name = self.node_text(&field_child);
                         }
-                        "type_identifier" | "generic_type" | "reference_type" | "primitive_type" => {
+                        "type_identifier" | "generic_type" | "reference_type"
+                        | "primitive_type" => {
                             ty = self.node_text(&field_child);
                         }
                         _ => {}
@@ -258,7 +259,11 @@ impl<'a> SkeletonBuilder<'a> {
                 }
 
                 if !name.is_empty() {
-                    fields.push(FieldSkeleton { name, ty, is_public });
+                    fields.push(FieldSkeleton {
+                        name,
+                        ty,
+                        is_public,
+                    });
                 }
             }
         }
@@ -386,7 +391,7 @@ impl<'a> SkeletonBuilder<'a> {
 
     fn extract_impls(&mut self, tree: &tree_sitter::Tree) -> Result<()> {
         let language = tree_sitter_rust::language();
-        
+
         // Simple impl (impl Type { ... })
         let query_str = r#"
             (impl_item
@@ -560,7 +565,7 @@ impl<'a> SkeletonBuilder<'a> {
 
     fn simplify_params(&self, node: &tree_sitter::Node) -> String {
         let full_params = self.node_text(node);
-        
+
         // For minimal detail, just show parameter count
         if self.detail == DetailLevel::Minimal {
             let mut count = 0;
@@ -640,7 +645,10 @@ impl<'a> SkeletonBuilder<'a> {
                         output.push_str(&format!("{}struct {} {{\n", vis, s.name));
                         for field in &s.fields {
                             let field_vis = if field.is_public { "pub " } else { "" };
-                            output.push_str(&format!("    {}{}: {},\n", field_vis, field.name, field.ty));
+                            output.push_str(&format!(
+                                "    {}{}: {},\n",
+                                field_vis, field.name, field.ty
+                            ));
                         }
                         output.push_str("}\n");
                     }
@@ -690,8 +698,15 @@ impl<'a> SkeletonBuilder<'a> {
         }
         let vis = if f.is_public { "pub " } else { "" };
         let async_kw = if f.is_async { "async " } else { "" };
-        let ret = f.return_type.as_ref().map(|t| format!(" -> {}", t)).unwrap_or_default();
-        output.push_str(&format!("{}{}{}fn {}{}{}\n", indent, vis, async_kw, f.name, f.params, ret));
+        let ret = f
+            .return_type
+            .as_ref()
+            .map(|t| format!(" -> {}", t))
+            .unwrap_or_default();
+        output.push_str(&format!(
+            "{}{}{}fn {}{}{}\n",
+            indent, vis, async_kw, f.name, f.params, ret
+        ));
     }
 
     fn node_text(&self, node: &tree_sitter::Node) -> String {

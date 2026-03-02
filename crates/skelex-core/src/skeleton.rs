@@ -17,16 +17,18 @@ pub fn generate_skeleton(file_path: &str, detail: DetailLevel) -> Result<String>
 }
 
 /// Generate a skeleton from source code.
-/// 
+///
 /// Note: This function defaults to Elixir for backward compatibility.
 /// For explicit language detection, use `generate_skeleton_from_source_with_path`.
 pub fn generate_skeleton_from_source(source: &str, detail: DetailLevel) -> Result<String> {
     let registry = LanguageRegistry::new();
-    let lang = registry.get_by_name("elixir").ok_or_else(|| AppError::Parse {
-        message: "Elixir language support not available".to_string(),
-        file: None,
-        line: None,
-    })?;
+    let lang = registry
+        .get_by_name("elixir")
+        .ok_or_else(|| AppError::Parse {
+            message: "Elixir language support not available".to_string(),
+            file: None,
+            line: None,
+        })?;
     lang.generate_skeleton(source, detail)
 }
 
@@ -37,16 +39,18 @@ pub fn generate_skeleton_from_source_with_path(
     detail: DetailLevel,
 ) -> Result<String> {
     let registry = LanguageRegistry::new();
-    let lang = registry.detect_language(path).ok_or_else(|| AppError::Parse {
-        message: format!(
-            "No language support for file extension: {}",
-            path.extension()
-                .and_then(|e| e.to_str())
-                .unwrap_or("unknown")
-        ),
-        file: Some(path.display().to_string()),
-        line: None,
-    })?;
+    let lang = registry
+        .detect_language(path)
+        .ok_or_else(|| AppError::Parse {
+            message: format!(
+                "No language support for file extension: {}",
+                path.extension()
+                    .and_then(|e| e.to_str())
+                    .unwrap_or("unknown")
+            ),
+            file: Some(path.display().to_string()),
+            line: None,
+        })?;
     lang.generate_skeleton(source, detail)
 }
 

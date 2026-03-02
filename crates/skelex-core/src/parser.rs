@@ -201,16 +201,18 @@ pub fn parse_source_with_registry(
     path: &Path,
     registry: &LanguageRegistry,
 ) -> Result<ParseResult> {
-    let lang = registry.detect_language(path).ok_or_else(|| AppError::Parse {
-        message: format!(
-            "No language support for file extension: {}",
-            path.extension()
-                .and_then(|e| e.to_str())
-                .unwrap_or("unknown")
-        ),
-        file: Some(path.display().to_string()),
-        line: None,
-    })?;
+    let lang = registry
+        .detect_language(path)
+        .ok_or_else(|| AppError::Parse {
+            message: format!(
+                "No language support for file extension: {}",
+                path.extension()
+                    .and_then(|e| e.to_str())
+                    .unwrap_or("unknown")
+            ),
+            file: Some(path.display().to_string()),
+            line: None,
+        })?;
 
     lang.parse_source(source, path)
 }

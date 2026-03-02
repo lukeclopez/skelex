@@ -26,7 +26,9 @@ fn cli_help_shows_usage() {
         .arg("--help")
         .assert()
         .success()
-        .stdout(predicate::str::contains("Multi-language dependency graph analyzer"))
+        .stdout(predicate::str::contains(
+            "Multi-language dependency graph analyzer",
+        ))
         .stdout(predicate::str::contains("Commands:"));
 }
 

@@ -47,9 +47,7 @@ pub trait LanguageSupport: Send + Sync {
     fn is_ignored_dir(&self, path: &Path) -> bool {
         path.file_name()
             .and_then(|name| name.to_str())
-            .map(|name| {
-                self.ignored_dirs().contains(&name) || name.starts_with('.')
-            })
+            .map(|name| self.ignored_dirs().contains(&name) || name.starts_with('.'))
             .unwrap_or(false)
     }
 }
@@ -121,7 +119,7 @@ mod tests {
     #[test]
     fn test_detect_elixir_file() {
         let registry = LanguageRegistry::new();
-        
+
         let ex_path = Path::new("lib/my_app/user.ex");
         let exs_path = Path::new("test/my_app_test.exs");
         let rs_path = Path::new("src/main.rs");

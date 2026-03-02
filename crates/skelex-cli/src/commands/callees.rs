@@ -28,7 +28,12 @@ pub fn execute(input: CalleesInput) -> Result<CalleesResult, AppError> {
 
     // Search all indexed languages
     let mut all_levels: Vec<Vec<GraphNode>> = vec![Vec::new(); input.depth];
-    for lang_name in workspace.indexed_languages().into_iter().map(String::from).collect::<Vec<_>>() {
+    for lang_name in workspace
+        .indexed_languages()
+        .into_iter()
+        .map(String::from)
+        .collect::<Vec<_>>()
+    {
         if let Ok(storage) = workspace.open_language_storage(&lang_name) {
             if let Ok(levels) = storage.find_callees(&input.function, input.depth) {
                 for (i, level) in levels.into_iter().enumerate() {

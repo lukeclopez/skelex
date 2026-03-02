@@ -23,7 +23,12 @@ pub fn execute(input: VizInput) -> Result<(), AppError> {
     } else {
         // Merge graphs from all indexed languages
         let mut combined = DependencyGraph::new();
-        for lang_name in workspace.indexed_languages().into_iter().map(String::from).collect::<Vec<_>>() {
+        for lang_name in workspace
+            .indexed_languages()
+            .into_iter()
+            .map(String::from)
+            .collect::<Vec<_>>()
+        {
             if let Ok(storage) = workspace.open_language_storage(&lang_name) {
                 if let Ok(graph) = storage.load_graph() {
                     combined.merge(&graph);
