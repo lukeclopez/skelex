@@ -3,7 +3,7 @@
 # Tests MCP protocol compliance and tool functionality
 
 SKELEX="./target/release/skelex"
-DB="skelex.db"
+DB="./tests/data/test_index.db"
 
 # Colors for output
 RED='\033[0;31m'
@@ -197,7 +197,7 @@ run_mcp_error_test "get_skeleton empty files" \
 
 echo ""
 echo "========================================"
-echo "  Results: ${GREEN}$passed passed${NC}, ${RED}$failed failed${NC}"
+echo -e "  Results: ${GREEN}$passed passed${NC}, ${RED}$failed failed${NC}"
 echo "========================================"
 
 [ $failed -eq 0 ]

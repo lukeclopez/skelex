@@ -1,9 +1,9 @@
 #!/bin/bash
 # Comprehensive test script for skelex CLI commands
-# Tests all commands documented in README.md against skelex.db
+# Tests all commands documented in README.md against test_index.db
 
 SKELEX="./target/release/skelex"
-DB="skelex.db"
+DB="./tests/data/test_index.db"
 
 # Colors for output
 RED='\033[0;31m'
@@ -90,30 +90,30 @@ run_test "help mcp" "$SKELEX mcp --help"
 
 echo ""
 echo -e "${YELLOW}=== Stats Command ===${NC}"
-run_test_pattern "stats basic" "$SKELEX stats" "Modules:"
-run_test_pattern "stats functions" "$SKELEX stats" "Functions:"
-run_test_pattern "stats edges" "$SKELEX stats" "Edges:"
-run_test_pattern "stats files" "$SKELEX stats" "Files:"
-run_test_pattern "stats top modules" "$SKELEX stats" "Top modules"
+run_test_pattern "stats basic" "$SKELEX stats $DB" "Modules:"
+run_test_pattern "stats functions" "$SKELEX stats $DB" "Functions:"
+run_test_pattern "stats edges" "$SKELEX stats $DB" "Edges:"
+run_test_pattern "stats files" "$SKELEX stats $DB" "Files:"
+run_test_pattern "stats top modules" "$SKELEX stats $DB" "Top modules"
 
 echo ""
 echo -e "${YELLOW}=== Query Commands ===${NC}"
-run_test_pattern "query: Logger" "$SKELEX query Logger" "Logger"
-run_test_pattern "query: GenServer" "$SKELEX query GenServer" "GenServer"
-run_test_pattern "query: Repo" "$SKELEX query Repo" "Repo"
-run_test_pattern "query with limit" "$SKELEX query Logger -n 5" "Logger"
-run_test_pattern "query centrality" "$SKELEX query Controller --mode centrality" "Results|No results"
-run_test_pattern "query dependencies" "$SKELEX query Repo --mode dependencies" "Results|No results"
-run_test_pattern "query dependents" "$SKELEX query Repo --mode dependents" "Results|No results"
-run_test "query no results" "$SKELEX query XyzNonExistent123"
+run_test_pattern "query: Logger" "$SKELEX query Logger --database $DB" "Logger"
+run_test_pattern "query: GenServer" "$SKELEX query GenServer --database $DB" "GenServer"
+run_test_pattern "query: Repo" "$SKELEX query Repo --database $DB" "Repo"
+run_test_pattern "query with limit" "$SKELEX query Logger --database $DB -n 5" "Logger"
+run_test_pattern "query centrality" "$SKELEX query Controller --database $DB --mode centrality" "Results|No results"
+run_test_pattern "query dependencies" "$SKELEX query Repo --database $DB --mode dependencies" "Results|No results"
+run_test_pattern "query dependents" "$SKELEX query Repo --database $DB --mode dependents" "Results|No results"
+run_test "query no results" "$SKELEX query XyzNonExistent123 --database $DB"
 
 echo ""
 echo -e "${YELLOW}=== Callers/Callees Commands ===${NC}"
-run_test "callers basic" "$SKELEX callers 'QRGoat.Repo.get/2'"
-run_test "callers depth 2" "$SKELEX callers 'QRGoat.Repo.get/2' -d 2"
-run_test "callers depth 3" "$SKELEX callers 'QRGoat.Repo.get/2' -d 3"
-run_test "callees basic" "$SKELEX callees 'QRGoat.Repo.get/2'"
-run_test "callees depth 2" "$SKELEX callees 'QRGoat.Repo.get/2' -d 2"
+run_test "callers basic" "$SKELEX callers 'QRGoat.Repo.get/2' --database $DB"
+run_test "callers depth 2" "$SKELEX callers 'QRGoat.Repo.get/2' --database $DB -d 2"
+run_test "callers depth 3" "$SKELEX callers 'QRGoat.Repo.get/2' --database $DB -d 3"
+run_test "callees basic" "$SKELEX callees 'QRGoat.Repo.get/2' --database $DB"
+run_test "callees depth 2" "$SKELEX callees 'QRGoat.Repo.get/2' --database $DB -d 2"
 
 echo ""
 echo -e "${YELLOW}=== Viz Commands ===${NC}"
@@ -147,7 +147,7 @@ run_test "missing db error" "$SKELEX stats nonexistent.db" "false"
 
 echo ""
 echo "========================================"
-echo "  Results: ${GREEN}$passed passed${NC}, ${RED}$failed failed${NC}"
+echo -e "  Results: ${GREEN}$passed passed${NC}, ${RED}$failed failed${NC}"
 echo "========================================"
 
 [ $failed -eq 0 ]
