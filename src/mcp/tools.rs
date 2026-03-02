@@ -86,6 +86,52 @@ impl ToolRegistry {
                     required: Some(vec!["function".to_string()]),
                 },
             },
+            Tool {
+                name: "get_impact_graph".to_string(),
+                description: "Show all code affected if a symbol changes. Use before refactoring to understand the blast radius of changes.".to_string(),
+                input_schema: ToolInputSchema {
+                    schema_type: "object".to_string(),
+                    properties: Some(json!({
+                        "symbol": {
+                            "type": "string",
+                            "description": "Fully qualified name (e.g., 'MyApp.Repo.get/2')"
+                        },
+                        "depth": {
+                            "type": "integer",
+                            "default": 5,
+                            "description": "Maximum traversal depth"
+                        },
+                        "format": {
+                            "type": "string",
+                            "enum": ["list", "tree", "mermaid"],
+                            "default": "tree",
+                            "description": "Output format: list (flat), tree (indented hierarchy), mermaid (diagram)"
+                        }
+                    })),
+                    required: Some(vec!["symbol".to_string()]),
+                },
+            },
+            Tool {
+                name: "get_skeleton".to_string(),
+                description: "Return token-efficient skeletons of files (70-90% token reduction). Shows module structure, function signatures, and optionally docs/specs without implementation bodies.".to_string(),
+                input_schema: ToolInputSchema {
+                    schema_type: "object".to_string(),
+                    properties: Some(json!({
+                        "files": {
+                            "type": "array",
+                            "items": { "type": "string" },
+                            "description": "File paths to skeletonize"
+                        },
+                        "detail": {
+                            "type": "string",
+                            "enum": ["minimal", "standard", "detailed"],
+                            "default": "standard",
+                            "description": "Detail level: minimal (signatures only), standard (+docs/specs), detailed (+moduledoc/types)"
+                        }
+                    })),
+                    required: Some(vec!["files".to_string()]),
+                },
+            },
         ]
     }
 
@@ -97,6 +143,8 @@ impl ToolRegistry {
             "index_status" => self.tool_index_status(),
             "find_callers" => self.tool_find_callers(&args),
             "find_callees" => self.tool_find_callees(&args),
+            "get_impact_graph" => self.tool_get_impact_graph(&args),
+            "get_skeleton" => self.tool_get_skeleton(&args),
             _ => ToolCallResult::error(format!("Unknown tool: {}", name)),
         }
     }
@@ -241,5 +289,172 @@ impl ToolRegistry {
             }
             Err(e) => ToolCallResult::error(format!("Failed to find callees: {}", e)),
         }
+    }
+
+    fn tool_get_impact_graph(&self, args: &Value) -> ToolCallResult {
+        let symbol = match args.get("symbol").and_then(|v| v.as_str()) {
+            Some(s) => s,
+            None => return ToolCallResult::error("Missing required parameter: symbol"),
+        };
+
+        let depth = args
+            .get("depth")
+            .and_then(|v| v.as_u64())
+            .unwrap_or(5) as usize;
+
+        let format = args
+            .get("format")
+            .and_then(|v| v.as_str())
+            .unwrap_or("tree");
+
+        match self.storage.find_callers(symbol, depth) {
+            Ok(callers) => {
+                if callers.iter().all(|level| level.is_empty()) {
+                    return ToolCallResult::text(format!(
+                        "No impact found for '{}'. This symbol has no callers.",
+                        symbol
+                    ));
+                }
+
+                let total_affected: usize = callers.iter().map(|l| l.len()).sum();
+                let output = match format {
+                    "list" => self.format_impact_list(symbol, &callers, total_affected),
+                    "mermaid" => self.format_impact_mermaid(symbol, &callers),
+                    _ => self.format_impact_tree(symbol, &callers, total_affected),
+                };
+
+                ToolCallResult::text(output)
+            }
+            Err(e) => ToolCallResult::error(format!("Failed to get impact graph: {}", e)),
+        }
+    }
+
+    fn format_impact_list(&self, symbol: &str, callers: &[Vec<crate::graph::GraphNode>], total: usize) -> String {
+        let mut output = format!(
+            "=== Impact Analysis for '{}' ===\nTotal affected: {} functions\n\n",
+            symbol, total
+        );
+
+        for (level, nodes) in callers.iter().enumerate() {
+            for node in nodes {
+                output.push_str(&format!(
+                    "[L{}] {} ({}:{})\n",
+                    level + 1,
+                    node.signature(),
+                    node.file_path.as_deref().unwrap_or("unknown"),
+                    node.line.unwrap_or(0)
+                ));
+            }
+        }
+        output
+    }
+
+    fn format_impact_tree(&self, symbol: &str, callers: &[Vec<crate::graph::GraphNode>], total: usize) -> String {
+        let mut output = format!(
+            "=== Impact Analysis for '{}' ===\nTotal affected: {} functions\n\n{}\n",
+            symbol, total, symbol
+        );
+
+        for (level, nodes) in callers.iter().enumerate() {
+            let indent = "  ".repeat(level + 1);
+            let prefix = if level == 0 { "├── " } else { "└── " };
+            for node in nodes {
+                output.push_str(&format!(
+                    "{}{}{}  ({}:{})\n",
+                    indent,
+                    prefix,
+                    node.signature(),
+                    node.file_path.as_deref().unwrap_or("?"),
+                    node.line.unwrap_or(0)
+                ));
+            }
+        }
+        output
+    }
+
+    fn format_impact_mermaid(&self, symbol: &str, callers: &[Vec<crate::graph::GraphNode>]) -> String {
+        let mut output = String::from("```mermaid\nflowchart BT\n");
+        let symbol_id = symbol.replace('.', "_").replace('/', "_");
+        output.push_str(&format!("    {}[\"{}\"]\n", symbol_id, symbol));
+
+        let mut seen = std::collections::HashSet::new();
+        seen.insert(symbol.to_string());
+
+        for nodes in callers.iter() {
+            for node in nodes {
+                let sig = node.signature();
+                if seen.insert(sig.clone()) {
+                    let node_id = sig.replace('.', "_").replace('/', "_");
+                    output.push_str(&format!("    {}[\"{}\"] --> {}\n", node_id, sig, symbol_id));
+                }
+            }
+        }
+
+        output.push_str("```\n");
+        output
+    }
+
+    fn tool_get_skeleton(&self, args: &Value) -> ToolCallResult {
+        let files = match args.get("files") {
+            Some(Value::Array(arr)) => {
+                arr.iter()
+                    .filter_map(|v| v.as_str().map(String::from))
+                    .collect::<Vec<_>>()
+            }
+            _ => return ToolCallResult::error("Missing required parameter: files (array of paths)"),
+        };
+
+        if files.is_empty() {
+            return ToolCallResult::error("files array cannot be empty");
+        }
+
+        let detail = args
+            .get("detail")
+            .and_then(|v| v.as_str())
+            .unwrap_or("standard");
+
+        let detail_level = match detail {
+            "minimal" => crate::skeleton::DetailLevel::Minimal,
+            "detailed" => crate::skeleton::DetailLevel::Detailed,
+            _ => crate::skeleton::DetailLevel::Standard,
+        };
+
+        let mut output = String::new();
+        let mut total_original = 0usize;
+        let mut total_skeleton = 0usize;
+
+        for file_path in &files {
+            match crate::skeleton::generate_skeleton(file_path, detail_level) {
+                Ok(skeleton) => {
+                    let original_size = std::fs::read_to_string(file_path)
+                        .map(|s| s.split_whitespace().count())
+                        .unwrap_or(0);
+                    let skeleton_size = skeleton.split_whitespace().count();
+                    
+                    total_original += original_size;
+                    total_skeleton += skeleton_size;
+
+                    output.push_str(&format!("// === {} ===\n", file_path));
+                    output.push_str(&skeleton);
+                    output.push_str("\n\n");
+                }
+                Err(e) => {
+                    output.push_str(&format!("// === {} ===\n// Error: {}\n\n", file_path, e));
+                }
+            }
+        }
+
+        if total_original > 0 {
+            let reduction = ((total_original - total_skeleton) as f64 / total_original as f64 * 100.0) as usize;
+            output.insert_str(
+                0,
+                &format!(
+                    "// Token reduction: ~{}% ({} -> {} tokens)\n\n",
+                    reduction, total_original, total_skeleton
+                ),
+            );
+        }
+
+        ToolCallResult::text(output)
     }
 }

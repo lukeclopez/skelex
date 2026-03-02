@@ -1,6 +1,7 @@
 mod graph;
 mod mcp;
 mod parser;
+mod skeleton;
 mod storage;
 mod viz;
 
