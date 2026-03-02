@@ -7,10 +7,10 @@ use axum::{
     Json, Router,
 };
 use serde_json::{json, Value};
-use skelex_core::Storage;
+use skelex_core::{Storage, Workspace};
 use std::io::{BufRead, BufReader, Write};
 use std::net::SocketAddr;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use tower_http::cors::{Any, CorsLayer};
 use tracing::{debug, error, info};
@@ -22,7 +22,7 @@ pub struct McpServer {
 
 #[derive(Clone)]
 struct HttpState {
-    db_path: PathBuf,
+    workspace_dir: PathBuf,
 }
 
 impl McpServer {
@@ -33,14 +33,36 @@ impl McpServer {
         }
     }
 
-    pub async fn run_http(
-        db_path: PathBuf,
+    /// Create a new MCP server from a workspace directory
+    pub fn new_workspace(workspace_dir: &Path) -> Result<Self, skelex_core::AppError> {
+        let workspace = Workspace::open(workspace_dir)?;
+        
+        // Get the first indexed language's storage, or return error if none indexed
+        let languages = workspace.indexed_languages();
+        if languages.is_empty() {
+            return Err(skelex_core::AppError::Validation {
+                message: "No languages indexed. Run 'skelex index' first.".to_string(),
+            });
+        }
+        
+        // Use the first language's storage for now
+        // TODO: Support multi-language queries in MCP
+        let storage = Rc::new(workspace.open_language_storage_owned(&languages[0])?);
+        
+        Ok(Self {
+            tools: ToolRegistry::new(storage),
+            initialized: false,
+        })
+    }
+
+    pub async fn run_http_workspace(
+        workspace_dir: PathBuf,
         port: u16,
     ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         let addr = SocketAddr::from(([127, 0, 0, 1], port));
         info!("Starting MCP server on http://{}", addr);
 
-        let state = HttpState { db_path };
+        let state = HttpState { workspace_dir };
 
         let cors = CorsLayer::new()
             .allow_origin(Any)
@@ -227,22 +249,21 @@ async fn handle_mcp_request(
     State(state): State<HttpState>,
     Json(request): Json<JsonRpcRequest>,
 ) -> (StatusCode, Json<JsonRpcResponse>) {
-    let db_path = state.db_path.clone();
+    let workspace_dir = state.workspace_dir.clone();
 
     // Use spawn_blocking to handle database operations
     let result = tokio::task::spawn_blocking(move || {
-        let storage = match Storage::open(&db_path) {
-            Ok(s) => Rc::new(s),
+        let mut server = match McpServer::new_workspace(&workspace_dir) {
+            Ok(s) => s,
             Err(e) => {
                 return JsonRpcResponse::error(
                     request.id.clone(),
                     error_codes::INTERNAL_ERROR,
-                    format!("Database error: {}", e),
+                    format!("Workspace error: {}", e),
                 );
             }
         };
 
-        let mut server = McpServer::new(storage);
         let message = serde_json::to_string(&request).unwrap_or_default();
 
         server

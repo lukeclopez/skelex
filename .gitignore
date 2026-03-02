@@ -13,3 +13,4 @@
 *.pdb
 
 /output/
+.skelex

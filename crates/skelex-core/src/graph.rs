@@ -415,6 +415,19 @@ impl DependencyGraph {
         // Additional alias resolution pass if needed
     }
 
+    /// Merge another graph into this one
+    pub fn merge(&mut self, other: &DependencyGraph) {
+        // Add all nodes from the other graph
+        for node in other.nodes() {
+            self.add_node(node.clone());
+        }
+
+        // Add all edges from the other graph
+        for (from, to, edge) in other.edges() {
+            self.add_edge(&from.id, &to.id, edge.clone());
+        }
+    }
+
     pub fn nodes(&self) -> impl Iterator<Item = &GraphNode> {
         self.graph.node_weights()
     }

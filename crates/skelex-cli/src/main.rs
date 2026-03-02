@@ -10,7 +10,7 @@ use tracing_subscriber::FmtSubscriber;
 
 #[derive(Parser)]
 #[command(name = "skelex")]
-#[command(author, version, about = "Elixir dependency graph analyzer", long_about = None)]
+#[command(author, version, about = "Multi-language dependency graph analyzer", long_about = None)]
 struct Cli {
     #[command(subcommand)]
     command: Commands,
@@ -22,19 +22,23 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
-    /// Index Elixir files and build dependency graph
+    /// Index source files and build dependency graph
     Index {
         /// Path(s) to index - supports glob patterns
         #[arg(required = true)]
         paths: Vec<String>,
 
-        /// Output database file
-        #[arg(short, long, default_value = "skelex.db")]
-        output: PathBuf,
+        /// Workspace root directory (default: current directory)
+        #[arg(short = 'C', long, default_value = ".")]
+        directory: PathBuf,
 
         /// Number of parallel workers (default: number of CPUs)
         #[arg(short = 'j', long)]
         jobs: Option<usize>,
+
+        /// Only index files for this language
+        #[arg(short = 'L', long)]
+        language: Option<String>,
     },
 
     /// Query the dependency graph
@@ -42,9 +46,9 @@ enum Commands {
         /// Search query (supports FTS5 syntax)
         query: String,
 
-        /// Database file to query
-        #[arg(short, long, default_value = "skelex.db")]
-        database: PathBuf,
+        /// Workspace root directory (default: current directory)
+        #[arg(short = 'C', long, default_value = ".")]
+        directory: PathBuf,
 
         /// Query mode
         #[arg(short, long, default_value = "search")]
@@ -53,13 +57,17 @@ enum Commands {
         /// Maximum number of results (must be > 0)
         #[arg(short = 'n', long, default_value = "20")]
         limit: NonZeroUsize,
+
+        /// Only query this specific language
+        #[arg(short = 'L', long)]
+        language: Option<String>,
     },
 
     /// Visualize the dependency graph
     Viz {
-        /// Database file to visualize
-        #[arg(default_value = "skelex.db")]
-        database: PathBuf,
+        /// Workspace root directory (default: current directory)
+        #[arg(short = 'C', long, default_value = ".")]
+        directory: PathBuf,
 
         /// Output file (SVG format)
         #[arg(short, long, default_value = "graph.svg")]
@@ -76,13 +84,21 @@ enum Commands {
         /// Output format
         #[arg(short = 'F', long, default_value = "svg")]
         format: OutputFormat,
+
+        /// Only visualize this specific language
+        #[arg(short = 'L', long)]
+        language: Option<String>,
     },
 
     /// Show statistics about the indexed codebase
     Stats {
-        /// Database file
-        #[arg(default_value = "skelex.db")]
-        database: PathBuf,
+        /// Workspace root directory (default: current directory)
+        #[arg(short = 'C', long, default_value = ".")]
+        directory: PathBuf,
+
+        /// Only show stats for this specific language
+        #[arg(short = 'L', long)]
+        language: Option<String>,
     },
 
     /// Find callers of a function
@@ -90,13 +106,17 @@ enum Commands {
         /// Function to find callers for (e.g., "MyModule.function/2")
         function: String,
 
-        /// Database file
-        #[arg(short = 'D', long, default_value = "skelex.db")]
-        database: PathBuf,
+        /// Workspace root directory (default: current directory)
+        #[arg(short = 'C', long, default_value = ".")]
+        directory: PathBuf,
 
         /// Depth of caller chain to traverse
         #[arg(short = 'd', long, default_value = "1")]
         depth: usize,
+
+        /// Only search this specific language
+        #[arg(short = 'L', long)]
+        language: Option<String>,
     },
 
     /// Find callees of a function
@@ -104,20 +124,24 @@ enum Commands {
         /// Function to find callees for (e.g., "MyModule.function/2")
         function: String,
 
-        /// Database file
-        #[arg(short = 'D', long, default_value = "skelex.db")]
-        database: PathBuf,
+        /// Workspace root directory (default: current directory)
+        #[arg(short = 'C', long, default_value = ".")]
+        directory: PathBuf,
 
         /// Depth of callee chain to traverse
         #[arg(short = 'd', long, default_value = "1")]
         depth: usize,
+
+        /// Only search this specific language
+        #[arg(short = 'L', long)]
+        language: Option<String>,
     },
 
     /// Start MCP server for AI agent integration
     Mcp {
-        /// Database file to serve
-        #[arg(short, long, default_value = "skelex.db")]
-        database: PathBuf,
+        /// Workspace root directory (default: current directory)
+        #[arg(short = 'C', long, default_value = ".")]
+        directory: PathBuf,
 
         /// Use stdio transport (for direct agent integration)
         #[arg(long)]
@@ -173,23 +197,26 @@ fn main() -> Result<(), AppError> {
     match cli.command {
         Commands::Index {
             paths,
-            output,
+            directory,
             jobs,
+            language,
         } => {
             info!("Indexing files...");
             let input = commands::index::IndexInput {
                 patterns: paths,
-                output,
+                directory,
                 jobs,
+                language,
             };
             commands::index::execute(input)?;
         }
 
         Commands::Query {
             query,
-            database,
+            directory,
             mode,
             limit,
+            language,
         } => {
             let mode = match mode {
                 CliQueryMode::Search => commands::query::QueryMode::Search,
@@ -199,46 +226,57 @@ fn main() -> Result<(), AppError> {
             };
             let input = commands::query::QueryInput {
                 query,
-                database,
+                directory,
                 mode,
                 limit,
+                language,
             };
             let result = commands::query::execute(input)?;
             print_query_result(&result);
         }
 
         Commands::Viz {
-            database,
+            directory,
             output,
             filter,
             open,
             format,
+            language,
         } => {
             let input = commands::viz::VizInput {
-                database,
+                directory,
                 output,
                 filter,
                 open,
                 format,
+                language,
             };
             commands::viz::execute(input)?;
         }
 
-        Commands::Stats { database } => {
-            let input = commands::stats::StatsInput { database };
+        Commands::Stats {
+            directory,
+            language,
+        } => {
+            let input = commands::stats::StatsInput {
+                directory,
+                language,
+            };
             let result = commands::stats::execute(input)?;
-            print_stats(&result.stats);
+            print_stats(&result.stats, result.language.as_deref());
         }
 
         Commands::Callers {
             function,
-            database,
+            directory,
             depth,
+            language,
         } => {
             let input = commands::callers::CallersInput {
                 function,
-                database,
+                directory,
                 depth,
+                language,
             };
             let result = commands::callers::execute(input)?;
             print_caller_callee_result(&result.function, &result.levels, "Callers");
@@ -246,25 +284,27 @@ fn main() -> Result<(), AppError> {
 
         Commands::Callees {
             function,
-            database,
+            directory,
             depth,
+            language,
         } => {
             let input = commands::callees::CalleesInput {
                 function,
-                database,
+                directory,
                 depth,
+                language,
             };
             let result = commands::callees::execute(input)?;
             print_caller_callee_result(&result.function, &result.levels, "Callees");
         }
 
         Commands::Mcp {
-            database,
+            directory,
             stdio,
             port,
         } => {
             let input = commands::mcp::McpInput {
-                database,
+                directory,
                 stdio,
                 port,
             };
@@ -281,8 +321,12 @@ fn main() -> Result<(), AppError> {
     Ok(())
 }
 
-fn print_stats(stats: &skelex_core::Stats) {
-    println!("=== Skelex Statistics ===\n");
+fn print_stats(stats: &skelex_core::Stats, language: Option<&str>) {
+    if let Some(lang) = language {
+        println!("=== Skelex Statistics ({}) ===\n", lang);
+    } else {
+        println!("=== Skelex Statistics ===\n");
+    }
     println!("Modules:   {}", stats.module_count);
     println!("Functions: {}", stats.function_count);
     println!("Edges:     {}", stats.edge_count);

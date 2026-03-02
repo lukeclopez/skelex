@@ -7,6 +7,7 @@ pub struct Storage {
     conn: Connection,
 }
 
+#[derive(Debug)]
 pub struct Stats {
     pub module_count: usize,
     pub function_count: usize,

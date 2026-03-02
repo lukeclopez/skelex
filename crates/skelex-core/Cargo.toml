@@ -10,6 +10,7 @@ license.workspace = true
 # Parsing
 tree-sitter.workspace = true
 tree-sitter-elixir.workspace = true
+tree-sitter-rust.workspace = true
 
 # Graph
 petgraph.workspace = true

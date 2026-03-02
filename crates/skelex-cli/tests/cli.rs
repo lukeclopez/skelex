@@ -26,7 +26,7 @@ fn cli_help_shows_usage() {
         .arg("--help")
         .assert()
         .success()
-        .stdout(predicate::str::contains("Elixir dependency graph analyzer"))
+        .stdout(predicate::str::contains("Multi-language dependency graph analyzer"))
         .stdout(predicate::str::contains("Commands:"));
 }
 
@@ -45,8 +45,8 @@ fn cli_index_help() {
         .args(["index", "--help"])
         .assert()
         .success()
-        .stdout(predicate::str::contains("Index Elixir files"))
-        .stdout(predicate::str::contains("--output"));
+        .stdout(predicate::str::contains("Index source files"))
+        .stdout(predicate::str::contains("--directory"));
 }
 
 #[test]

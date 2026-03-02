@@ -16,6 +16,7 @@ skelex-mcp = { path = "crates/skelex-mcp" }
 # Parsing
 tree-sitter = "0.22"
 tree-sitter-elixir = "0.2"
+tree-sitter-rust = "0.21"
 
 # Graph
 petgraph = "0.6"
