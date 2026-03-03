@@ -107,13 +107,37 @@ fn extract_functions(
     let language = get_language();
 
     let query_str = r#"
-        (call
-          target: (identifier) @keyword
-          (arguments
-            (call
-              target: (identifier) @func_name
-              (arguments) @args)?)
-          (#match? @keyword "^(def|defp)$"))
+        [
+          (call
+            target: (identifier) @keyword
+            (arguments
+              (call
+                target: (identifier) @func_name
+                (arguments)? @args))
+            (#match? @keyword "^(def|defp)$"))
+
+          (call
+            target: (identifier) @keyword
+            (arguments
+              (binary_operator
+                left: (call
+                  target: (identifier) @func_name
+                  (arguments)? @args)))
+            (#match? @keyword "^(def|defp)$"))
+
+          (call
+            target: (identifier) @keyword
+            (arguments
+              (identifier) @func_name)
+            (#match? @keyword "^(def|defp)$"))
+
+          (call
+            target: (identifier) @keyword
+            (arguments
+              (binary_operator
+                left: (identifier) @func_name))
+            (#match? @keyword "^(def|defp)$"))
+        ]
     "#;
 
     let query = Query::new(&language, query_str)?;
@@ -448,12 +472,35 @@ fn find_enclosing_function(line: usize, source: &str, tree: &tree_sitter::Tree) 
     let language = get_language();
 
     let query_str = r#"
-        (call
-          target: (identifier) @keyword
-          (arguments
-            (call
-              target: (identifier) @func_name))
-          (#match? @keyword "^(def|defp)$"))
+        [
+          (call
+            target: (identifier) @keyword
+            (arguments
+              (call
+                target: (identifier) @func_name))
+            (#match? @keyword "^(def|defp)$"))
+
+          (call
+            target: (identifier) @keyword
+            (arguments
+              (binary_operator
+                left: (call
+                  target: (identifier) @func_name)))
+            (#match? @keyword "^(def|defp)$"))
+
+          (call
+            target: (identifier) @keyword
+            (arguments
+              (identifier) @func_name)
+            (#match? @keyword "^(def|defp)$"))
+
+          (call
+            target: (identifier) @keyword
+            (arguments
+              (binary_operator
+                left: (identifier) @func_name))
+            (#match? @keyword "^(def|defp)$"))
+        ]
     "#;
 
     let query = Query::new(&language, query_str).ok()?;
@@ -529,5 +576,33 @@ end
         assert_eq!(result.modules.len(), 1);
         assert_eq!(result.modules[0].name, "MyApp.Example");
         assert!(!result.functions.is_empty());
+        assert!(!result.calls.is_empty());
+    }
+
+    #[test]
+    fn test_parse_guards() {
+        let source = r#"
+defmodule MyApp.Example do
+  def start do
+    :ok
+  end
+  def handle(conn, params) when is_binary(params) do
+    normalize_url(params)
+  end
+  def do_thing when true do
+    :ok
+  end
+  defp private_func do
+    :ok
+  end
+end
+"#;
+        let mut parser = Parser::new();
+        let language = get_language();
+        parser.set_language(&language).unwrap();
+
+        let path = PathBuf::from("test.ex");
+        let result = parse_source(source, &path).unwrap();
+        assert_eq!(result.functions.len(), 4);
     }
 }

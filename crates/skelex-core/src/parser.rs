@@ -88,7 +88,13 @@ pub fn collect_files_with_registry(
                 .into_iter()
                 .filter_entry(|e| !is_ignored_dir_for_registry(e.path(), registry))
             {
-                let entry = entry?;
+                let entry = match entry {
+                    Ok(e) => e,
+                    Err(e) => {
+                        tracing::debug!("Skipping path during traversal: {}", e);
+                        continue;
+                    }
+                };
                 if entry.file_type().is_file() && registry.detect_language(entry.path()).is_some() {
                     files.push(entry.path().to_path_buf());
                 }
@@ -104,7 +110,13 @@ pub fn collect_files_with_registry(
                         .into_iter()
                         .filter_entry(|e| !is_ignored_dir_for_registry(e.path(), registry))
                     {
-                        let entry = entry?;
+                        let entry = match entry {
+                            Ok(e) => e,
+                            Err(e) => {
+                                tracing::debug!("Skipping path during traversal: {}", e);
+                                continue;
+                            }
+                        };
                         if entry.file_type().is_file()
                             && registry.detect_language(entry.path()).is_some()
                         {
@@ -151,7 +163,13 @@ pub fn collect_files_for_language(
                 .into_iter()
                 .filter_entry(|e| !language.is_ignored_dir(e.path()))
             {
-                let entry = entry?;
+                let entry = match entry {
+                    Ok(e) => e,
+                    Err(e) => {
+                        tracing::debug!("Skipping path during traversal: {}", e);
+                        continue;
+                    }
+                };
                 if entry.file_type().is_file() && language.matches_file(entry.path()) {
                     files.push(entry.path().to_path_buf());
                 }
@@ -167,7 +185,13 @@ pub fn collect_files_for_language(
                         .into_iter()
                         .filter_entry(|e| !language.is_ignored_dir(e.path()))
                     {
-                        let entry = entry?;
+                        let entry = match entry {
+                            Ok(e) => e,
+                            Err(e) => {
+                                tracing::debug!("Skipping path during traversal: {}", e);
+                                continue;
+                            }
+                        };
                         if entry.file_type().is_file() && language.matches_file(entry.path()) {
                             files.push(entry.path().to_path_buf());
                         }

@@ -345,14 +345,52 @@ impl Storage {
 
         let mut current_ids: Vec<String> = Vec::new();
 
-        // 1. Try to find nodes where function name matches exactly
+        // 1. Try to find nodes where function name matches exactly or id matches exactly
         let mut stmt = self
             .conn
             .prepare("SELECT id FROM nodes WHERE function = ?1 OR id = ?1")?;
-        let nodes_by_func: Vec<String> = stmt
+        let mut nodes_by_func: Vec<String> = stmt
             .query_map(params![function], |row| row.get(0))?
             .filter_map(|r| r.ok())
             .collect();
+
+        // 2. If no exact match and it contains a module prefix, try to match module + function
+        if nodes_by_func.is_empty() && function.contains('.') {
+            if let Some(last_dot) = function.rfind('.') {
+                let module = &function[..last_dot];
+                let func_with_arity = &function[last_dot + 1..];
+
+                let (func_name, arity) = if let Some(slash) = func_with_arity.find('/') {
+                    (
+                        func_with_arity[..slash].to_string(),
+                        Some(func_with_arity[slash + 1..].to_string()),
+                    )
+                } else {
+                    (func_with_arity.to_string(), None)
+                };
+
+                let sql = if arity.is_some() {
+                    "SELECT id FROM nodes WHERE module = ?1 AND function = ?2 AND arity = ?3"
+                } else {
+                    "SELECT id FROM nodes WHERE module = ?1 AND function = ?2"
+                };
+
+                let mut stmt = self.conn.prepare(sql)?;
+                if let Some(a_str) = arity {
+                    if let Ok(a_num) = a_str.parse::<usize>() {
+                        nodes_by_func = stmt
+                            .query_map(params![module, func_name, a_num], |row| row.get(0))?
+                            .filter_map(|r| r.ok())
+                            .collect();
+                    }
+                } else {
+                    nodes_by_func = stmt
+                        .query_map(params![module, func_name], |row| row.get(0))?
+                        .filter_map(|r| r.ok())
+                        .collect();
+                }
+            }
+        }
 
         if !nodes_by_func.is_empty() {
             current_ids = nodes_by_func;
