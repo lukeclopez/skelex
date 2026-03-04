@@ -50,12 +50,35 @@ impl From<&str> for NodeId {
     }
 }
 
+// ============================================================================
+// String-based NodeType (language-agnostic)
+// ============================================================================
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
-pub enum NodeType {
-    Module,
-    Function,
-    Struct,
-    Protocol,
+pub struct NodeType(String);
+
+impl NodeType {
+    pub fn new(s: impl Into<String>) -> Self {
+        Self(s.into())
+    }
+
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+
+    pub fn is_module(&self) -> bool {
+        self.0 == "module"
+    }
+
+    pub fn is_function(&self) -> bool {
+        self.0 == "function"
+    }
+}
+
+impl std::fmt::Display for NodeType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -82,7 +105,7 @@ impl GraphNode {
     pub fn module_node(name: &str, file_path: Option<&str>, line: Option<usize>) -> Self {
         Self {
             id: NodeId::module(name),
-            node_type: NodeType::Module,
+            node_type: NodeType::new("module"),
             module: name.to_string(),
             function: None,
             arity: None,
@@ -102,7 +125,7 @@ impl GraphNode {
     ) -> Self {
         Self {
             id: NodeId::function(module, function, arity),
-            node_type: NodeType::Function,
+            node_type: NodeType::new("function"),
             module: module.to_string(),
             function: Some(function.to_string()),
             arity: Some(arity),
@@ -123,6 +146,7 @@ impl GraphNode {
 
 pub struct GraphNodeBuilder {
     module: String,
+    node_type: Option<NodeType>,
     function: Option<String>,
     arity: Option<usize>,
     file_path: Option<String>,
@@ -134,6 +158,7 @@ impl GraphNodeBuilder {
     pub fn module(name: impl Into<String>) -> Self {
         Self {
             module: name.into(),
+            node_type: None,
             function: None,
             arity: None,
             file_path: None,
@@ -167,17 +192,23 @@ impl GraphNodeBuilder {
         self
     }
 
+    pub fn node_type(mut self, node_type: NodeType) -> Self {
+        self.node_type = Some(node_type);
+        self
+    }
+
     pub fn build(self) -> GraphNode {
+        let (id, default_type) = match (&self.function, self.arity) {
+            (Some(f), Some(a)) => (
+                NodeId::function(&self.module, f, a),
+                NodeType::new("function"),
+            ),
+            _ => (NodeId::module(&self.module), NodeType::new("module")),
+        };
+
         GraphNode {
-            id: match (&self.function, self.arity) {
-                (Some(f), Some(a)) => NodeId::function(&self.module, f, a),
-                _ => NodeId::module(&self.module),
-            },
-            node_type: if self.function.is_some() {
-                NodeType::Function
-            } else {
-                NodeType::Module
-            },
+            id,
+            node_type: self.node_type.unwrap_or(default_type),
             module: self.module,
             function: self.function,
             arity: self.arity,
@@ -188,26 +219,26 @@ impl GraphNodeBuilder {
     }
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
-pub enum EdgeType {
-    Call,
-    Use,
-    Import,
-    Alias,
-    Implement,
-    Contains,
+// ============================================================================
+// String-based EdgeType (language-agnostic)
+// ============================================================================
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+pub struct EdgeType(String);
+
+impl EdgeType {
+    pub fn new(s: impl Into<String>) -> Self {
+        Self(s.into())
+    }
+
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
 }
 
 impl std::fmt::Display for EdgeType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            EdgeType::Call => write!(f, "call"),
-            EdgeType::Use => write!(f, "use"),
-            EdgeType::Import => write!(f, "import"),
-            EdgeType::Alias => write!(f, "alias"),
-            EdgeType::Implement => write!(f, "implement"),
-            EdgeType::Contains => write!(f, "contains"),
-        }
+        write!(f, "{}", self.0)
     }
 }
 
@@ -290,7 +321,7 @@ impl DependencyGraph {
                 &module_id,
                 &func_id,
                 GraphEdge {
-                    edge_type: EdgeType::Contains,
+                    edge_type: EdgeType::new("contains"),
                     line: Some(func.line),
                 },
             );
@@ -319,7 +350,7 @@ impl DependencyGraph {
                 &from_module_id,
                 &target_module_id,
                 GraphEdge {
-                    edge_type: EdgeType::Alias,
+                    edge_type: EdgeType::new("alias"),
                     line: Some(alias.line),
                 },
             );
@@ -337,7 +368,7 @@ impl DependencyGraph {
                 &from_module_id,
                 &target_module_id,
                 GraphEdge {
-                    edge_type: EdgeType::Use,
+                    edge_type: EdgeType::new("use"),
                     line: Some(use_decl.line),
                 },
             );
@@ -355,7 +386,7 @@ impl DependencyGraph {
                 &from_module_id,
                 &target_module_id,
                 GraphEdge {
-                    edge_type: EdgeType::Import,
+                    edge_type: EdgeType::new("import"),
                     line: Some(import.line),
                 },
             );
@@ -389,7 +420,7 @@ impl DependencyGraph {
                     &caller_id,
                     &callee_id,
                     GraphEdge {
-                        edge_type: EdgeType::Call,
+                        edge_type: EdgeType::new("call"),
                         line: Some(call.line),
                     },
                 );
@@ -479,7 +510,7 @@ mod tests {
             &NodeId::module("MyApp"),
             &NodeId::function("MyApp", "hello", 1),
             GraphEdge {
-                edge_type: EdgeType::Contains,
+                edge_type: EdgeType::new("contains"),
                 line: None,
             },
         );
@@ -530,7 +561,7 @@ mod tests {
             .build();
 
         assert_eq!(node.module, "MyApp.Accounts");
-        assert_eq!(node.node_type, NodeType::Module);
+        assert_eq!(node.node_type, NodeType::new("module"));
         assert!(node.function.is_none());
         assert_eq!(node.file_path, Some("lib/my_app/accounts.ex".to_string()));
         assert_eq!(node.line, Some(1));
@@ -547,7 +578,7 @@ mod tests {
             .build();
 
         assert_eq!(node.module, "MyApp.Accounts");
-        assert_eq!(node.node_type, NodeType::Function);
+        assert_eq!(node.node_type, NodeType::new("function"));
         assert_eq!(node.function, Some("get_user".to_string()));
         assert_eq!(node.arity, Some(1));
         assert_eq!(node.id.as_str(), "function:MyApp.Accounts:get_user/1");
@@ -562,7 +593,7 @@ mod tests {
             .build();
 
         assert!(node.is_private);
-        assert_eq!(node.node_type, NodeType::Function);
+        assert_eq!(node.node_type, NodeType::new("function"));
     }
 
     #[test]
@@ -634,7 +665,7 @@ mod tests {
         // Count call edges
         let call_edges: Vec<_> = graph
             .edges()
-            .filter(|(_, _, e)| e.edge_type == EdgeType::Call)
+            .filter(|(_, _, e)| e.edge_type == EdgeType::new("call"))
             .collect();
 
         assert_eq!(call_edges.len(), 1, "Should have exactly one call edge");
@@ -642,6 +673,6 @@ mod tests {
         let (from, to, edge) = &call_edges[0];
         assert_eq!(from.function.as_deref(), Some("parse_source"));
         assert_eq!(to.function.as_deref(), Some("parse_source_with_registry"));
-        assert_eq!(edge.edge_type, EdgeType::Call);
+        assert_eq!(edge.edge_type, EdgeType::new("call"));
     }
 }

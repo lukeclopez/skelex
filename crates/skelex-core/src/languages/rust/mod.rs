@@ -27,6 +27,10 @@ impl LanguageSupport for RustLanguage {
         &["target", "node_modules", ".cargo"]
     }
 
+    fn default_index_patterns(&self) -> &[&'static str] {
+        &["crates/**/*.rs", "src/**/*.rs"]
+    }
+
     fn tree_sitter_language(&self) -> tree_sitter::Language {
         tree_sitter_rust::language()
     }
@@ -37,6 +41,18 @@ impl LanguageSupport for RustLanguage {
 
     fn generate_skeleton(&self, source: &str, detail: DetailLevel) -> Result<String> {
         skeleton::generate_skeleton_from_source(source, detail)
+    }
+
+    fn importer_edge_types(&self) -> &[&'static str] {
+        &["use"]
+    }
+
+    fn importee_edge_types(&self) -> &[&'static str] {
+        &["use"]
+    }
+
+    fn impact_edge_types(&self) -> &[&'static str] {
+        &["call", "use", "implement"]
     }
 }
 

@@ -2,7 +2,7 @@ use crate::error::{AppError, Result};
 use crate::graph::DependencyGraph;
 use crate::languages::LanguageRegistry;
 use crate::parser::{collect_files_for_language, parse_file};
-use crate::storage::{Stats, Storage};
+use crate::storage::{EdgeTypes, Stats, Storage};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::fs;
@@ -159,6 +159,17 @@ fn is_leap_year(year: i64) -> bool {
     (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)
 }
 
+/// Build EdgeTypes from a LanguageSupport implementation.
+fn edge_types_from_language(lang: &dyn crate::languages::LanguageSupport) -> EdgeTypes {
+    EdgeTypes {
+        caller: lang.caller_edge_types().iter().map(|s| s.to_string()).collect(),
+        callee: lang.callee_edge_types().iter().map(|s| s.to_string()).collect(),
+        importer: lang.importer_edge_types().iter().map(|s| s.to_string()).collect(),
+        importee: lang.importee_edge_types().iter().map(|s| s.to_string()).collect(),
+        impact: lang.impact_edge_types().iter().map(|s| s.to_string()).collect(),
+    }
+}
+
 /// Multi-language workspace manager.
 ///
 /// Manages per-language databases in a `.skelex/` directory:
@@ -266,7 +277,9 @@ impl Workspace {
         self.ensure_skelex_dir()?;
 
         let db_path = self.database_path(language);
-        let storage = Storage::new(&db_path)?;
+        let edge_types = self.edge_types_for_language(language);
+        let storage = Storage::new(&db_path, edge_types)?;
+
         storage.save_graph(graph)?;
 
         self.manifest.update_language(
@@ -293,7 +306,8 @@ impl Workspace {
                     path: db_path.display().to_string(),
                 });
             }
-            let storage = Storage::open(&db_path)?;
+            let edge_types = self.edge_types_for_language(language);
+            let storage = Storage::open(&db_path, edge_types)?;
             self.storages.insert(language.to_string(), storage);
         }
         Ok(self.storages.get(language).unwrap())
@@ -307,7 +321,24 @@ impl Workspace {
                 path: db_path.display().to_string(),
             });
         }
-        Storage::open(&db_path)
+        let edge_types = self.edge_types_for_language(language);
+        Storage::open(&db_path, edge_types)
+    }
+
+    /// Build edge types for a language from its LanguageSupport implementation.
+    fn edge_types_for_language(&self, language: &str) -> EdgeTypes {
+        if let Some(lang) = self.registry().get_by_name(language) {
+            edge_types_from_language(lang)
+        } else {
+            // Minimal fallback for unknown languages
+            EdgeTypes {
+                caller: vec!["call".to_string()],
+                callee: vec!["call".to_string()],
+                importer: vec!["import".to_string()],
+                importee: vec!["import".to_string()],
+                impact: vec!["call".to_string(), "import".to_string()],
+            }
+        }
     }
 
     /// Get stats for a specific language
@@ -504,22 +535,23 @@ impl Workspace {
         Ok(true) // Indexing was performed
     }
 
-    /// Auto-index all available languages if needed
+    /// Auto-index all available languages if needed.
+    ///
+    /// Uses each language's `default_index_patterns()` to discover source files.
     pub fn auto_index(&mut self) -> Result<usize> {
         let mut indexed_count = 0;
 
-        // Common patterns for different languages
+        // Get patterns from each language's LanguageSupport implementation
         let language_patterns: Vec<(String, Vec<String>)> = self
             .registry()
-            .language_names()
-            .iter()
-            .map(|lang_name| {
-                let patterns = match *lang_name {
-                    "rust" => vec!["crates/**/*.rs".to_string(), "src/**/*.rs".to_string()],
-                    "elixir" => vec!["lib/**/*.ex".to_string(), "test/**/*.exs".to_string()],
-                    _ => vec![format!("**/*.{}", lang_name)],
-                };
-                ((*lang_name).to_string(), patterns)
+            .all()
+            .map(|lang| {
+                let patterns = lang
+                    .default_index_patterns()
+                    .iter()
+                    .map(|p| p.to_string())
+                    .collect();
+                (lang.name().to_string(), patterns)
             })
             .collect();
 

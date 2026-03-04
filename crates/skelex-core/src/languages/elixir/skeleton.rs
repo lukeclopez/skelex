@@ -136,7 +136,7 @@ impl<'a> SkeletonBuilder<'a> {
                     (arguments) @args)
                   (identifier) @func_name
                 ])
-              (#match? @keyword "^(def|defp)$"))
+              (#match? @keyword "^(def|defp|defdelegate)$"))
         "#;
 
         let query = Query::new(&language, query_str)?;

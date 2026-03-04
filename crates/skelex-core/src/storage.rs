@@ -3,8 +3,18 @@ use crate::graph::{DependencyGraph, EdgeType, GraphEdge, GraphNode, NodeId, Node
 use rusqlite::{params, Connection};
 use std::path::Path;
 
+#[derive(Debug, Clone)]
+pub struct EdgeTypes {
+    pub caller: Vec<String>,
+    pub callee: Vec<String>,
+    pub importer: Vec<String>,
+    pub importee: Vec<String>,
+    pub impact: Vec<String>,
+}
+
 pub struct Storage {
     conn: Connection,
+    edge_types: EdgeTypes,
 }
 
 #[derive(Debug)]
@@ -17,21 +27,21 @@ pub struct Stats {
 }
 
 impl Storage {
-    pub fn new(path: &Path) -> Result<Self> {
+    pub fn new(path: &Path, edge_types: EdgeTypes) -> Result<Self> {
         let conn = Connection::open(path)?;
-        let storage = Self { conn };
+        let storage = Self { conn, edge_types };
         storage.init_schema()?;
         Ok(storage)
     }
 
-    pub fn open(path: &Path) -> Result<Self> {
+    pub fn open(path: &Path, edge_types: EdgeTypes) -> Result<Self> {
         if !path.exists() {
             return Err(AppError::DatabaseNotFound {
                 path: path.display().to_string(),
             });
         }
         let conn = Connection::open(path)?;
-        Ok(Self { conn })
+        Ok(Self { conn, edge_types })
     }
 
     fn init_schema(&self) -> Result<()> {
@@ -107,15 +117,9 @@ impl Storage {
             )?;
 
             for node in graph.nodes() {
-                let node_type = match node.node_type {
-                    NodeType::Module => "module",
-                    NodeType::Function => "function",
-                    NodeType::Struct => "struct",
-                    NodeType::Protocol => "protocol",
-                };
                 stmt.execute(params![
                     node.id.as_str(),
-                    node_type,
+                    node.node_type.as_str(),
                     node.module,
                     node.function,
                     node.arity,
@@ -168,15 +172,9 @@ impl Storage {
         let nodes = stmt.query_map([], |row| {
             let id_str: String = row.get(0)?;
             let node_type_str: String = row.get(1)?;
-            let node_type = match node_type_str.as_str() {
-                "function" => NodeType::Function,
-                "struct" => NodeType::Struct,
-                "protocol" => NodeType::Protocol,
-                _ => NodeType::Module,
-            };
             Ok(GraphNode {
                 id: NodeId::from(id_str),
-                node_type,
+                node_type: NodeType::new(node_type_str),
                 module: row.get(2)?,
                 function: row.get(3)?,
                 arity: row.get(4)?,
@@ -198,15 +196,7 @@ impl Storage {
             let to_id: String = row.get(1)?;
             let edge_type_str: String = row.get(2)?;
             let line: Option<usize> = row.get(3)?;
-            let edge_type = match edge_type_str.as_str() {
-                "call" => EdgeType::Call,
-                "use" => EdgeType::Use,
-                "import" => EdgeType::Import,
-                "alias" => EdgeType::Alias,
-                "implement" => EdgeType::Implement,
-                _ => EdgeType::Contains,
-            };
-            Ok((from_id, to_id, GraphEdge { edge_type, line }))
+            Ok((from_id, to_id, GraphEdge { edge_type: EdgeType::new(edge_type_str), line }))
         })?;
 
         for edge in edges {
@@ -265,15 +255,9 @@ impl Storage {
         let nodes = stmt.query_map(params, |row| {
             let id_str: String = row.get(0)?;
             let node_type_str: String = row.get(1)?;
-            let node_type = match node_type_str.as_str() {
-                "function" => NodeType::Function,
-                "struct" => NodeType::Struct,
-                "protocol" => NodeType::Protocol,
-                _ => NodeType::Module,
-            };
             Ok(GraphNode {
                 id: NodeId::from(id_str),
-                node_type,
+                node_type: NodeType::new(node_type_str),
                 module: row.get(2)?,
                 function: row.get(3)?,
                 arity: row.get(4)?,
@@ -327,28 +311,28 @@ impl Storage {
     }
 
     pub fn find_callers(&self, function: &str, depth: usize) -> Result<Vec<Vec<GraphNode>>> {
-        self.find_neighbors(function, depth, true, Some(&["call"]))
+        let types: Vec<&str> = self.edge_types.caller.iter().map(|s| s.as_str()).collect();
+        self.find_neighbors(function, depth, true, Some(&types))
     }
 
     pub fn find_callees(&self, function: &str, depth: usize) -> Result<Vec<Vec<GraphNode>>> {
-        self.find_neighbors(function, depth, false, Some(&["call"]))
+        let types: Vec<&str> = self.edge_types.callee.iter().map(|s| s.as_str()).collect();
+        self.find_neighbors(function, depth, false, Some(&types))
     }
 
     pub fn find_importers(&self, module: &str, depth: usize) -> Result<Vec<Vec<GraphNode>>> {
-        self.find_neighbors(module, depth, true, Some(&["use", "import"]))
+        let types: Vec<&str> = self.edge_types.importer.iter().map(|s| s.as_str()).collect();
+        self.find_neighbors(module, depth, true, Some(&types))
     }
 
     pub fn find_importees(&self, module: &str, depth: usize) -> Result<Vec<Vec<GraphNode>>> {
-        self.find_neighbors(module, depth, false, Some(&["use", "import"]))
+        let types: Vec<&str> = self.edge_types.importee.iter().map(|s| s.as_str()).collect();
+        self.find_neighbors(module, depth, false, Some(&types))
     }
 
     pub fn find_impacts(&self, symbol: &str, depth: usize) -> Result<Vec<Vec<GraphNode>>> {
-        self.find_neighbors(
-            symbol,
-            depth,
-            true,
-            Some(&["call", "use", "import", "implement", "alias"]),
-        )
+        let types: Vec<&str> = self.edge_types.impact.iter().map(|s| s.as_str()).collect();
+        self.find_neighbors(symbol, depth, true, Some(&types))
     }
 
     fn find_neighbors(
@@ -468,18 +452,12 @@ impl Storage {
 
             let mut rows = stmt.query(rusqlite::params_from_iter(&current_ids))?;
             while let Some(row) = rows.next()? {
-                let node_type_str: String = row.get(1)?;
-                let node_type = match node_type_str.as_str() {
-                    "function" => NodeType::Function,
-                    "struct" => NodeType::Struct,
-                    "protocol" => NodeType::Protocol,
-                    _ => NodeType::Module,
-                };
                 let id_str: String = row.get(0)?;
+                let node_type_str: String = row.get(1)?;
                 next_ids.push(id_str.clone());
                 level_nodes.push(GraphNode {
                     id: NodeId::from(id_str),
-                    node_type,
+                    node_type: NodeType::new(node_type_str),
                     module: row.get(2)?,
                     function: row.get(3)?,
                     arity: row.get(4)?,

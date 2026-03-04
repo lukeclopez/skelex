@@ -114,7 +114,7 @@ fn extract_functions(
               (call
                 target: (identifier) @func_name
                 (arguments)? @args))
-            (#match? @keyword "^(def|defp)$"))
+            (#match? @keyword "^(def|defp|defdelegate)$"))
 
           (call
             target: (identifier) @keyword
@@ -123,20 +123,20 @@ fn extract_functions(
                 left: (call
                   target: (identifier) @func_name
                   (arguments)? @args)))
-            (#match? @keyword "^(def|defp)$"))
+            (#match? @keyword "^(def|defp|defdelegate)$"))
 
           (call
             target: (identifier) @keyword
             (arguments
               (identifier) @func_name)
-            (#match? @keyword "^(def|defp)$"))
+            (#match? @keyword "^(def|defp|defdelegate)$"))
 
           (call
             target: (identifier) @keyword
             (arguments
               (binary_operator
                 left: (identifier) @func_name))
-            (#match? @keyword "^(def|defp)$"))
+            (#match? @keyword "^(def|defp|defdelegate)$"))
         ]
     "#;
 
@@ -175,6 +175,9 @@ fn extract_functions(
             });
         }
     }
+
+    // Special handling for defdelegate which often has a bit more complex arguments
+    // but extract_functions covers the basic func_name and arity already.
 
     Ok(())
 }
@@ -396,6 +399,7 @@ fn extract_calls(
     let keywords = [
         "def",
         "defp",
+        "defdelegate",
         "defmodule",
         "defmacro",
         "defmacrop",
@@ -424,11 +428,13 @@ fn extract_calls(
         let mut func_name = "";
         let mut arity = 0;
         let mut line = 0;
+        let mut func_node: Option<tree_sitter::Node> = None;
 
         for capture in match_.captures {
             if capture.index == func_name_idx {
                 func_name = node_text_ref(source, &capture.node);
                 line = capture.node.start_position().row + 1;
+                func_node = Some(capture.node);
             } else if Some(capture.index) == local_args_idx {
                 arity = count_arguments(&capture.node, source);
             }
@@ -437,15 +443,117 @@ fn extract_calls(
         if !func_name.is_empty() && !keywords.contains(&func_name) {
             let module = find_enclosing_module(line, modules);
 
-            calls.push(CallSite {
-                module: module.clone(),
-                function: find_enclosing_function(line, source, tree)
-                    .unwrap_or_else(|| "unknown".to_string()),
-                callee_module: None,
-                callee_function: func_name.to_string(),
-                arity,
-                line,
-            });
+            // Skip if this call is actually part of a defdelegate/def/defp definition
+            let mut is_def = false;
+            let mut parent = func_node.and_then(|n| n.parent());
+            while let Some(p) = parent {
+                if p.kind() == "call" {
+                    if let Some(target) = p.child_by_field_name("target") {
+                        let target_text = node_text_ref(source, &target);
+                        if keywords.contains(&target_text) {
+                            is_def = true;
+                            break;
+                        }
+                    }
+                }
+                parent = p.parent();
+            }
+
+            if !is_def {
+                calls.push(CallSite {
+                    module: module.clone(),
+                    function: find_enclosing_function(line, source, tree)
+                        .unwrap_or_else(|| "unknown".to_string()),
+                    callee_module: None,
+                    callee_function: func_name.to_string(),
+                    arity,
+                    line,
+                });
+            }
+        }
+    }
+
+    // Now extract the actual delegation call for defdelegate
+    let delegate_query_str = r#"
+        (call
+          target: (identifier) @keyword
+          (arguments
+            [
+              (call target: (identifier) @func_name (arguments)? @args)
+              (identifier) @func_name
+            ]
+            (keywords) @kv)
+          (#eq? @keyword "defdelegate"))
+    "#;
+
+    let delegate_query = Query::new(&language, delegate_query_str)?;
+    let mut cursor = QueryCursor::new();
+    let func_name_idx = delegate_query.capture_index_for_name("func_name").unwrap();
+    let kv_idx = delegate_query.capture_index_for_name("kv").unwrap();
+
+    for match_ in cursor.matches(&delegate_query, tree.root_node(), source.as_bytes()) {
+        let mut func_name = String::new();
+        let mut kv_node: Option<tree_sitter::Node> = None;
+        let mut line = 0;
+
+        for capture in match_.captures {
+            if capture.index == func_name_idx {
+                func_name = node_text(source, &capture.node);
+                line = capture.node.start_position().row + 1;
+            } else if capture.index == kv_idx {
+                kv_node = Some(capture.node);
+            }
+        }
+
+        if let Some(kv) = kv_node {
+            let mut to_module = String::new();
+            let mut as_func = func_name.clone();
+
+            let mut kv_cursor = kv.walk();
+            for pair in kv.children(&mut kv_cursor) {
+                if pair.kind() == "pair" {
+                    let mut key = String::new();
+                    let mut value = String::new();
+                    let mut pair_cursor = pair.walk();
+                    for child in pair.children(&mut pair_cursor) {
+                        match child.kind() {
+                            "keyword" => {
+                                key = node_text(source, &child)
+                                    .trim()
+                                    .trim_end_matches(':')
+                                    .to_string();
+                            }
+                            _ if child.is_named() => {
+                                value = node_text(source, &child);
+                            }
+                            _ => {}
+                        }
+                    }
+
+                    if key == "to" {
+                        to_module = value;
+                    } else if key == "as" {
+                        as_func = value.trim_start_matches(':').to_string();
+                    }
+                }
+            }
+
+            if !to_module.is_empty() {
+                let module = find_enclosing_module(line, modules);
+                let resolved_to = alias_map
+                    .get(&to_module)
+                    .cloned()
+                    .unwrap_or_else(|| to_module.to_string());
+
+                calls.push(CallSite {
+                    module: module.clone(),
+                    function: func_name.clone(),
+                    callee_module: Some(resolved_to),
+                    callee_function: as_func,
+                    arity: 0,
+                    line,
+                });
+            }
         }
     }
 
@@ -604,5 +712,34 @@ end
         let path = PathBuf::from("test.ex");
         let result = parse_source(source, &path).unwrap();
         assert_eq!(result.functions.len(), 4);
+    }
+
+    #[test]
+    fn test_parse_defdelegate() {
+        let source = r#"
+defmodule MyApp.MyModule do
+  alias Other.Target
+  defdelegate my_func(a, b), to: Target, as: :target_func
+  defdelegate standard_func(a), to: Target
+end
+"#;
+        let path = PathBuf::from("test.ex");
+        let result = parse_source(source, &path).unwrap();
+
+        // 2 defdelegates = 2 functions
+        assert_eq!(result.functions.len(), 2);
+        assert_eq!(result.functions[0].name, "my_func");
+        assert_eq!(result.functions[1].name, "standard_func");
+
+        // Should have 2 calls representing the delegation
+        assert_eq!(result.calls.len(), 2);
+        
+        let call1 = result.calls.iter().find(|c| c.function == "my_func").unwrap();
+        assert_eq!(call1.callee_module.as_deref(), Some("Other.Target"));
+        assert_eq!(call1.callee_function, "target_func");
+
+        let call2 = result.calls.iter().find(|c| c.function == "standard_func").unwrap();
+        assert_eq!(call2.callee_module.as_deref(), Some("Other.Target"));
+        assert_eq!(call2.callee_function, "standard_func");
     }
 }

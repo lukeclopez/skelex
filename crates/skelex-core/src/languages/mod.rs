@@ -13,6 +13,8 @@ use std::path::Path;
 /// - Tree-sitter grammar
 /// - Source code parsing into `ParseResult`
 /// - Skeleton generation at various detail levels
+/// - Default index patterns for file discovery
+/// - Edge type definitions for graph queries
 pub trait LanguageSupport: Send + Sync {
     /// Language identifier (e.g., "elixir", "rust", "typescript")
     fn name(&self) -> &'static str;
@@ -25,6 +27,9 @@ pub trait LanguageSupport: Send + Sync {
 
     /// Directories to ignore during file collection
     fn ignored_dirs(&self) -> &[&'static str];
+
+    /// Default glob patterns for discovering source files
+    fn default_index_patterns(&self) -> &[&'static str];
 
     /// Get the tree-sitter language grammar
     fn tree_sitter_language(&self) -> tree_sitter::Language;
@@ -49,6 +54,31 @@ pub trait LanguageSupport: Send + Sync {
             .and_then(|name| name.to_str())
             .map(|name| self.ignored_dirs().contains(&name) || name.starts_with('.'))
             .unwrap_or(false)
+    }
+
+    /// Edge types that represent a caller relationship
+    fn caller_edge_types(&self) -> &[&'static str] {
+        &["call"]
+    }
+
+    /// Edge types that represent a callee relationship
+    fn callee_edge_types(&self) -> &[&'static str] {
+        &["call"]
+    }
+
+    /// Edge types that represent an importer relationship
+    fn importer_edge_types(&self) -> &[&'static str] {
+        &["import"]
+    }
+
+    /// Edge types that represent an importee relationship
+    fn importee_edge_types(&self) -> &[&'static str] {
+        &["import"]
+    }
+
+    /// Edge types that represent an impact relationship
+    fn impact_edge_types(&self) -> &[&'static str] {
+        &["call", "import"]
     }
 }
 

@@ -1,5 +1,5 @@
 use serde::Serialize;
-use skelex_core::{AppError, DependencyGraph, EdgeType, NodeType, Result};
+use skelex_core::{AppError, DependencyGraph, Result};
 use std::io::Write;
 use std::process::{Command, Stdio};
 
@@ -22,12 +22,14 @@ pub fn to_dot(graph: &DependencyGraph, filter: Option<&str>) -> Result<String> {
         let node_id = escape_dot_id(node.id.as_str());
         let label = escape_dot_label(&node.signature());
 
-        let (shape, color) = match node.node_type {
-            NodeType::Module => ("box", "#4A90D9"),
-            NodeType::Function if node.is_private => ("ellipse", "#95A5A6"),
-            NodeType::Function => ("ellipse", "#27AE60"),
-            NodeType::Struct => ("hexagon", "#E67E22"),
-            NodeType::Protocol => ("diamond", "#9B59B6"),
+        let (shape, color) = match node.node_type.as_str() {
+            "module" => ("box", "#4A90D9"),
+            "function" if node.is_private => ("ellipse", "#95A5A6"),
+            "function" => ("ellipse", "#27AE60"),
+            "struct" => ("hexagon", "#E67E22"),
+            "protocol" => ("diamond", "#9B59B6"),
+            "trait" => ("diamond", "#9B59B6"),
+            _ => ("box", "#7F8C8D"),
         };
 
         let node_def = format!(
@@ -71,13 +73,14 @@ pub fn to_dot(graph: &DependencyGraph, filter: Option<&str>) -> Result<String> {
         let from_id = escape_dot_id(from.id.as_str());
         let to_id = escape_dot_id(to.id.as_str());
 
-        let (style, color) = match edge.edge_type {
-            EdgeType::Call => ("solid", "#2C3E50"),
-            EdgeType::Use => ("dashed", "#8E44AD"),
-            EdgeType::Import => ("dotted", "#16A085"),
-            EdgeType::Alias => ("dashed", "#7F8C8D"),
-            EdgeType::Implement => ("bold", "#C0392B"),
-            EdgeType::Contains => ("solid", "#BDC3C7"),
+        let (style, color) = match edge.edge_type.as_str() {
+            "call" => ("solid", "#2C3E50"),
+            "use" => ("dashed", "#8E44AD"),
+            "import" => ("dotted", "#16A085"),
+            "alias" => ("dashed", "#7F8C8D"),
+            "implement" => ("bold", "#C0392B"),
+            "contains" => ("solid", "#BDC3C7"),
+            _ => ("solid", "#95A5A6"),
         };
 
         dot.push_str(&format!(
@@ -165,7 +168,7 @@ pub fn to_json(graph: &DependencyGraph, filter: Option<&str>) -> Result<String> 
         nodes.push(JsonNode {
             id: node.id.to_string(),
             label: node.signature(),
-            node_type: format!("{:?}", node.node_type).to_lowercase(),
+            node_type: node.node_type.to_string(),
             module: node.module.clone(),
             function: node.function.clone(),
             arity: node.arity,

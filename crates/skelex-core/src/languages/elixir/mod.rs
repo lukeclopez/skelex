@@ -27,6 +27,10 @@ impl LanguageSupport for ElixirLanguage {
         &["_build", "deps", ".elixir_ls", "node_modules"]
     }
 
+    fn default_index_patterns(&self) -> &[&'static str] {
+        &["lib/**/*.ex", "test/**/*.exs"]
+    }
+
     fn tree_sitter_language(&self) -> tree_sitter::Language {
         tree_sitter_elixir::language()
     }
@@ -37,6 +41,26 @@ impl LanguageSupport for ElixirLanguage {
 
     fn generate_skeleton(&self, source: &str, detail: DetailLevel) -> Result<String> {
         skeleton::generate_skeleton_from_source(source, detail)
+    }
+
+    fn caller_edge_types(&self) -> &[&'static str] {
+        &["call", "use"]
+    }
+
+    fn callee_edge_types(&self) -> &[&'static str] {
+        &["call", "use"]
+    }
+
+    fn importer_edge_types(&self) -> &[&'static str] {
+        &["use", "import", "alias"]
+    }
+
+    fn importee_edge_types(&self) -> &[&'static str] {
+        &["use", "import", "alias"]
+    }
+
+    fn impact_edge_types(&self) -> &[&'static str] {
+        &["call", "use", "import", "alias", "implement"]
     }
 }
 
