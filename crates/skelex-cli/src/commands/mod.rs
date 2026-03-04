@@ -1,7 +1,7 @@
 pub mod callees;
 pub mod callers;
-pub mod importers;
 pub mod importees;
+pub mod importers;
 pub mod index;
 pub mod mcp;
 pub mod query;

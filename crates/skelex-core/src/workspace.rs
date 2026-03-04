@@ -162,11 +162,31 @@ fn is_leap_year(year: i64) -> bool {
 /// Build EdgeTypes from a LanguageSupport implementation.
 fn edge_types_from_language(lang: &dyn crate::languages::LanguageSupport) -> EdgeTypes {
     EdgeTypes {
-        caller: lang.caller_edge_types().iter().map(|s| s.to_string()).collect(),
-        callee: lang.callee_edge_types().iter().map(|s| s.to_string()).collect(),
-        importer: lang.importer_edge_types().iter().map(|s| s.to_string()).collect(),
-        importee: lang.importee_edge_types().iter().map(|s| s.to_string()).collect(),
-        impact: lang.impact_edge_types().iter().map(|s| s.to_string()).collect(),
+        caller: lang
+            .caller_edge_types()
+            .iter()
+            .map(|s| s.to_string())
+            .collect(),
+        callee: lang
+            .callee_edge_types()
+            .iter()
+            .map(|s| s.to_string())
+            .collect(),
+        importer: lang
+            .importer_edge_types()
+            .iter()
+            .map(|s| s.to_string())
+            .collect(),
+        importee: lang
+            .importee_edge_types()
+            .iter()
+            .map(|s| s.to_string())
+            .collect(),
+        impact: lang
+            .impact_edge_types()
+            .iter()
+            .map(|s| s.to_string())
+            .collect(),
     }
 }
 

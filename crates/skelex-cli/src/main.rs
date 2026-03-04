@@ -427,9 +427,17 @@ fn print_query_result(result: &commands::query::QueryResult) {
     }
 }
 
-fn print_level_result(function_or_module: &str, levels: &[Vec<skelex_core::GraphNode>], label: &str) {
+fn print_level_result(
+    function_or_module: &str,
+    levels: &[Vec<skelex_core::GraphNode>],
+    label: &str,
+) {
     if levels.is_empty() || levels.iter().all(|l| l.is_empty()) {
-        println!("No {} found for '{}'", label.to_lowercase(), function_or_module);
+        println!(
+            "No {} found for '{}'",
+            label.to_lowercase(),
+            function_or_module
+        );
         return;
     }
 

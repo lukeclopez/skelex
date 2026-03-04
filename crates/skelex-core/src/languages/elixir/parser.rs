@@ -733,12 +733,20 @@ end
 
         // Should have 2 calls representing the delegation
         assert_eq!(result.calls.len(), 2);
-        
-        let call1 = result.calls.iter().find(|c| c.function == "my_func").unwrap();
+
+        let call1 = result
+            .calls
+            .iter()
+            .find(|c| c.function == "my_func")
+            .unwrap();
         assert_eq!(call1.callee_module.as_deref(), Some("Other.Target"));
         assert_eq!(call1.callee_function, "target_func");
 
-        let call2 = result.calls.iter().find(|c| c.function == "standard_func").unwrap();
+        let call2 = result
+            .calls
+            .iter()
+            .find(|c| c.function == "standard_func")
+            .unwrap();
         assert_eq!(call2.callee_module.as_deref(), Some("Other.Target"));
         assert_eq!(call2.callee_function, "standard_func");
     }

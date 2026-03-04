@@ -196,7 +196,14 @@ impl Storage {
             let to_id: String = row.get(1)?;
             let edge_type_str: String = row.get(2)?;
             let line: Option<usize> = row.get(3)?;
-            Ok((from_id, to_id, GraphEdge { edge_type: EdgeType::new(edge_type_str), line }))
+            Ok((
+                from_id,
+                to_id,
+                GraphEdge {
+                    edge_type: EdgeType::new(edge_type_str),
+                    line,
+                },
+            ))
         })?;
 
         for edge in edges {
@@ -321,12 +328,22 @@ impl Storage {
     }
 
     pub fn find_importers(&self, module: &str, depth: usize) -> Result<Vec<Vec<GraphNode>>> {
-        let types: Vec<&str> = self.edge_types.importer.iter().map(|s| s.as_str()).collect();
+        let types: Vec<&str> = self
+            .edge_types
+            .importer
+            .iter()
+            .map(|s| s.as_str())
+            .collect();
         self.find_neighbors(module, depth, true, Some(&types))
     }
 
     pub fn find_importees(&self, module: &str, depth: usize) -> Result<Vec<Vec<GraphNode>>> {
-        let types: Vec<&str> = self.edge_types.importee.iter().map(|s| s.as_str()).collect();
+        let types: Vec<&str> = self
+            .edge_types
+            .importee
+            .iter()
+            .map(|s| s.as_str())
+            .collect();
         self.find_neighbors(module, depth, false, Some(&types))
     }
 
