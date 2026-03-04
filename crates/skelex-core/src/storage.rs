@@ -327,11 +327,28 @@ impl Storage {
     }
 
     pub fn find_callers(&self, function: &str, depth: usize) -> Result<Vec<Vec<GraphNode>>> {
-        self.find_neighbors(function, depth, true, Some("call"))
+        self.find_neighbors(function, depth, true, Some(&["call"]))
     }
 
     pub fn find_callees(&self, function: &str, depth: usize) -> Result<Vec<Vec<GraphNode>>> {
-        self.find_neighbors(function, depth, false, Some("call"))
+        self.find_neighbors(function, depth, false, Some(&["call"]))
+    }
+
+    pub fn find_importers(&self, module: &str, depth: usize) -> Result<Vec<Vec<GraphNode>>> {
+        self.find_neighbors(module, depth, true, Some(&["use", "import"]))
+    }
+
+    pub fn find_importees(&self, module: &str, depth: usize) -> Result<Vec<Vec<GraphNode>>> {
+        self.find_neighbors(module, depth, false, Some(&["use", "import"]))
+    }
+
+    pub fn find_impacts(&self, symbol: &str, depth: usize) -> Result<Vec<Vec<GraphNode>>> {
+        self.find_neighbors(
+            symbol,
+            depth,
+            true,
+            Some(&["call", "use", "import", "implement", "alias"]),
+        )
     }
 
     fn find_neighbors(
@@ -339,7 +356,7 @@ impl Storage {
         function: &str,
         depth: usize,
         incoming: bool,
-        edge_type: Option<&str>,
+        edge_types: Option<&[&str]>,
     ) -> Result<Vec<Vec<GraphNode>>> {
         let mut results = Vec::new();
 
@@ -396,14 +413,18 @@ impl Storage {
             current_ids = nodes_by_func;
         } else {
             // Fallback to signature parsing logic
-            let function_id = if let Some(last_dot) = function.rfind('.') {
-                let module = &function[..last_dot];
-                let func_with_arity = &function[last_dot + 1..];
-                format!("function:{}:{}", module, func_with_arity)
+            if function.contains('/') || function.chars().next().unwrap_or('a').is_lowercase() {
+                let function_id = if let Some(last_dot) = function.rfind('.') {
+                    let module = &function[..last_dot];
+                    let func_with_arity = &function[last_dot + 1..];
+                    format!("function:{}:{}", module, func_with_arity)
+                } else {
+                    format!("function:{}", function)
+                };
+                current_ids.push(function_id);
             } else {
-                format!("function:{}", function)
-            };
-            current_ids.push(function_id);
+                current_ids.push(format!("module:{}", function));
+            }
         }
 
         let (from_col, to_col) = if incoming {
@@ -423,8 +444,15 @@ impl Storage {
                 .collect::<Vec<_>>()
                 .join(",");
 
-            let edge_filter = match edge_type {
-                Some(t) => format!(" AND e.edge_type = '{}'", t),
+            let edge_filter = match edge_types {
+                Some(types) => {
+                    let in_clause = types
+                        .iter()
+                        .map(|t| format!("'{}'", t))
+                        .collect::<Vec<_>>()
+                        .join(",");
+                    format!(" AND e.edge_type IN ({})", in_clause)
+                }
                 None => String::new(),
             };
 

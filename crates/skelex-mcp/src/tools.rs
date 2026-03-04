@@ -88,6 +88,44 @@ impl ToolRegistry {
                 },
             },
             Tool {
+                name: "find_importers".to_string(),
+                description: "Find all modules that use or import a given module. Use before refactoring macros or constants to understand impact.".to_string(),
+                input_schema: ToolInputSchema {
+                    schema_type: "object".to_string(),
+                    properties: Some(json!({
+                        "module": {
+                            "type": "string",
+                            "description": "Module to find importers for (e.g., 'MyApp.Constants')"
+                        },
+                        "depth": {
+                            "type": "integer",
+                            "default": 3,
+                            "description": "Depth of importer chain to traverse"
+                        }
+                    })),
+                    required: Some(vec!["module".to_string()]),
+                },
+            },
+            Tool {
+                name: "find_importees".to_string(),
+                description: "Find all modules that a given module uses or imports.".to_string(),
+                input_schema: ToolInputSchema {
+                    schema_type: "object".to_string(),
+                    properties: Some(json!({
+                        "module": {
+                            "type": "string",
+                            "description": "Module to find importees for (e.g., 'MyApp.Controller')"
+                        },
+                        "depth": {
+                            "type": "integer",
+                            "default": 3,
+                            "description": "Depth of importee chain to traverse"
+                        }
+                    })),
+                    required: Some(vec!["module".to_string()]),
+                },
+            },
+            Tool {
                 name: "get_impact_graph".to_string(),
                 description: "Show all code affected if a symbol changes. Use before refactoring to understand the blast radius of changes.".to_string(),
                 input_schema: ToolInputSchema {
@@ -185,6 +223,8 @@ impl ToolRegistry {
             "index_status" => self.tool_index_status(),
             "find_callers" => self.tool_find_callers(&args),
             "find_callees" => self.tool_find_callees(&args),
+            "find_importers" => self.tool_find_importers(&args),
+            "find_importees" => self.tool_find_importees(&args),
             "get_impact_graph" => self.tool_get_impact_graph(&args),
             "get_skeleton" => self.tool_get_skeleton(&args),
             "get_context_capsule" => self.tool_get_context_capsule(&args),
@@ -338,6 +378,74 @@ impl ToolRegistry {
         }
     }
 
+    fn tool_find_importers(&self, args: &Value) -> ToolCallResult {
+        let module = match args.get("module").and_then(|v| v.as_str()) {
+            Some(m) => m,
+            None => return ToolCallResult::error("Missing required parameter: module"),
+        };
+
+        let depth = args.get("depth").and_then(|v| v.as_u64()).unwrap_or(3) as usize;
+
+        match self.storage.lock().unwrap().find_importers(module, depth) {
+            Ok(importers) => {
+                if importers.iter().all(|level| level.is_empty()) {
+                    return ToolCallResult::text(format!("No importers found for '{}'", module));
+                }
+
+                let mut output = format!("Importers of '{}':\n\n", module);
+                for (level, nodes) in importers.iter().enumerate() {
+                    if !nodes.is_empty() {
+                        output.push_str(&format!("Level {}:\n", level + 1));
+                        for node in nodes {
+                            output.push_str(&format!(
+                                "  - {} ({}:{})\n",
+                                node.signature(),
+                                node.file_path.as_deref().unwrap_or("unknown"),
+                                node.line.unwrap_or(0)
+                            ));
+                        }
+                    }
+                }
+                ToolCallResult::text(output)
+            }
+            Err(e) => ToolCallResult::error(format!("Failed to find importers: {}", e)),
+        }
+    }
+
+    fn tool_find_importees(&self, args: &Value) -> ToolCallResult {
+        let module = match args.get("module").and_then(|v| v.as_str()) {
+            Some(m) => m,
+            None => return ToolCallResult::error("Missing required parameter: module"),
+        };
+
+        let depth = args.get("depth").and_then(|v| v.as_u64()).unwrap_or(3) as usize;
+
+        match self.storage.lock().unwrap().find_importees(module, depth) {
+            Ok(importees) => {
+                if importees.iter().all(|level| level.is_empty()) {
+                    return ToolCallResult::text(format!("No importees found for '{}'", module));
+                }
+
+                let mut output = format!("Importees of '{}':\n\n", module);
+                for (level, nodes) in importees.iter().enumerate() {
+                    if !nodes.is_empty() {
+                        output.push_str(&format!("Level {}:\n", level + 1));
+                        for node in nodes {
+                            output.push_str(&format!(
+                                "  - {} ({}:{})\n",
+                                node.signature(),
+                                node.file_path.as_deref().unwrap_or("unknown"),
+                                node.line.unwrap_or(0)
+                            ));
+                        }
+                    }
+                }
+                ToolCallResult::text(output)
+            }
+            Err(e) => ToolCallResult::error(format!("Failed to find importees: {}", e)),
+        }
+    }
+
     fn tool_get_impact_graph(&self, args: &Value) -> ToolCallResult {
         let symbol = match args.get("symbol").and_then(|v| v.as_str()) {
             Some(s) => s,
@@ -351,20 +459,20 @@ impl ToolRegistry {
             .and_then(|v| v.as_str())
             .unwrap_or("tree");
 
-        match self.storage.lock().unwrap().find_callers(symbol, depth) {
-            Ok(callers) => {
-                if callers.iter().all(|level| level.is_empty()) {
+        match self.storage.lock().unwrap().find_impacts(symbol, depth) {
+            Ok(impacts) => {
+                if impacts.iter().all(|level| level.is_empty()) {
                     return ToolCallResult::text(format!(
-                        "No impact found for '{}'. This symbol has no callers.",
+                        "No impact found for '{}'. This symbol has no callers or importers.",
                         symbol
                     ));
                 }
 
-                let total_affected: usize = callers.iter().map(|l| l.len()).sum();
+                let total_affected: usize = impacts.iter().map(|l| l.len()).sum();
                 let output = match format {
-                    "list" => self.format_impact_list(symbol, &callers, total_affected),
-                    "mermaid" => self.format_impact_mermaid(symbol, &callers),
-                    _ => self.format_impact_tree(symbol, &callers, total_affected),
+                    "list" => self.format_impact_list(symbol, &impacts, total_affected),
+                    "mermaid" => self.format_impact_mermaid(symbol, &impacts),
+                    _ => self.format_impact_tree(symbol, &impacts, total_affected),
                 };
 
                 ToolCallResult::text(output)

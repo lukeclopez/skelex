@@ -137,6 +137,42 @@ enum Commands {
         language: Option<String>,
     },
 
+    /// Find importers of a module
+    Importers {
+        /// Module to find importers for (e.g., "MyModule")
+        module: String,
+
+        /// Workspace root directory (default: current directory)
+        #[arg(short = 'C', long, default_value = ".")]
+        directory: PathBuf,
+
+        /// Depth of importer chain to traverse
+        #[arg(short = 'd', long, default_value = "1")]
+        depth: usize,
+
+        /// Only search this specific language
+        #[arg(short = 'L', long)]
+        language: Option<String>,
+    },
+
+    /// Find importees of a module
+    Importees {
+        /// Module to find importees for (e.g., "MyModule")
+        module: String,
+
+        /// Workspace root directory (default: current directory)
+        #[arg(short = 'C', long, default_value = ".")]
+        directory: PathBuf,
+
+        /// Depth of importee chain to traverse
+        #[arg(short = 'd', long, default_value = "1")]
+        depth: usize,
+
+        /// Only search this specific language
+        #[arg(short = 'L', long)]
+        language: Option<String>,
+    },
+
     /// Start MCP server for AI agent integration
     Mcp {
         /// Workspace root directory (default: current directory)
@@ -279,7 +315,7 @@ fn main() -> Result<(), AppError> {
                 language,
             };
             let result = commands::callers::execute(input)?;
-            print_caller_callee_result(&result.function, &result.levels, "Callers");
+            print_level_result(&result.function, &result.levels, "Callers");
         }
 
         Commands::Callees {
@@ -295,7 +331,39 @@ fn main() -> Result<(), AppError> {
                 language,
             };
             let result = commands::callees::execute(input)?;
-            print_caller_callee_result(&result.function, &result.levels, "Callees");
+            print_level_result(&result.function, &result.levels, "Callees");
+        }
+
+        Commands::Importers {
+            module,
+            directory,
+            depth,
+            language,
+        } => {
+            let input = commands::importers::ImportersInput {
+                module,
+                directory,
+                depth,
+                language,
+            };
+            let result = commands::importers::execute(input)?;
+            print_level_result(&result.module, &result.levels, "Importers");
+        }
+
+        Commands::Importees {
+            module,
+            directory,
+            depth,
+            language,
+        } => {
+            let input = commands::importees::ImporteesInput {
+                module,
+                directory,
+                depth,
+                language,
+            };
+            let result = commands::importees::execute(input)?;
+            print_level_result(&result.module, &result.levels, "Importees");
         }
 
         Commands::Mcp {
@@ -359,13 +427,13 @@ fn print_query_result(result: &commands::query::QueryResult) {
     }
 }
 
-fn print_caller_callee_result(function: &str, levels: &[Vec<skelex_core::GraphNode>], label: &str) {
+fn print_level_result(function_or_module: &str, levels: &[Vec<skelex_core::GraphNode>], label: &str) {
     if levels.is_empty() || levels.iter().all(|l| l.is_empty()) {
-        println!("No {} found for '{}'", label.to_lowercase(), function);
+        println!("No {} found for '{}'", label.to_lowercase(), function_or_module);
         return;
     }
 
-    println!("{} of '{}':\n", label, function);
+    println!("{} of '{}':\n", label, function_or_module);
     for (level, nodes) in levels.iter().enumerate() {
         if !nodes.is_empty() {
             println!("Level {}:", level + 1);
