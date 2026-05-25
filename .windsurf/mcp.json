@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "skelex": {
+      "alwaysAllow": [
+        "get_context_capsule",
+        "get_impact_graph",
+        "get_skeleton",
+        "search_code",
+        "find_callers",
+        "find_callees",
+        "index_status"
+      ],
+      "args": [
+        "mcp",
+        "--stdio",
+        "-C",
+        "/Users/lukelopez/Development/skelex"
+      ],
+      "command": "skelex"
+    }
+  }
+}
