@@ -1,10 +1,11 @@
 # Skelex
 
-A high-performance Elixir dependency graph analyzer built in Rust. Uses tree-sitter for parsing, petgraph for graph construction, and SQLite with FTS5 for storage and search.
+A high-performance, multi-language dependency graph analyzer built in Rust. Uses tree-sitter for parsing, petgraph for graph construction, and SQLite with FTS5 for storage and search. Languages are pluggable — add support for new languages by implementing the `LanguageSupport` trait.
 
 ## Features
 
-- **Fast Parsing**: Parallel parsing of Elixir files using tree-sitter and Rayon
+- **Multi-Language**: Pluggable language support with auto-detection by file extension
+- **Fast Parsing**: Parallel parsing of files using tree-sitter and Rayon
 - **Comprehensive Analysis**: Extracts modules, functions, imports, aliases, uses, and call sites
 - **Full-Text Search**: FTS5-powered search with centrality ranking
 - **Visualization**: Graphviz SVG export with module clustering
@@ -41,16 +42,17 @@ The binary will be at `target/release/skelex`.
 
 ## Usage
 
-### Index Elixir Files
+### Index Source Files
 
-Build a dependency graph from your Elixir project:
+Build a dependency graph from your project. Skelex auto-detects the language from file extensions:
 
 ```bash
-# Index a directory
-skelex index /path/to/elixir/project
+# Index a directory (auto-detects all supported languages)
+skelex index /path/to/project
 
 # Index with glob patterns
 skelex index "lib/**/*.ex"
+skelex index "src/**/*.rs"
 skelex index lib/my_app/*.ex test/**/*.exs
 
 # Specify output database
@@ -252,7 +254,7 @@ Machine-readable format for custom visualization tools:
 
 ## MCP Server (AI Agent Integration)
 
-Skelex includes an MCP (Model Context Protocol) server that allows AI coding agents like Claude Code, Cursor, Windsurf, and others to efficiently explore your Elixir codebase.
+Skelex includes an MCP (Model Context Protocol) server that allows AI coding agents like Claude Code, Cursor, Windsurf, and others to efficiently explore your codebase.
 
 ### Starting the MCP Server
 
@@ -391,7 +393,7 @@ end
 ```
 src/
 ├── main.rs      # CLI (clap)
-├── parser.rs    # tree-sitter Elixir parsing
+├── parser.rs    # tree-sitter language dispatch
 ├── graph.rs     # petgraph operations
 ├── storage.rs   # SQLite schema + FTS5
 ├── skeleton.rs  # Token-efficient skeleton generation
@@ -404,13 +406,29 @@ src/
     └── capsule.rs   # Context capsule generation
 ```
 
-## Extensibility
+## Pluggable Languages
 
-Skelex is designed to support additional languages. The parser module uses tree-sitter grammars, making it straightforward to add support for:
+Skelex uses a trait-based system for language support. Each language implements the `LanguageSupport` trait, providing:
 
-- Erlang (tree-sitter-erlang)
-- Ruby (similar syntax patterns)
-- Other BEAM languages
+- File extension matching
+- Tree-sitter grammar
+- Source code parsing into `ParseResult`
+- Skeleton generation at various detail levels
+
+### Currently Supported
+
+| Language | Extensions    | Status          |
+| -------- | ------------- | --------------- |
+| Elixir   | `.ex`, `.exs` | ✅ Full support |
+| Rust     | `.rs`         | ✅ Full support |
+
+### Adding a New Language
+
+1. Create a new module under `crates/skelex-core/src/languages/<language>/`
+2. Implement the `LanguageSupport` trait
+3. Register it in `LanguageRegistry::new()`
+
+See `crates/skelex-core/src/languages/` for examples.
 
 ## Troubleshooting
 
@@ -418,13 +436,14 @@ Skelex is designed to support additional languages. The parser module uses tree-
 
 Install Graphviz or use `--format dot` / `--format json` to skip SVG generation.
 
-### "No Elixir files found"
+### "No supported files found"
 
-Check your path patterns. Use quotes around globs:
+Check your path patterns and that the file extensions match a supported language. Use quotes around globs:
 
 ```bash
-skelex index "lib/**/*.ex"  # Correct
-skelex index lib/**/*.ex    # Shell may expand incorrectly
+skelex index "lib/**/*.ex"   # Correct
+skelex index "src/**/*.rs"   # Correct
+skelex index lib/**/*.ex     # Shell may expand incorrectly
 ```
 
 ### Slow indexing
